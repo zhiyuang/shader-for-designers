@@ -7,9 +7,9 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Copied full-length recordings. Keep the clips used by the slides.
-course-[0-9][0-9].mp4
-course-[0-9][0-9].mov
+# Recordings and slide videos stay local. Published clips are served from R2.
+*.[mM][pP]4
+*.[mM][oO][vV]
 
 # Local logo explorations
 /assets/brand/concepts/

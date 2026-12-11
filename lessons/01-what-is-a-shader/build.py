@@ -15,6 +15,8 @@ def relocate_markup(html, prefix):
     """Keep local media paths valid when a slide appears in a different directory."""
     def rewrite(match):
         attribute, url = match.groups()
+        if re.match(r'^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/)', url):
+            return match[0]
         return f'{attribute}="{posixpath.normpath(posixpath.join(prefix, url))}"'
     return re.sub(r'(src|poster|href)="([^"#]+)"', rewrite, html)
 
