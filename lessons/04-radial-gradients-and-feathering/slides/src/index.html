@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>径向渐变与羽化 · 给设计师的 Shader 课程 04</title>
+  <link rel="stylesheet" href="./cover.css">
+  <script type="module" src="./presentation.ts"></script>
+</head>
+<body>
+  <main data-view="cover" aria-label="第四集封面">
+    <header>
+      <p><span class="episode">04</span><span>给设计师的<br>Shader 课程</span></p>
+      <h1>径向渐变与羽化<span lang="en">Radial Gradients &amp; Feathering</span></h1>
+    </header>
+    <div class="glow" role="img" aria-label="金黄色的圆心向外过渡为珊瑚色和紫色，边缘逐渐融入网格背景"></div>
+    <section id="demo-slide" class="function-slide" hidden aria-labelledby="demo-title">
+      <h2 class="function-title" id="demo-title">径向渐变与羽化</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="可调节半径、渐变范围和羽化宽度的径向渐变"></canvas>
+        <figcaption>最终效果</figcaption>
+      </figure>
+      <div class="demo-controls">
+          <label for="demo-radius">半径<output for="demo-radius">0.42</output>
+            <input type="range" id="demo-radius" min="0.20" max="0.50" value="0.42" step="0.01">
+          </label>
+          <label for="demo-gradient-range">渐变范围<output for="demo-gradient-range">100%</output>
+            <input type="range" id="demo-gradient-range" min="1" max="100" value="100" step="1" aria-label="渐变范围（半径的百分比）">
+          </label>
+          <label for="demo-feather">羽化宽度<output for="demo-feather">0.15</output>
+            <input type="range" id="demo-feather" min="0.01" max="0.20" value="0.15" step="0.01">
+          </label>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="circle-slide" class="function-slide circle-example" hidden aria-labelledby="circle-title">
+      <h2 class="function-title" id="circle-title">课程 03</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="深紫色背景上的珊瑚色圆"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑第三课的画圆代码">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = step(radius, d);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="comparison-slide" class="function-slide" hidden aria-labelledby="comparison-title">
+      <h2 class="function-title" id="comparison-title">渐变函数</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <g id="comparison-axes">
+            <path d="M28 123H334l-7 -3m7 3l-7 3 M62 133V15l-3 7m3 -7l3 7" fill="none" stroke="#a7a2af"/>
+            <path d="M62 35H294V123 M178 35V123" fill="none" stroke="#55606c" stroke-dasharray="3 5"/>
+            <g fill="#c3cbd4" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">
+              <text x="47" y="40">1</text><text x="62" y="145">0</text><text x="178" y="145">0.5</text>
+              <text x="294" y="145">1</text><text x="345" y="128">x</text><text x="48" y="18">y</text>
+            </g>
+          </g>
+        </defs>
+      </svg>
+      <figure class="compare-step">
+        <figcaption><strong>step(0.5, x)</strong><span>在 0.5 处从 0 跳到 1</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="step 函数图像，在 0.5 处从 0 跳到 1">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H178 M178 35H329"/><circle cx="178" cy="123" r="4" fill="#1d2126"/><circle cx="178" cy="35" r="4" fill="currentColor"/></g>
+        </svg>
+      </figure>
+      <span class="comparison-arrow" aria-hidden="true">→</span>
+      <figure class="compare-smoothstep">
+        <figcaption><strong>smoothstep(0, 1, x)</strong><span>两端平缓，中间上升较快</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="smoothstep 函数图像，两端平缓，中间上升较快">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H62 C139.33 123 216.67 35 294 35 H329"/></g>
+        </svg>
+      </figure>
+      <figure class="compare-clamp">
+        <figcaption><strong>clamp(x, 0, 1)</strong><span>在 0 和 1 之间随 x 线性上升</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="clamp 函数图像，在 0 和 1 之间随 x 线性上升">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H62L294 35H329"/></g>
+        </svg>
+      </figure>
+    </section>
+    <section id="smoothstep-slide" class="function-slide" hidden aria-labelledby="smoothstep-title">
+      <h2 class="function-title" id="smoothstep-title">用 smoothstep 羽化圆的边缘</h2>
+      <figure class="screen-figure">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="横轴为 x，纵轴为 y。从 edge0 到 edge1，y 沿 S 形曲线由 0 上升到 1。">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M44 282H370l-8 -4m8 4l-8 4 M51 295V62l-4 8m4 -8l4 8"/>
+            <path d="M51 109H295V282 M51 195.5H208V282" stroke-dasharray="4 6"/>
+          </g>
+          <path d="M52 282H121 C179 282 237 109 295 109 H358" fill="none" stroke="#c4eb7d" stroke-width="4"/>
+          <circle cx="208" cy="195.5" r="5" fill="#ffb093"/>
+          <g fill="#f7f5eb" font-size="16" font-family="system-ui" text-anchor="middle">
+            <text x="51" y="45">y</text><text x="365" y="306">x</text>
+            <text x="30" y="287">0</text><text x="26" y="201">0.5</text><text x="30" y="115">1</text>
+            <text x="121" y="308">edge0</text><text x="295" y="308">edge1</text>
+          </g>
+        </svg>
+        <figcaption>y = smoothstep(edge0, edge1, x)</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3>smoothstep(edge0, edge1, x)</h3>
+        <p class="curve-equation">y = 3t² − 2t³，t = clamp((x − edge0) / (edge1 − edge0), 0, 1)</p>
+        <p>从起点到终点，结果从 0 平滑升到 1，两端变化慢，中间变化快。起点之前保持 0，终点之后保持 1。</p>
+      </div>
+    </section>
+    <section id="feather-slide" class="function-slide circle-example" hidden aria-labelledby="feather-title">
+      <h2 class="function-title" id="feather-title">用 smoothstep 画出羽化效果</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="深紫色背景上的柔边珊瑚色圆"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑羽化圆边的代码">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = smoothstep(radius - 0.08, radius, d);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="clamp-slide" class="function-slide" hidden aria-labelledby="clamp-title">
+      <h2 class="function-title" id="clamp-title">用 clamp 限定取值范围</h2>
+      <figure class="screen-figure">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="横轴为 x，纵轴为 y。当 x 小于 min，y 保持为 min；从 min 到 max，y 等于 x；超过 max 后，y 保持为 max。">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M44 282H370l-8 -4m8 4l-8 4 M51 295V62l-4 8m4 -8l4 8"/>
+            <path d="M51 109H295V282 M51 233H121V282" stroke-dasharray="4 6"/>
+          </g>
+          <path d="M52 233H121L295 109H358" fill="none" stroke="#c4eb7d" stroke-width="4"/>
+          <g fill="#f7f5eb" font-size="16" font-family="system-ui" text-anchor="middle">
+            <text x="51" y="45">y</text><text x="365" y="306">x</text>
+            <text x="26" y="238">min</text><text x="26" y="115">max</text>
+            <text x="121" y="308">min</text><text x="295" y="308">max</text>
+          </g>
+        </svg>
+        <figcaption>y = clamp(x, min, max)</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3>clamp(x, min, max)</h3>
+        <p>小于下限时取下限，大于上限时取上限。在两个界限之间，输入多少就输出多少。</p>
+      </div>
+    </section>
+    <section id="radial-slide" class="function-slide circle-example" hidden aria-labelledby="radial-title">
+      <h2 class="function-title" id="radial-title">用 clamp 画出径向渐变</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="从珊瑚色圆心向深紫色背景过渡的径向渐变"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑径向渐变的代码">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = clamp(d / radius, 0.0, 1.0);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="gradient-results" class="function-slide" hidden aria-labelledby="gradient-results-title">
+      <h2 class="function-title" id="gradient-results-title">径向渐变：smoothstep 与 clamp</h2>
+      <figure class="gradient-preview">
+        <canvas class="blank-screen" aria-label="smoothstep 径向渐变"></canvas>
+        <figcaption class="length-explanation">
+          <pre><code aria-hidden="true"></code><textarea aria-label="编辑 smoothstep 混合比例" wrap="off" spellcheck="false">smoothstep(0.0, 1.0, d / radius)</textarea></pre>
+          <output class="error" role="status"></output>
+        </figcaption>
+      </figure>
+      <figure class="gradient-preview">
+        <canvas class="blank-screen" aria-label="clamp 径向渐变"></canvas>
+        <figcaption class="length-explanation">
+          <pre><code aria-hidden="true"></code><textarea aria-label="编辑 clamp 混合比例" wrap="off" spellcheck="false">clamp(d / radius, 0.0, 1.0)</textarea></pre>
+          <output class="error" role="status"></output>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="final-slide" class="function-slide circle-example" hidden aria-labelledby="final-title">
+      <h2 class="function-title" id="final-title">最终效果：径向渐变与羽化</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="从金色到珊瑚色的径向渐变，圆边逐渐融入深紫色背景"></canvas>
+        <figcaption>圆内渐变，边缘羽化</figcaption>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑最终效果的代码"></textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="summary-slide" class="function-slide" hidden aria-labelledby="summary-title">
+      <h2 id="summary-title" class="function-title">小结</h2>
+      <ul class="summary-list">
+        <li><strong>clamp</strong> 把距离与半径的比值限制在 0 到 1，得到径向渐变的混合比例。</li>
+        <li><strong>smoothstep</strong> 让背景色占比在羽化带内从 0 平滑升到 1。</li>
+      </ul>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="演示控制">
+    <button type="button" id="back" hidden>← 上一页</button>
+    <button type="button" id="next-slide">下一页 →</button>
+    <button type="button" id="fullscreen" aria-keyshortcuts="F" hidden>全屏</button>
+  </nav>
+  <output id="slide-counter" aria-label="幻灯片页码" hidden>01/10</output>
+</body>
+</html>

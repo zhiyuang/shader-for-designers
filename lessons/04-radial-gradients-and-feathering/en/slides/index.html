@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radial Gradients and Feathering · Shader for Designers 04</title>
+  <link rel="stylesheet" href="../../slides/src/cover.css">
+  <link rel="stylesheet" href="english.css">
+  <script defer src="../../shared/shader-program.js"></script>
+  <script defer src="runtime/presentation.js"></script>
+</head>
+<body>
+  <main data-view="cover" aria-label="Lesson 4 cover">
+    <header>
+      <p><span class="episode">04</span><span>Shader for<br>Designers</span></p>
+      <h1>Radial Gradients<br>and Feathering</h1>
+    </header>
+    <div class="glow" role="img" aria-label="Gold fades to coral and purple as the edge blends into the background grid"></div>
+    <section id="demo-slide" class="function-slide" hidden aria-labelledby="demo-title">
+      <h2 class="function-title" id="demo-title">Radial gradients and feathering</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="Radial gradient with adjustable radius, gradient range, and feather width"></canvas>
+        <figcaption>Final effect</figcaption>
+      </figure>
+      <div class="demo-controls">
+          <label for="demo-radius">Radius<output for="demo-radius">0.42</output>
+            <input type="range" id="demo-radius" min="0.20" max="0.50" value="0.42" step="0.01">
+          </label>
+          <label for="demo-gradient-range">Gradient range<output for="demo-gradient-range">100%</output>
+            <input type="range" id="demo-gradient-range" min="1" max="100" value="100" step="1" aria-label="Gradient range as a percentage of the radius">
+          </label>
+          <label for="demo-feather">Feather width<output for="demo-feather">0.15</output>
+            <input type="range" id="demo-feather" min="0.01" max="0.20" value="0.15" step="0.01">
+          </label>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="circle-slide" class="function-slide circle-example" hidden aria-labelledby="circle-title">
+      <h2 class="function-title" id="circle-title">The circle from Lesson 3</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="A coral circle on a deep purple background"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>Fragment shader</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="Edit the circle shader from Lesson 3">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = step(radius, d);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">Run shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="comparison-slide" class="function-slide" hidden aria-labelledby="comparison-title">
+      <h2 class="function-title" id="comparison-title">Three ways to change a value</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <g id="comparison-axes">
+            <path d="M28 123H334l-7 -3m7 3l-7 3 M62 133V15l-3 7m3 -7l3 7" fill="none" stroke="#a7a2af"/>
+            <path d="M62 35H294V123 M178 35V123" fill="none" stroke="#55606c" stroke-dasharray="3 5"/>
+            <g fill="#c3cbd4" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">
+              <text x="47" y="40">1</text><text x="62" y="145">0</text><text x="178" y="145">0.5</text>
+              <text x="294" y="145">1</text><text x="345" y="128">x</text><text x="48" y="18">y</text>
+            </g>
+          </g>
+        </defs>
+      </svg>
+      <figure class="compare-step">
+        <figcaption><strong>step(0.5, x)</strong><span>Jumps from 0 to 1 at 0.5</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="Step function jumping from 0 to 1 at 0.5">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H178 M178 35H329"/><circle cx="178" cy="123" r="4" fill="#1d2126"/><circle cx="178" cy="35" r="4" fill="currentColor"/></g>
+        </svg>
+      </figure>
+      <span class="comparison-arrow" aria-hidden="true">→</span>
+      <figure class="compare-smoothstep">
+        <figcaption><strong>smoothstep(0, 1, x)</strong><span>Slow at both ends, faster in the middle</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="Smoothstep curve rising more quickly in the middle">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H62 C139.33 123 216.67 35 294 35 H329"/></g>
+        </svg>
+      </figure>
+      <figure class="compare-clamp">
+        <figcaption><strong>clamp(x, 0, 1)</strong><span>Rises linearly with x between 0 and 1</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="Clamp function rising linearly between 0 and 1">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H62L294 35H329"/></g>
+        </svg>
+      </figure>
+    </section>
+    <section id="smoothstep-slide" class="function-slide" hidden aria-labelledby="smoothstep-title">
+      <h2 class="function-title" id="smoothstep-title">Feathering an edge with smoothstep</h2>
+      <figure class="screen-figure">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="Plot of y against x. From edge0 to edge1, y rises from 0 to 1 along an S-shaped curve.">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M44 282H370l-8 -4m8 4l-8 4 M51 295V62l-4 8m4 -8l4 8"/>
+            <path d="M51 109H295V282 M51 195.5H208V282" stroke-dasharray="4 6"/>
+          </g>
+          <path d="M52 282H121 C179 282 237 109 295 109 H358" fill="none" stroke="#c4eb7d" stroke-width="4"/>
+          <circle cx="208" cy="195.5" r="5" fill="#ffb093"/>
+          <g fill="#f7f5eb" font-size="16" font-family="system-ui" text-anchor="middle">
+            <text x="51" y="45">y</text><text x="365" y="306">x</text>
+            <text x="30" y="287">0</text><text x="26" y="201">0.5</text><text x="30" y="115">1</text>
+            <text x="121" y="308">edge0</text><text x="295" y="308">edge1</text>
+          </g>
+        </svg>
+        <figcaption>y = smoothstep(edge0, edge1, x)</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3>smoothstep(edge0, edge1, x)</h3>
+        <p class="curve-equation">y = 3t² − 2t³，t = clamp((x − edge0) / (edge1 − edge0), 0, 1)</p>
+        <p>Between the edges, the result rises smoothly from 0 to 1. It changes slowly at the ends and quickly in the middle. Outside the interval it stays at 0 or 1.</p>
+      </div>
+    </section>
+    <section id="feather-slide" class="function-slide circle-example" hidden aria-labelledby="feather-title">
+      <h2 class="function-title" id="feather-title">Drawing the soft edge</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="A soft-edged coral circle on deep purple"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>Fragment shader</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="Edit the feathered circle shader">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = smoothstep(radius - 0.08, radius, d);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">Run shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="clamp-slide" class="function-slide" hidden aria-labelledby="clamp-title">
+      <h2 class="function-title" id="clamp-title">Keeping a value in range with clamp</h2>
+      <figure class="screen-figure">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="Plot of y against x. Below min, y stays at min. Between min and max, y equals x. Above max, y stays at max.">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M44 282H370l-8 -4m8 4l-8 4 M51 295V62l-4 8m4 -8l4 8"/>
+            <path d="M51 109H295V282 M51 233H121V282" stroke-dasharray="4 6"/>
+          </g>
+          <path d="M52 233H121L295 109H358" fill="none" stroke="#c4eb7d" stroke-width="4"/>
+          <g fill="#f7f5eb" font-size="16" font-family="system-ui" text-anchor="middle">
+            <text x="51" y="45">y</text><text x="365" y="306">x</text>
+            <text x="26" y="238">min</text><text x="26" y="115">max</text>
+            <text x="121" y="308">min</text><text x="295" y="308">max</text>
+          </g>
+        </svg>
+        <figcaption>y = clamp(x, min, max)</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3>clamp(x, min, max)</h3>
+        <p>Below the lower limit, return min. Above the upper limit, return max. Between the limits, return the input unchanged.</p>
+      </div>
+    </section>
+    <section id="radial-slide" class="function-slide circle-example" hidden aria-labelledby="radial-title">
+      <h2 class="function-title" id="radial-title">Drawing a radial gradient with clamp</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="Radial gradient from a coral center to deep purple"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>Fragment shader</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="Edit the radial gradient shader">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = clamp(d / radius, 0.0, 1.0);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">Run shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="gradient-results" class="function-slide" hidden aria-labelledby="gradient-results-title">
+      <h2 class="function-title" id="gradient-results-title">Two radial gradients side by side</h2>
+      <figure class="gradient-preview">
+        <canvas class="blank-screen" aria-label="Radial gradient using smoothstep"></canvas>
+        <figcaption class="length-explanation">
+          <pre><code aria-hidden="true"></code><textarea aria-label="Edit the smoothstep blend factor" wrap="off" spellcheck="false">smoothstep(0.0, 1.0, d / radius)</textarea></pre>
+          <output class="error" role="status"></output>
+        </figcaption>
+      </figure>
+      <figure class="gradient-preview">
+        <canvas class="blank-screen" aria-label="Radial gradient using clamp"></canvas>
+        <figcaption class="length-explanation">
+          <pre><code aria-hidden="true"></code><textarea aria-label="Edit the clamp blend factor" wrap="off" spellcheck="false">clamp(d / radius, 0.0, 1.0)</textarea></pre>
+          <output class="error" role="status"></output>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="final-slide" class="function-slide circle-example" hidden aria-labelledby="final-title">
+      <h2 class="function-title" id="final-title">Combining the gradient and the feathered edge</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="A gold-to-coral disk with a feathered edge fading into deep purple"></canvas>
+        <figcaption>Gradient fill with a feathered edge</figcaption>
+      </figure>
+      <div class="length-explanation application">
+        <h3>Fragment shader</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="Edit the final shader"></textarea></pre>
+        <button class="run" type="button">Run shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="summary-slide" class="function-slide" hidden aria-labelledby="summary-title">
+      <h2 id="summary-title" class="function-title">Recap</h2>
+      <ul class="summary-list">
+        <li><strong>clamp</strong> limits the distance-to-radius ratio to 0–1, giving the blend factor for a radial gradient.</li>
+        <li><strong>smoothstep</strong> raises the background share smoothly from 0 to 1 across the feathered band.</li>
+      </ul>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="Presentation controls">
+    <button type="button" id="back" hidden>← Previous</button>
+    <button type="button" id="next-slide">Next →</button>
+    <button type="button" id="fullscreen" aria-keyshortcuts="F" hidden>Fullscreen</button>
+  </nav>
+  <output id="slide-counter" aria-label="Slide number" hidden>01/10</output>
+</body>
+</html>

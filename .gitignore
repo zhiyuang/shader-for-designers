@@ -1,0 +1,17 @@
+# Local files and development caches
+.DS_Store
+node_modules/
+.vite/
+.vite-temp/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Copied full-length recordings. Keep the clips used by the slides.
+course-[0-9][0-9].mp4
+course-[0-9][0-9].mov
+
+# Local logo explorations
+/assets/brand/concepts/
+
+# The lesson pages load slides/dist/ directly, so keep those bundles.

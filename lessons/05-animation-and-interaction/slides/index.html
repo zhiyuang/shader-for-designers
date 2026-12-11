@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动效和交互 · 给设计师的 Shader 课程 05</title>
+  <link rel="stylesheet" href="../slides/src/cover.css">
+  <script defer src="../shared/shader-program.js"></script>
+  <script defer src="../slides/runtime/presentation.js"></script>
+</head>
+<body>
+  <main data-view="cover" aria-label="第五集封面">
+    <header>
+      <p><span class="episode">05</span><span>给设计师的<br>Shader 课程</span></p>
+      <h1>动效和交互<span lang="en">Animation and Interaction</span></h1>
+    </header>
+    <div class="stage" role="img" aria-label="随鼠标移动、缓缓伸缩的柔光">
+      <div class="trail trail-faint"></div>
+      <div class="trail trail-near"></div>
+      <div class="spot"><div class="glow"></div>
+        <svg class="hand" viewBox="0 0 52 58" aria-hidden="true">
+          <g stroke="#422b39" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path fill="#fff2d6" d="M19 43c-4-3-7-8-10-12-3-4-1-8 2-8 3 0 6 4 8 6l-5-21c-1-6 6-8 8-2l5 16-1-5c-1-5 6-7 8-2l2 6-1-4c0-4 6-5 8 0l1 5c1-4 6-4 7 1 2 10 0 18-5 23l-3 3-20 1Z"/>
+            <path fill="#ffac9b" d="M20 46q10 2 22-3l2 7q-9 6-22 5Z"/>
+          </g>
+          <ellipse cx="29" cy="34" rx="1.2" ry="1.8" fill="#563542"/>
+          <ellipse cx="39" cy="32" rx="1.2" ry="1.8" fill="#563542"/>
+          <path d="M32 36q3 3 5-1" fill="none" stroke="#744651" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">最终效果</h2>
+      <figure>
+        <canvas width="600" height="600" aria-label="跟随鼠标伸缩的渐变圆"></canvas>
+        <figcaption>移动鼠标，光随之移动。停下鼠标，光仍会缓缓伸缩。</figcaption>
+      </figure>
+      <output id="render-error" role="status"></output>
+    </section>
+    <section id="inputs" hidden aria-labelledby="inputs-title">
+      <h2 id="inputs-title">时间与鼠标位置</h2>
+      <p class="inputs-intro">每次绘制新的一帧，程序都会把当前时间和鼠标位置传给 Shader。</p>
+      <figure>
+        <h3>时间轴与画面刷新</h3>
+        <div class="timeline">
+          <span class="timeline-rate">以 60 帧/秒为例 · 慢放示意</span>
+          <ol aria-label="四次连续的画面刷新">
+            <li class="active"><span>第 1 帧</span><b>0 ms</b></li>
+            <li><span>第 2 帧</span><b>16.7 ms</b></li>
+            <li><span>第 3 帧</span><b>33.3 ms</b></li>
+            <li><span>第 4 帧</span><b>50 ms</b></li>
+          </ol>
+        </div>
+        <figcaption>每帧间隔约 <span>16.7 ms</span></figcaption>
+        <p>每个刻度代表一次刷新，显示下一帧画面。</p>
+      </figure>
+      <figure>
+        <h3>鼠标位置</h3>
+        <div class="input-field" id="mouse-field">
+          <i id="mouse-crosshair" aria-hidden="true"></i>
+          <small class="origin">(0, 0)</small><small class="corner">(1, 1)</small>
+        </div>
+        <figcaption><span>uMouse</span> <b id="coordinates">(0.50, 0.50)</b></figcaption>
+        <p>向右移动，x 增大；向上移动，y 增大。</p>
+      </figure>
+    </section>
+    <section id="uniform" hidden aria-labelledby="uniform-title">
+      <h2 id="uniform-title">uniform：一次绘制，共享一个值</h2>
+      <p class="inputs-intro">uniform 是 Shader 的只读输入。程序在绘制前设置它，每个片元都读到同一个值。</p>
+      <figure class="uniform-flow">
+        <svg viewBox="0 -66 860 304" role="img" aria-label="左侧的 JavaScript 渲染代码在绘制前设置 uTime，右侧的 GLSL 片元着色器在各个片元中读取同一个值">
+          <!-- A host code window and a grid of fragment invocations. -->
+          <g class="flow-icon" transform="translate(20 -51)" aria-hidden="true">
+            <path d="M1 1h54v39H1z M1 11h54 M6 6h3m4 0h3m4 0h3"/>
+            <path d="m17 18-7 7 7 7m20-14 7 7-7 7m-7-16-6 18"/>
+          </g>
+          <g class="flow-icon" transform="translate(546 -51)" aria-hidden="true">
+            <path d="M1 1h39v39H1z M14 1v39m13-39v39M1 14h39M1 27h39"/>
+            <path d="M15 15h11v11H15z" fill="currentColor" stroke="none"/>
+          </g>
+          <g class="flow-role"><text x="86" y="-23">渲染代码 · JavaScript</text><text x="600" y="-23">片元着色器 · GLSL</text></g>
+          <g class="flow-label"><text x="155" y="28">绘制前设置 uTime</text><text x="676" y="28">绘制时读取 uTime</text></g>
+          <g class="flow-lines"><path d="M265 136H415 M415 66V206 M415 66H546 M415 136H546 M415 206H546"/>
+            <path d="m536 60 10 6-10 6 m0 58 10 6-10 6 m0 58 10 6-10 6"/></g>
+          <rect x="42" y="99" width="223" height="74" rx="4"/>
+          <g class="flow-node"><text x="154" y="144">uTime = <tspan data-time>1.00</tspan></text></g>
+          <g class="flow-fragments">
+            <text x="676" y="74">片元 A　<tspan data-time>1.00</tspan></text>
+            <text x="676" y="144">片元 B　<tspan data-time>1.00</tspan></text>
+            <text x="676" y="214">片元 C　<tspan data-time>1.00</tspan></text>
+          </g>
+        </svg>
+        <figcaption id="uniform-caption">本次绘制：程序把时间设为 1.00 秒。</figcaption>
+      </figure>
+    </section>
+    <section id="recap" hidden aria-labelledby="recap-title">
+      <h2 id="recap-title">Shader 里使用 Uniform</h2>
+      <figure>
+        <canvas aria-label="第四课的渐变圆"></canvas>
+        <figcaption>径向渐变与羽化</figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑第四课的最终着色器"></textarea></pre>
+        <button type="button" id="run">运行 Shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+    <section id="sine" hidden aria-labelledby="sine-title">
+      <h2 id="sine-title">sin() 与 cos() 的周期变化</h2>
+      <figure class="sine-graph">
+        <svg viewBox="0 0 400 265" role="img" aria-label="正弦和余弦曲线在零到二π之间各完成一次循环">
+          <text class="sin-key" x="40" y="24">sin(uTime)</text><text class="cos-key" x="196" y="24">cos(uTime)</text>
+          <path class="guides" d="M40 60H362 M40 210H362 M120 60V210 M280 60V210"/>
+          <path class="axes" d="M40 40V223 M32 135H375l-7 -4m7 4-7 4"/>
+          <g text-anchor="end"><text x="30" y="65">1</text><text x="30" y="141">0</text><text x="30" y="216">−1</text></g>
+          <g text-anchor="middle"><text x="40" y="241">0</text><text x="120" y="241">π/2</text><text x="200" y="241">π</text><text x="280" y="241">3π/2</text><text x="360" y="241">2π</text></g>
+          <text x="304" y="123">uTime</text>
+          <polyline id="wave"/><polyline id="cos-wave"/><circle id="sample" r="6"/><circle id="cos-sample" r="5"/>
+        </svg>
+        <figcaption><label>uTime <input type="range" min="0" max="400" step="1" value="100" aria-label="选择正弦曲线上的时间"></label></figcaption>
+        <p id="sine-value"></p>
+      </figure>
+      <div id="sine-intro"><h3>sin(x) 与 cos(x)</h3><p>角度 x 以弧度表示。两条曲线都在 −1 和 1 之间往复，每隔 2π 重复一次。</p><p>从 x = 0 开始，cos 已在波峰，sin 再过四分之一个周期才到波峰。</p></div>
+      <div id="sine-effect" class="code-panel" hidden>
+        <canvas width="400" height="400" aria-label="当前时间对应的渐变圆"></canvas>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑半径表达式">float radius = 0.42 + 0.05 * sin(uTime);</textarea></pre>
+        <button type="button">运行 Shader</button><output role="status"></output>
+        <p>原式中，波峰半径为 0.47，波谷为 0.37。距圆心 0.40 的片元在波谷时落到圆外。</p>
+      </div>
+    </section>
+    <section id="summary" hidden aria-labelledby="summary-title">
+      <h2 id="summary-title">小结</h2>
+      <ul class="summary-list">
+        <li><strong>uniform</strong> 把时间和鼠标位置传给 Shader。同一次绘制中，各片元读到相同的值。</li>
+        <li><strong>sin()/cos()</strong> 的值在 −1 和 1 之间周期变化，可用来改变光斑的半径和位置。</li>
+      </ul>
+      <figure>
+        <canvas width="600" height="600" aria-label="光斑半径周期变化，圆心沿圆轨道运动"></canvas>
+        <figcaption>圆心沿轨道移动，光斑同时伸缩。</figcaption>
+        <output role="status"></output>
+      </figure>
+    </section>
+  </main>
+  <span id="counter" hidden>01/06</span>
+  <div class="slide-nav">
+    <button type="button" id="previous" hidden>← 上一页</button>
+    <button type="button" id="next">下一页 →</button>
+    <button type="button" id="fullscreen" aria-keyshortcuts="F" hidden>全屏</button></div>
+</body>
+</html>

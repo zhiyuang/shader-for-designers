@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>坐标和颜色 · Shader for Designers</title>
+    <link rel="stylesheet" href="article.css">
+    <script defer src="../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="课程导航">
+        <span class="brand">
+          <img width="26" height="26" src="../../assets/brand/course-mark.png" alt="">
+          <span>给设计师的 Shader 课程</span>
+        </span>
+        <details class="picker">
+          <summary>第 02 课<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../01-what-is-a-shader/index.html"><small>01</small>什么是 Shader？</a>
+            <a href="../02-coordinates-and-color/index.html" aria-current="page"><small>02</small>坐标和颜色</a>
+            <a href="../03-draw-a-circle/index.html"><small>03</small>Shader 画圆</a>
+            <a href="../04-radial-gradients-and-feathering/index.html"><small>04</small>径向渐变与羽化</a>
+            <a href="../05-animation-and-interaction/index.html"><small>05</small>动效和交互</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="en/" hreflang="en" aria-label="Switch to English">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="en">EN</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">给设计师的 Shader 课程 · 第 02 课</p>
+            <h1>坐标和颜色</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">盖文</span>
+              <a href="slides/dist/index.html">打开完整课件</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>本课目录 <span>6 个小节</span></summary>
+          <nav aria-label="本课目录">
+            <ol>
+              <li><a href="#section-1"><span>01</span>坐标和颜色</a></li>
+              <li><a href="#section-2"><span>02</span>本节课效果</a></li>
+              <li><a href="#section-3"><span>03</span>着色器</a></li>
+              <li><a href="#section-4"><span>04</span>着色器代码</a></li>
+              <li><a href="#section-5"><span>05</span>坐标</a></li>
+              <li><a href="#section-6"><span>06</span>小结与答疑</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>坐标和颜色</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="坐标和颜色" src="slides/dist/index.html?embed=1#cover"></iframe>
+        </figure>
+        <p>Hello，大家好，欢迎来到《给设计师的 Shader 课程》第二节。今天我们会讲一下坐标和颜色。</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>本节课效果</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="本节课效果" src="slides/dist/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>首先我们可以看一下这节课会实现的效果。左边是一个初始屏幕，这节课我们会在这个屏幕上绘制出一个渐变的颜色。</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>着色器</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="着色器" src="slides/dist/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>看过上节课视频的同学应该记得，我们在介绍图形渲染管线的时候，提到过两种着色器，分别是片元着色器和顶点着色器。这里就可以看到一个非常简单的例子。<strong>经过这两个着色器绘制出来的图形是什么样的？</strong>可以看到，屏幕上渲染出了一整片红色。</p>
+        <p>这里需要提到的一点是，我们在这几节课里用到的着色器，大部分都是片元着色器，可以说 99% 都是。<strong>顶点着色器为什么很少会用到呢？</strong>因为在 3D 场景里，我们更多是从外部传一些模型的数据给 Shader。每个模型会有不同的顶点数据，比如这个顶点所包含的颜色、法线。我们这门课更多是面向平面设计，做的这些效果，在片元着色器里就可以实现。</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>着色器代码</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="着色器代码" src="slides/dist/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>接下来我们看一下，片元着色器里这部分代码具体是怎么运行的。首先可以看到，它有一个主函数，叫作 <code>main</code>。有编程经验的同学会知道，很多程序都有一个入口函数，Shader 里也是一样的。看到 <code>main</code>，就知道这里是片元着色器代码的入口。</p>
+        <p>在第二行，我们可以看到一个 <code>vec4</code>。这里的 <code>vec</code> 是英文 vector 的缩写，就是「矢量」的意思。后面我们还会看到 <code>vec2</code>、<code>vec3</code>、<code>vec4</code>，分别代表二维、三维和四维矢量。四维矢量在这里用来表示颜色：<code>vec4(1.0, 0.0, 0.0, 1.0)</code> 等同于我们熟悉的 <code>rgba(255, 0, 0, 1)</code>，是红色。</p>
+        <p><strong>那 <code>outColor</code> 是什么呢？</strong>它代表我们要给当前片元赋一个什么样的颜色。这里的等号，就意味着我们要把右边这个红色赋给当前的片元。</p>
+        <p><strong>这里就要回到一个比较基础的概念：到底什么是片元？</strong>以左边这个屏幕为例，每个小方块代表一个像素。为了看懂这个例子，可以先把片元和它对应的像素看成同一格。它们到底有什么区别，我们放到这节课最后再讲。</p>
+        <p>现在我们给一个片元赋上红色，这个函数执行完，屏幕上就有一个位置被画成红色了。<strong>但是屏幕上有很多很多个像素，这时候会发生什么呢？</strong>GPU 会同时为很多片元执行这段代码，把每一次算出来的结果放到对应的位置上。因为每次给的都是红色，所以最后整张屏幕就都变红了。</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>坐标</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="坐标" src="slides/dist/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>在屏幕上绘制完颜色以后，接下来看一下，在片元着色器的视角里，坐标是怎么表示的。屏幕的左下角是坐标原点，横向是横坐标，纵向是纵坐标。沿着底边走到右下角，就是（宽度，0）；右上角是（宽度，高度）；左上角是（0，高度）。</p>
+        <p>实际用的时候会遇到一个问题：每个用户的屏幕宽度和高度都不一样。我们总不能针对每一种屏幕尺寸，都在 Shader 里做一次特殊处理。所以写着色器代码的时候，一般会先做一次<strong>归一化，把坐标的范围放到 0 到 1 之间</strong>。这样一来，右下角就变成了 <code>(1, 0)</code>，右上角是 <code>(1, 1)</code>，左上角是 <code>(0, 1)</code>。后面的处理都可以在这个区间里做。</p>
+        <p><strong>具体怎么转换呢？</strong>只需要加一行代码：<code>vec2 uv = gl_FragCoord.xy / uResolution;</code>。这里做的是一个除法。分子 <code>gl_FragCoord.xy</code> 是当前片元还没有归一化的原始坐标；分母 <code>uResolution</code> 是整个画布的分辨率。<strong>横坐标除以宽度，纵坐标除以高度</strong>，得到一个二维矢量 <code>uv</code>。因为原始坐标不会超出画布的宽和高，除完以后的值也就不会大于 1。</p>
+        <p>接下来我们尝试给不同的片元赋上不同的颜色。我把颜色的前两位设成这个片元的坐标，第三位先保持为 0。比如左下角的坐标是 <code>(0, 0)</code>，红和绿都是 0，蓝也是 0，所以是黑色。右下角的坐标是 <code>(1, 0)</code>，画出来就是红色；右上角是 <code>(1, 1)</code>，画出来是黄色；左上角是 <code>(0, 1)</code>，对应的是绿色。</p>
+        <p><strong>那么把整个屏幕上所有的片元都画出来，会是什么效果呢？</strong>点到最后一步，看看这行代码：<code>outColor = vec4(uv.x, uv.y, 0.0, 1.0);</code>。颜色的第一位是横坐标 <code>uv.x</code>，第二位是纵坐标 <code>uv.y</code>。四个角还是刚才那四种颜色。它们之间有非常多的像素，每个位置的数值都只变一点，所以画出来的颜色是渐变的，中间不会突然跳一下。</p>
+        <p>这时候也可以像视频里那样，改一下颜色的数值再运行。把绿色固定为 0、蓝色固定为 1，让红色跟着横坐标变，画面就从左边的蓝色过渡到右边的紫红色。再把红色固定为 0，让绿色跟着纵坐标变，蓝色仍然是 1，渐变就换了方向，从下方的蓝色过渡到上方的青色。</p>
+        <p>到这里，就实现了这节课最初想达到的效果。片元着色器只有四行代码，我们已经看到了坐标怎么表示、怎么做归一化，以及怎么给每个片元赋上颜色。</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>小结与答疑</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="小结与答疑" src="slides/dist/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>最后我们回顾一下这节课留下来的两个问题。第一个，<strong>片元和像素到底是什么关系？</strong> 从位置上看，片元和它对应的像素都在画布上的同一格。<strong>那为什么在这里叫片元着色器，而不直接叫像素着色器呢？</strong></p>
+        <p>主要原因是，片元是绘制过程中的一个中间状态。在刚才这个简单的例子里，我们给一个片元赋予颜色，就直接看到了那个像素的颜色。但在更复杂的场景中，<strong>同一个像素位置可以有多个片元</strong>。渲染管线还要决定哪些片元留下来，它们的颜色要不要混合，最后才得到屏幕上那个像素的颜色。所以这里先记住一点：它们可以对应同一个位置，片元代表的是中间状态。</p>
+        <p>最后一个问题，也是我很希望在课程一开始就跟大家交流的：<strong>这门课会有很多代码吗？</strong> 对没有编程经验的同学来说，看到一门课里有代码，多少会觉得学习曲线有点陡。我们在 Shader 里每遇到一个新方法、新函数，都会尽量用画面做演示，用通俗的话讲清楚：它是干什么的，有什么用，改动参数会让画面发生什么变化。</p>
+        <p>我觉得这在 vibe coding 的时代很重要。有时候我们并不需要自己手写代码，但如果知道它是干什么的、参数怎么调，就能给大模型更多细节，得到更想要的效果。课程后面我也会尝试用这种方式，带大家让大模型修改 Shader 代码，一起做出想要的效果。所以不用太担心写代码这件事。</p>
+        <p>好的，最后还是希望大家能够一键三连，这是我把这个课程进行下去的最大动力。谢谢大家。</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">继续学习</h2>
+          <div><a href="../03-draw-a-circle/index.html"><small>第 03 课</small>Shader 画圆</a><a href="../01-what-is-a-shader/index.html"><small>第 01 课</small>什么是 Shader？</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

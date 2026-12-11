@@ -1,0 +1,12 @@
+@import url("../../assets/styles/lesson.css");
+
+@font-face{
+  font-family:"LXGW WenKai";
+  src:url("../../assets/fonts/lxgw-wenkai/lesson-04.woff") format("woff");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+article > p{font-family:"LXGW WenKai","Kaiti SC",KaiTi,serif}
+
+.cover img{object-fit:cover}

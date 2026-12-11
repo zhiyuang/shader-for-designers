@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坐标和颜色 · 给设计师的 Shader 课程 02</title>
+  <link rel="stylesheet" href="./slide.css">
+  <script type="module" src="./gradient.ts"></script>
+  <script type="module" src="./presentation.ts"></script>
+</head>
+<body>
+  <main aria-label="第二集：坐标和颜色">
+    <header class="cover-copy">
+      <p><span class="episode">02</span>给设计师的 Shader 课程</p>
+      <h1>坐标和颜色 <span lang="en">Coordinates and Color</span></h1>
+    </header>
+    <h1><span class="title-icon" aria-hidden="true">🎯</span><span id="slide-title">本节课效果</span></h1>
+    <figure>
+      <canvas id="board" role="img" aria-label="空白正方形网格"></canvas>
+      <span class="origin-cell" aria-hidden="true"></span>
+      <span class="coord-label" id="origin-label" aria-hidden="true">(0, 0)</span>
+      <span id="normalized-label" aria-hidden="true">归一化坐标</span>
+      <span class="axes" aria-hidden="true">
+        <span class="axis axis-x"></span><span class="axis axis-y"></span>
+        <span class="coord-label corner-x">(width, 0)</span>
+        <span class="coord-label corner-y">(0, height)</span>
+        <span class="coord-label corner-xy">(width, height)</span>
+      </span>
+      <canvas id="shader-preview" role="img" aria-label="Shader 渲染预览" hidden></canvas>
+      <figcaption id="board-caption">初始屏幕</figcaption>
+    </figure>
+    <figure id="result" aria-hidden="true">
+      <canvas id="gradient" width="256" height="256" role="img" aria-label="坐标渐变：从左到右红色增强，从下到上绿色增强"></canvas>
+      <figcaption>经过Shader渲染</figcaption>
+    </figure>
+    <img id="coordinate-reference" src="./coordinate-reference.png" alt="坐标渐变示意图，左下角为 (0, 0)，右上角为 (1, 1)" hidden>
+    <section class="summary-question" aria-labelledby="vertex-question">
+      <h2 id="vertex-question">顶点着色器是干什么的?</h2>
+      <div id="vertex-answer" hidden>
+        <p>它计算每个顶点的位置，把结果写入 <code>gl_Position</code>。</p>
+        <p>移动、旋转或缩放模型，处理相机视角的变化，以及用骨骼动画让模型变形，都会用到顶点着色器。</p>
+      </div>
+    </section>
+    <section class="summary-question" aria-labelledby="fragment-question" hidden>
+      <h2 id="fragment-question">片元和像素的关系是什么？</h2>
+      <div hidden>
+        <p><strong>从位置上看，片元和它对应的像素都在画布上的同一格。</strong></p>
+        <p>三角形覆盖这一格时，会生成一个片元，片元着色器为它计算颜色。多个三角形覆盖同一格时，就会有多个片元对应同一个像素。</p>
+      </div>
+    </section>
+    <section class="summary-question" aria-labelledby="course-code-question" hidden>
+      <h2 id="course-code-question">这门课会有很多代码部分吗？</h2>
+      <div hidden>
+        <p>会写一些代码，也会用到 Shader 里的基础函数。每遇到一个新函数，我们都会结合画面，用通俗的话讲清楚它有什么用、改动参数会让画面发生什么变化。</p>
+        <p>这门课的目标，是让设计师能用这些函数做出自己想要的视觉效果。</p>
+      </div>
+    </section>
+    <span class="direction" aria-hidden="true"></span>
+    <section class="editor" hidden>
+      <div class="editor-heading">
+        <label id="fragment-label" for="shader-source" hidden>片元着色器<span id="cell-pulses" aria-hidden="true"></span></label>
+        <div class="shader-tabs" role="tablist" aria-label="着色器阶段">
+          <button type="button" role="tab" id="fragment" aria-selected="true" aria-controls="shader-panel">片元着色器</button>
+          <button type="button" role="tab" id="vertex" aria-selected="false" aria-controls="shader-panel" tabindex="-1">顶点着色器</button>
+        </div>
+      </div>
+      <div class="code-block" id="shader-panel" role="tabpanel" aria-labelledby="fragment">
+        <pre id="highlighted-source" aria-hidden="true"></pre>
+        <textarea wrap="off" id="shader-source" aria-labelledby="fragment" spellcheck="false" autocapitalize="off">void main() {
+  outColor = vec4(1.0, 0.0, 0.0, 1.0);
+}</textarea>
+      </div>
+      <button type="button" id="run">运行 Shader</button>
+      <output id="compile-status" aria-live="polite"></output>
+      <span class="row-note entry-note"><span class="term">main():</span> 入口函数</span>
+      <div class="row-note normalization-note">
+        <div><span class="term">gl_FragCoord:</span> 当前片元的坐标</div>
+        <div><span class="term">uResolution:</span> 画布的分辨率</div>
+      </div>
+      <div class="row-note color-note">
+        <div><span class="term">vec4:</span> 四维矢量，还有 vec3, vec2</div>
+        <div>等同于 rgba(255, 0, 0, 1)</div>
+        <div><span class="term">outColor:</span> 给片元的颜色赋值</div>
+      </div>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="幻灯片导航">
+    <button type="button" id="back" hidden>← 上一页</button>
+    <button type="button" id="next-slide" hidden>下一页 →</button>
+  </nav>
+  <button type="button" id="fullscreen" aria-keyshortcuts="F" title="全屏 (F)" hidden>全屏</button>
+</body>
+</html>

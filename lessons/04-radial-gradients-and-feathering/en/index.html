@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Radial Gradients and Feathering · Shader for Designers</title>
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="Course navigation">
+        <span class="brand">
+          <img width="26" height="26" src="../../../assets/brand/course-mark.png" alt="">
+          <span>Shader for Designers</span>
+        </span>
+        <details class="picker">
+          <summary>Lesson 04<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../../01-what-is-a-shader/en/"><small>01</small>What Is a Shader?</a>
+            <a href="../../02-coordinates-and-color/en/"><small>02</small>Coordinates and Color</a>
+            <a href="../../03-draw-a-circle/en/"><small>03</small>Drawing a Circle</a>
+            <a href="../../04-radial-gradients-and-feathering/en/" aria-current="page"><small>04</small>Radial Gradients and Feathering</a>
+            <a href="../../05-animation-and-interaction/en/"><small>05</small>Animation and Interaction</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="../" hreflang="zh-CN" aria-label="切换到中文">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="zh-CN">中文</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">Shader for Designers · Lesson 04</p>
+            <h1>Radial Gradients and Feathering</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
+              <a href="slides/index.html">Open full slide deck</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>Contents <span>10 sections</span></summary>
+          <nav aria-label="Contents">
+            <ol>
+              <li><a href="#section-1"><span>01</span>Radial gradients and feathering</a></li>
+              <li><a href="#section-2"><span>02</span>The circle from Lesson 3</a></li>
+              <li><a href="#section-3"><span>03</span>Three ways to change a value</a></li>
+              <li><a href="#section-4"><span>04</span>Feathering an edge with smoothstep</a></li>
+              <li><a href="#section-5"><span>05</span>Drawing the soft edge</a></li>
+              <li><a href="#section-6"><span>06</span>Keeping a value in range with clamp</a></li>
+              <li><a href="#section-7"><span>07</span>Drawing a radial gradient with clamp</a></li>
+              <li><a href="#section-8"><span>08</span>Two radial gradients side by side</a></li>
+              <li><a href="#section-9"><span>09</span>Combining the gradient and the feathered edge</a></li>
+              <li><a href="#section-10"><span>10</span>Recap</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>Radial gradients and feathering</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Radial gradients and feathering" src="slides/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>Hi everyone! Today we’ll draw a gradient and feather its edge in a shader. Let’s look at the effect first. We’ve taken the circle from the last lesson and added a golden gradient that spreads outward from the center. At the edge, the color gradually fades into the deep purple background.</p>
+        <p>Watch what happens when I narrow the feather width. The edge becomes sharp, but the gold-to-coral gradient inside the circle is still there. Now I’ll reduce the gradient range. <strong>See how the golden area shrinks?</strong> If I change the radius of the whole circle, both the gradient and the feathering change with it. Let’s see how to build that.</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>The circle from Lesson 3</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="The circle from Lesson 3" src="slides/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>Last time, we calculated the distance <code>d</code> from each pixel to the center and used <code>step</code> to compare it with <code>radius</code>. Below the radius, the result is 0. At or beyond the radius, it’s 1. When we mix the colors, those are our only two choices, which gives the circle its sharp edge.</p>
+        <p><strong>What if we want values somewhere between 0 and 1?</strong> For that, we need a function that gives us a gradual transition.</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>Three ways to change a value</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Three ways to change a value" src="slides/index.html?embed=1#slide-3"></iframe>
+        </figure>
+        <p>Today we’ll look at two useful functions, <code>smoothstep</code> and <code>clamp</code>. On the left is the <code>step</code> function we just used. It returns 0 all the way up to the threshold. As soon as it reaches the threshold, it jumps to 1.</p>
+        <p>At the upper right is <code>smoothstep</code>. It follows an S-shaped curve. The value <strong>changes slowly at first, picks up speed in the middle, and slows down again as it approaches 1</strong>.</p>
+        <p>At the lower right is <code>clamp</code>. In this graph we’ve set the range to 0 through 1. The middle section is a straight line, so the change is linear. Outside that range, the output stays at the nearest endpoint. Let’s start with <code>smoothstep</code> and use it to soften the edge of our circle.</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>Feathering an edge with smoothstep</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Feathering an edge with smoothstep" src="slides/index.html?embed=1#slide-4"></iframe>
+        </figure>
+        <p><code>smoothstep</code> takes three arguments. The first two tell it where the transition starts and ends. The third is the position we want to test. For our circle, that’s the distance <code>d</code> from the pixel to the center.</p>
+        <p>Follow the graph on the left. Before <code>edge0</code>, the output stays at 0. At <code>edge0</code>, the curve slowly starts to rise. Halfway between the edges, the result is exactly 0.5. At <code>edge1</code>, it reaches 1 and stays there.</p>
+        <p>The formula in the small box on the right describes that curve. If you work with animation, it might remind you of an ease-in, ease-out curve.</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>Drawing the soft edge</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Drawing the soft edge" src="slides/index.html?embed=1#slide-5"></iframe>
+        </figure>
+        <p>Let’s return to the code and replace the <code>step</code> line with <code>smoothstep</code>. Our radius is 0.25. We start the transition at the radius minus 0.08, which is 0.17. It ends at the radius, 0.25.</p>
+        <p>From the center out to 0.17, every pixel stays coral. As we move farther out, the background color gradually mixes in. At the edge of the circle, the pixel is entirely deep purple.</p>
+        <p>Try changing 0.08 to 0.02 and running the shader. The edge looks much sharper. We’ve <strong>squeezed the same color transition into a narrower ring</strong>. This is the value we were changing with the feather-width slider at the start.</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>Keeping a value in range with clamp</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Keeping a value in range with clamp" src="slides/index.html?embed=1#slide-6"></iframe>
+        </figure>
+        <p>Now let’s look at <code>clamp</code>. With <code>smoothstep</code>, the value we’re testing comes last. With <code>clamp</code>, it comes first. The expression <code>clamp(x, min, max)</code> keeps <code>x</code> between <code>min</code> and <code>max</code>.</p>
+        <p>Suppose the limits are 0 and 1. If <code>x</code> is 0.4, the output stays at 0.4. Put in 1.3 and you get 1. Put in any negative number and you get 0. That’s why the graph on the left has a straight sloping line in the middle and horizontal lines at both ends. <strong>What will that look like as a gradient?</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-7"><span aria-hidden="true">07</span>Drawing a radial gradient with clamp</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Drawing a radial gradient with clamp" src="slides/index.html?embed=1#slide-7"></iframe>
+        </figure>
+        <p>We start with <code>d / radius</code>, the distance from the current point to the center divided by the radius. Then <code>clamp</code> keeps that ratio between 0 and 1. <strong>The blend changes linearly with distance</strong>.</p>
+        <p>At the center, the distance is 0, so the result after <code>clamp</code> is also 0 and the color is coral. Halfway out, the distance divided by the radius is 0.5. The blend is half coral and half deep purple.</p>
+        <p>At the edge, <code>d</code> divided by the radius is exactly 1, and the color is deep purple. Move beyond the circle and the ratio exceeds 1, but the outer <code>clamp</code> holds it at 1. That leaves the entire area outside the circle the same background color.</p>
+        <div class="slide-heading">
+          <h2 id="section-8"><span aria-hidden="true">08</span>Two radial gradients side by side</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Two radial gradients side by side" src="slides/index.html?embed=1#slide-8"></iframe>
+        </figure>
+        <p>Let’s compare <code>smoothstep</code> and <code>clamp</code>. Both circles have the same center, radius, and colors. Both take the distance divided by the radius as input. The left uses <code>smoothstep</code>, and the right uses <code>clamp</code>. This time, both transitions run all the way from the center to the edge so we can compare the curves directly.</p>
+        <p>Look just at the center of each circle. Both are coral. Now look at the ring halfway out. The colors there are essentially the same, too.</p>
+        <p>The difference is easier to see near the center, where <code>smoothstep</code> holds on to more coral, and near the edge, where it holds on to more deep purple. With <code>clamp</code>, the color changes at a steady rate from the center to the edge. Think back to the two curves. The S-shaped curve changes more slowly at both ends, so those colors extend over more of the circle.</p>
+        <div class="slide-heading">
+          <h2 id="section-9"><span aria-hidden="true">09</span>Combining the gradient and the feathered edge</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Combining the gradient and the feathered edge" src="slides/index.html?embed=1#slide-9"></iframe>
+        </figure>
+        <p>Now let’s use both functions on one circle. We’ll add a golden gradient that spreads outward from the center. Look at the two highlighted lines on the right. Each controls a different color blend.</p>
+        <p>The first uses <code>clamp</code> to calculate the linear blend factor <code>t</code>. The next <code>mix</code> uses that ratio to blend gold and coral. The second highlighted line calculates <code>edge</code>, which controls the feathering. The radius is 0.42 and the feather width is 0.15. From the center out to 0.27, all we see is <code>disk</code>, the gradient color we already calculated. Beyond 0.27, the background starts to mix in. At 0.42, the pixel is entirely background color.</p>
+        <p>Let’s change the range of the gold. In the calculation for <code>t</code>, replace the divisor <code>radius</code> with <code>(0.2 * radius)</code>. That brings the gold closer to the center. Now change <code>feather</code> from 0.15 to 0.01 and run the shader again. <strong>See how the soft band around the edge gets narrower?</strong></p>
+        <p>We’ve arrived at the effect from the beginning of the lesson. Those sliders were changing these very parameters.</p>
+        <div class="slide-heading">
+          <h2 id="section-10"><span aria-hidden="true">10</span>Recap</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Recap" src="slides/index.html?embed=1#slide-10"></iframe>
+        </figure>
+        <p>Today we used two functions you’ll see often in shaders. <code>clamp</code> keeps a value within a range, preserving the linear change between the limits. Think of <code>smoothstep</code> alongside the <code>step</code> function we learned earlier. It limits the output too, but gives us an S-shaped transition in between.</p>
+        <p>We’ll use both <code>clamp</code> and <code>smoothstep</code> again as we write more shaders. Thanks, everyone. That’s it for today!</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">Keep learning</h2>
+          <div><a href="../../05-animation-and-interaction/en/index.html"><small>Lesson 05</small>Animation and Interaction</a><a href="../../03-draw-a-circle/en/index.html"><small>Lesson 03</small>Drawing a Circle</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

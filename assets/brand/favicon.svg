@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Shader for Designers — pixel S</title>
+  <rect width="64" height="64" rx="12" fill="#243ACB"/>
+  <path fill="#FFF7E6" d="M40 12H22L12 22V30L18 36H40V40L36 44H12V52H42L52 42V34L46 28H24V24L28 20H40Z"/>
+  <path fill="#FFAD58" d="M44 12H52V20H44Z"/>
+</svg>

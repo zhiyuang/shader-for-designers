@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Coordinates and Color · Shader for Designers</title>
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="Course navigation">
+        <span class="brand">
+          <img width="26" height="26" src="../../../assets/brand/course-mark.png" alt="">
+          <span>Shader for Designers</span>
+        </span>
+        <details class="picker">
+          <summary>Lesson 02<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../../01-what-is-a-shader/en/"><small>01</small>What Is a Shader?</a>
+            <a href="../../02-coordinates-and-color/en/" aria-current="page"><small>02</small>Coordinates and Color</a>
+            <a href="../../03-draw-a-circle/en/"><small>03</small>Drawing a Circle</a>
+            <a href="../../04-radial-gradients-and-feathering/en/"><small>04</small>Radial Gradients and Feathering</a>
+            <a href="../../05-animation-and-interaction/en/"><small>05</small>Animation and Interaction</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="../" hreflang="zh-CN" aria-label="切换到中文">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="zh-CN">中文</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">Shader for Designers · Lesson 02</p>
+            <h1>Coordinates and Color</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
+              <a href="slides/index.html">Open full slide deck</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>Contents <span>6 sections</span></summary>
+          <nav aria-label="Contents">
+            <ol>
+              <li><a href="#section-1"><span>01</span>Coordinates and Color</a></li>
+              <li><a href="#section-2"><span>02</span>The finished effect</a></li>
+              <li><a href="#section-3"><span>03</span>Shaders</a></li>
+              <li><a href="#section-4"><span>04</span>Reading the shader code</a></li>
+              <li><a href="#section-5"><span>05</span>Coordinates</a></li>
+              <li><a href="#section-6"><span>06</span>Recap and questions</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>Coordinates and Color</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Coordinates and Color" src="slides/index.html?embed=1#cover"></iframe>
+        </figure>
+        <p>Hello everyone, and welcome to the second lesson of Shader for Designers. Today we’ll look at coordinates and color.</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>The finished effect</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="The finished effect" src="slides/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>First, let’s see what we’ll make. On the left is the screen we start with. By the end of the lesson, we’ll have drawn a color gradient across it.</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>Shaders</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Shaders" src="slides/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>If you watched the last lesson, you might remember two stages of the rendering pipeline, the fragment shader and the vertex shader. Here’s a very simple example of each. <strong>What do they draw together?</strong> Try running the shader. The whole screen turns red.</p>
+        <p>In these lessons, we’ll spend most of our time in the fragment shader. I’d say about 99% of it. <strong>Why so little time on vertex shaders?</strong> In a 3D scene, we usually send data from a model into the shader. Each model has its own vertex data, which can include colors and surface normals. Our course focuses on graphic design, and we can make the effects we need in the fragment shader.</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>Reading the shader code</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Reading the shader code" src="slides/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Let’s see how this fragment shader runs. First there’s a function called <code>main</code>. If you’ve done some programming, you’ll know that many programs have an entry point. A shader works the same way. When you see <code>main</code>, you’ve found where the fragment shader starts.</p>
+        <p>On the second line, we see <code>vec4</code>. The letters “vec” stand for vector. We’ll see <code>vec2</code>, <code>vec3</code>, and <code>vec4</code> throughout the course. They’re vectors with two, three, and four components. Here we use a four-component vector for a color. <code>vec4(1.0, 0.0, 0.0, 1.0)</code> gives us the same red as the familiar <code>rgba(255, 0, 0, 1)</code>.</p>
+        <p><strong>What’s <code>outColor</code>?</strong> It holds the color we want to give the current fragment. The equals sign assigns the red on the right to that fragment.</p>
+        <p>That brings us to a basic question. <strong>What exactly is a fragment?</strong> Look at the screen on the left. Each little square represents one pixel. For this example, imagine a fragment and its corresponding pixel occupying the same square. We’ll come back to the difference at the end of the lesson.</p>
+        <p>When the function assigns red to one fragment, one spot on the screen turns red. But the screen contains a lot of pixels. <strong>What happens to the rest?</strong> The GPU runs this code for many fragments at once. Each result goes to the corresponding position. Since every fragment gets the same red, the whole screen turns red.</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>Coordinates</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Coordinates" src="slides/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Now that we can draw a color, let’s look at the screen from the fragment shader’s point of view. The origin is at the bottom left. The x-axis runs horizontally and the y-axis vertically. Follow the bottom edge to the right and you reach <code>(width, 0)</code>. The top right is <code>(width, height)</code>, and the top left is <code>(0, height)</code>.</p>
+        <p>There’s a practical problem here. Everyone’s screen has a different width and height. We don’t want to write a special case for every screen size. So we usually start by <strong>normalizing the coordinates to a range from 0 to 1</strong>. Now the bottom right is <code>(1, 0)</code>, the top right is <code>(1, 1)</code>, and the top left is <code>(0, 1)</code>. We can do the rest of our work in that range.</p>
+        <p><strong>How do we convert the coordinates?</strong> Add one line, <code>vec2 uv = gl_FragCoord.xy / uResolution;</code>. This is a division. The numerator, <code>gl_FragCoord.xy</code>, is the current fragment’s position before normalization. The denominator, <code>uResolution</code>, is the resolution of the canvas. We <strong>divide x by the width and y by the height</strong> to get a two-component vector called <code>uv</code>. Since the original coordinates stay within the bounds of the canvas, neither result exceeds 1.</p>
+        <p>Now let’s give different fragments different colors. I’ll use the two coordinates for the first two color components and leave the third at 0. At the bottom left, the coordinates are <code>(0, 0)</code>. Red and green are both 0, and blue is 0, so we get black. At the bottom right, <code>(1, 0)</code> gives us red. At the top right, <code>(1, 1)</code> gives us yellow. At the top left, <code>(0, 1)</code> gives us green.</p>
+        <p><strong>What happens when we draw all the fragments?</strong> Click through to the last step and look at <code>outColor = vec4(uv.x, uv.y, 0.0, 1.0);</code>. The first color component is the horizontal coordinate, <code>uv.x</code>, and the second is the vertical coordinate, <code>uv.y</code>. The four corners keep the colors we just worked out. There are many pixels between them, and the values change only a little at each one. That gives us a smooth gradient.</p>
+        <p>Try changing the values and running the shader, just as I do in the video. Fix green at 0 and blue at 1, then let red vary with x. The color goes from blue on the left to magenta on the right. Now fix red at 0, let green vary with y, and keep blue at 1. The gradient changes direction, going from blue at the bottom to cyan at the top.</p>
+        <p>That’s the effect we set out to make. In just four lines of fragment shader code, we’ve seen how to represent coordinates, normalize them, and assign a color to each fragment.</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>Recap and questions</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Recap and questions" src="slides/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Let’s come back to two questions. First, <strong>how are fragments and pixels related?</strong> A fragment and its corresponding pixel occupy the same cell on the canvas. <strong>So why do we call this a fragment shader instead of a pixel shader?</strong></p>
+        <p>A fragment is an intermediate result during rendering. In our simple example, we gave a fragment a color and immediately saw that color at its pixel. In a more complex scene, <strong>several fragments can land at the same pixel</strong>. The rendering pipeline still has to decide which fragments survive and whether to blend their colors. Only then do we get the final pixel color. For now, remember that the positions can match even though the fragment is an intermediate result.</p>
+        <p>The last question is one I want to address early in the course. <strong>Will there be a lot of coding?</strong> If you haven’t programmed before, seeing code can make the learning curve look steep. Whenever we meet a new method or function, I’ll show it on screen and explain in everyday terms what it does, when it’s useful, and what changes in the image when you adjust a parameter.</p>
+        <p>I think that matters in the age of vibe coding. Sometimes you don’t have to write the code by hand. If you know what it does and how to adjust it, you can give a language model more specific directions and get closer to the effect you want. Later in the course, we’ll try asking a model to change shader code and build an effect together. So don’t worry too much about the programming.</p>
+        <p>If you’re enjoying the course, a like, a favorite, and a coin on Bilibili really help keep it going. Thank you!</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">Keep learning</h2>
+          <div><a href="../../03-draw-a-circle/en/index.html"><small>Lesson 03</small>Drawing a Circle</a><a href="../../01-what-is-a-shader/en/index.html"><small>Lesson 01</small>What Is a Shader?</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

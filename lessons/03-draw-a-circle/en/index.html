@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Drawing a Circle · Shader for Designers</title>
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="Course navigation">
+        <span class="brand">
+          <img width="26" height="26" src="../../../assets/brand/course-mark.png" alt="">
+          <span>Shader for Designers</span>
+        </span>
+        <details class="picker">
+          <summary>Lesson 03<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../../01-what-is-a-shader/en/"><small>01</small>What Is a Shader?</a>
+            <a href="../../02-coordinates-and-color/en/"><small>02</small>Coordinates and Color</a>
+            <a href="../../03-draw-a-circle/en/" aria-current="page"><small>03</small>Drawing a Circle</a>
+            <a href="../../04-radial-gradients-and-feathering/en/"><small>04</small>Radial Gradients and Feathering</a>
+            <a href="../../05-animation-and-interaction/en/"><small>05</small>Animation and Interaction</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="../" hreflang="zh-CN" aria-label="切换到中文">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="zh-CN">中文</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">Shader for Designers · Lesson 03</p>
+            <h1>Drawing a Circle</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
+              <a href="slides/index.html">Open full slide deck</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>Contents <span>11 sections</span></summary>
+          <nav aria-label="Contents">
+            <ol>
+              <li><a href="#section-1"><span>01</span>Drawing a circle</a></li>
+              <li><a href="#section-2"><span>02</span>Why draw a circle?</a></li>
+              <li><a href="#section-3"><span>03</span>Getting started</a></li>
+              <li><a href="#section-4"><span>04</span>Defining the circle</a></li>
+              <li><a href="#section-5"><span>05</span>Measuring distance with length()</a></li>
+              <li><a href="#section-6"><span>06</span>From the pixel to the center</a></li>
+              <li><a href="#section-7"><span>07</span>Drawing a circle with step() and mix()</a></li>
+              <li><a href="#section-8"><span>08</span>Inside or outside with step()</a></li>
+              <li><a href="#section-9"><span>09</span>Coloring the circle with mix()</a></li>
+              <li><a href="#section-10"><span>10</span>Playground</a></li>
+              <li><a href="#section-11"><span>11</span>Recap</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>Drawing a circle</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Drawing a circle" src="slides/index.html?embed=1#slide-0"></iframe>
+        </figure>
+        <p>Hi everyone! In this lesson, let’s draw a circle in a shader.</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>Why draw a circle?</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Why draw a circle?" src="slides/index.html?embed=1#slide-1"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p><strong>Why start with a circle?</strong> It’s one of the basic shapes we can draw in a shader, and we can build quite a few effects from it.</p>
+        <p>Drawing one also gives us a chance to try a few functions and techniques we’ll use for more complex effects later. Look at the radial gradient on the slide. It combines the circle we’ll draw today with the feathered edge we’ll make next time.</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>Getting started</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Getting started" src="slides/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>Let’s start with the code we already have. Last time we looked at normalized coordinates. We’ll keep using <code>uv</code> for those coordinates. Right now the whole screen is filled with the color we called <code>plum</code>. We’ll draw our circle on top of that.</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>Defining the circle</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Defining the circle" src="slides/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p><strong>Where should the center be, and how big should the radius be?</strong> Those are the first two things we need to decide.</p>
+        <p>Let’s put the center in the middle of the screen, at <code>(0.5, 0.5)</code>, and set the radius to 0.25. In normalized coordinates, the width and height of our square are both 1. So 0.25 is a quarter of the way across.</p>
+        <p><strong>Once we know the center and radius, how do we find the distance from any point on the screen to the center?</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>Measuring distance with length()</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Measuring distance with length()" src="slides/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Think back to the coordinates we use in a shader. Each position has an x and a y. If you <strong>subtract the coordinates of one point from those of another, you get a vector between the points</strong>. A vector has a length and a direction, and here we describe it with two components. For our distance, we want a single number. The shader gives us a built-in function called <code>length()</code> to calculate it.</p>
+        <p>Pass a vector to <code>length()</code> and it gives you that vector’s length. For our circle, the vector is <code>uv - center</code>. Here <code>uv</code> is the current pixel’s position and <code>center</code> is the center of the circle. Calling <code>length(uv - center)</code> gives us <code>d</code>, the distance between them.</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>From the pixel to the center</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="From the pixel to the center" src="slides/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Once we have the distance, the next step is simple. For each point on the screen, we check how far it is from the center. If it’s less than 0.25 away, we give it an orange color. Otherwise, we use the background color.</p>
+        <p>We can write that directly as an <code>if</code> statement. <strong>If the distance is less than the radius</strong>, set <code>outColor</code> to our orange color and return immediately. If the condition is false, the code continues and gives the fragment our original background color. Run the shader and take a look. We’ve drawn a circle.</p>
+        <p><strong>Is there another way to do this?</strong> A shader has plenty of built-in functions. We’ve already met <code>length()</code>. Let’s see how a couple of other functions can give us the same result.</p>
+        <div class="slide-heading">
+          <h2 id="section-7"><span aria-hidden="true">07</span>Drawing a circle with step() and mix()</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Drawing a circle with step() and mix()" src="slides/index.html?embed=1#slide-6"></iframe>
+        </figure>
+        <p>This time we’ll use two built-in functions, <code>step()</code> and <code>mix()</code>. Look at the two highlighted lines. That’s all it takes to get the effect we just made. <strong>What are those functions doing?</strong> They come up a lot in shader programming, so let’s look at each one.</p>
+        <div class="slide-heading">
+          <h2 id="section-8"><span aria-hidden="true">08</span>Inside or outside with step()</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Inside or outside with step()" src="slides/index.html?embed=1#slide-7"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>First up is <code>step(edge, x)</code>. It takes two values, <code>edge</code> and <code>x</code>. Look at the graph on the left. When <code>x</code> is below <code>edge</code>, the output is 0. When <code>x</code> reaches or passes <code>edge</code>, the output is 1. You can think of it like the condition in an <code>if</code> statement. A condition gives us true or false, while <code>step()</code> gives us the number 0 or 1.</p>
+        <p><strong>Why are those numbers useful?</strong> We can use them directly in the calculations that follow. In a moment, we’ll pass them to <code>mix()</code>.</p>
+        <p>Let’s see what <code>step()</code> produces on the screen. For <code>edge</code> we pass <code>radius</code>, the radius of our circle. For <code>x</code> we pass <code>d</code>, the distance from the current fragment to the center. If that distance is less than the radius we get 0. At the radius and beyond, we get 1.</p>
+        <p>Look at the mask on the left. For every fragment inside the circle, <code>mask</code> is 0. Outside the circle, it’s 1. <strong>How can we use this mask of zeros and ones to mix our colors?</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-9"><span aria-hidden="true">09</span>Coloring the circle with mix()</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Coloring the circle with mix()" src="slides/index.html?embed=1#slide-8"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Let’s look at <code>mix(a, b, t)</code>. It takes three inputs. Here <code>a</code> and <code>b</code> are colors, and we let <code>t</code> range from 0 to 1. The function blends the two colors according to <code>t</code>. In the formula on the slide, we multiply color <code>a</code> by its weight, <code>1 - t</code>, then add color <code>b</code> multiplied by its weight, <code>t</code>.</p>
+        <p>Try the example on the left. Our first color, <code>a</code>, is coral. The second, <code>b</code>, is plum, a deep purple. <strong>What happens to the color as we move the slider?</strong></p>
+        <p>Drag it all the way to the left. When <code>t</code> is 0, the output is coral, the value of <code>a</code>. Now drag it all the way to the right. At 1, the output is plum, the value of <code>b</code>.</p>
+        <p>As <code>t</code> increases from 0 to 1, the color gradually changes from coral to plum. Every position in between blends the two in a different proportion.</p>
+        <p><strong>What happens if we use the mask we just calculated with <code>step()</code> as our <code>t</code>?</strong> Inside the circle that mask is 0, and outside it’s 1.</p>
+        <p>The first color we pass to <code>mix()</code> is coral and the second is plum. Inside the circle, 0 selects coral, our orange-pink color. Outside the circle, 1 selects plum. Now we have a solid disk on a deep purple background.</p>
+        <div class="slide-heading">
+          <h2 id="section-10"><span aria-hidden="true">10</span>Playground</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Playground" src="slides/index.html?embed=1#slide-9"></iframe>
+        </figure>
+        <p>Let’s go back through the shader from the top. First we set the center to <code>(0.5, 0.5)</code> and the radius to 0.25. Then we use <code>length()</code> to calculate the distance from the current fragment to the center.</p>
+        <p>Once we have <code>d</code>, we define the background and circle colors. We use <code>step()</code> to get the circle mask, then <code>mix()</code> to choose between the colors. The inside is coral and the outside is plum. Our calculated color has three components. Add an alpha of 1 and assign the result to <code>outColor</code>. That gives us the filled circle.</p>
+        <p>Let’s change the code and see what happens. Try changing the center’s x coordinate to 0.2. That’s less than the radius, so part of the circle extends past the left edge. Now change the radius to 0.2 as well. The circle just touches the edge of the screen.</p>
+        <p>Move the center up a little and the circle moves up with it. We can move it to the right too. Try changing the mask calculation next. <strong>Invert the mask and the circle and background swap colors</strong>.</p>
+        <div class="slide-heading">
+          <h2 id="section-11"><span aria-hidden="true">11</span>Recap</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Recap" src="slides/index.html?embed=1#slide-10"></iframe>
+        </figure>
+        <p>We used three built-in functions today. <code>length()</code> measures a vector’s length. <code>step()</code> compares a value with a threshold and returns 0 or 1. And <code>mix()</code> blends two colors according to a value between 0 and 1.</p>
+        <p>That’s it for this lesson. Next time we’ll try gradients and feathered edges to give the image more depth. Thanks for watching!</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">Keep learning</h2>
+          <div><a href="../../04-radial-gradients-and-feathering/en/index.html"><small>Lesson 04</small>Radial Gradients and Feathering</a><a href="../../02-coordinates-and-color/en/index.html"><small>Lesson 02</small>Coordinates and Color</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

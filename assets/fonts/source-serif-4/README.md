@@ -1,0 +1,1 @@
+Source Serif 4 Regular from Google Fonts, self-hosted under the included SIL Open Font License. The WOFF2 subset uses weight 400 and optical size 18. It includes printable ASCII and the additional characters in the Lesson 5 English article (middle dot, Greek pi, curly quotation marks and apostrophe, and the minus sign).

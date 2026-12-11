@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordinates and Color · Shader for Designers 02</title>
+  <link rel="stylesheet" href="../../slides/src/slide.css">
+  <script defer src="../../shared/shader-program.js"></script>
+  <script defer src="../../slides/runtime/presentation.js"></script>
+</head>
+<body>
+  <main aria-label="Lesson 2 · Coordinates and Color">
+    <header class="cover-copy">
+      <p><span class="episode">02</span>Shader for Designers</p>
+      <h1>Coordinates<br>and Color</h1>
+    </header>
+    <h1><span class="title-icon" aria-hidden="true">🎯</span><span id="slide-title">The finished effect</span></h1>
+    <figure>
+      <canvas id="board" role="img" aria-label="Empty square grid"></canvas>
+      <span class="origin-cell" aria-hidden="true"></span>
+      <span class="coord-label" id="origin-label" aria-hidden="true">(0, 0)</span>
+      <span id="normalized-label" aria-hidden="true">Normalized coordinates</span>
+      <span class="axes" aria-hidden="true">
+        <span class="axis axis-x"></span><span class="axis axis-y"></span>
+        <span class="coord-label corner-x">(width, 0)</span>
+        <span class="coord-label corner-y">(0, height)</span>
+        <span class="coord-label corner-xy">(width, height)</span>
+      </span>
+      <canvas id="shader-preview" role="img" aria-label="Shader preview" hidden></canvas>
+      <figcaption id="board-caption">Starting screen</figcaption>
+    </figure>
+    <figure id="result" aria-hidden="true">
+      <canvas id="gradient" width="256" height="256" role="img" aria-label="Coordinate gradient with red increasing to the right and green increasing upward"></canvas>
+      <figcaption>Shader output</figcaption>
+    </figure>
+    <img id="coordinate-reference" src="../../slides/src/coordinate-reference.png" alt="Gradient diagram with (0, 0) at the bottom left and (1, 1) at the top right" hidden>
+    <section class="summary-question" aria-labelledby="vertex-question">
+      <h2 id="vertex-question">What does a vertex shader do?</h2>
+      <div id="vertex-answer" hidden>
+        <p>It computes each vertex’s position and writes the result to <code>gl_Position</code>.</p>
+        <p>A vertex shader can move, rotate, or scale a model, account for the camera view, and deform a model for skeletal animation.</p>
+      </div>
+    </section>
+    <section class="summary-question" aria-labelledby="fragment-question" hidden>
+      <h2 id="fragment-question">How are fragments and pixels related?</h2>
+      <div hidden>
+        <p><strong>A fragment and its corresponding pixel occupy the same cell on the canvas.</strong></p>
+        <p>When a triangle covers a cell, it generates a fragment. The fragment shader computes its color. If several triangles cover the same cell, several fragments correspond to one pixel.</p>
+      </div>
+    </section>
+    <section class="summary-question" aria-labelledby="course-code-question" hidden>
+      <h2 id="course-code-question">Will there be a lot of coding?</h2>
+      <div hidden>
+        <p>We’ll write some code and use basic shader functions. With each new function, we’ll look at what it does and how changing a parameter changes the image.</p>
+        <p>The goal is to give designers the tools to create the effects they imagine.</p>
+      </div>
+    </section>
+    <span class="direction" aria-hidden="true"></span>
+    <section class="editor" hidden>
+      <div class="editor-heading">
+        <label id="fragment-label" for="shader-source" hidden>Fragment shader<span id="cell-pulses" aria-hidden="true"></span></label>
+        <div class="shader-tabs" role="tablist" aria-label="Shader stages">
+          <button type="button" role="tab" id="fragment" aria-selected="true" aria-controls="shader-panel">Fragment shader</button>
+          <button type="button" role="tab" id="vertex" aria-selected="false" aria-controls="shader-panel" tabindex="-1">Vertex shader</button>
+        </div>
+      </div>
+      <div class="code-block" id="shader-panel" role="tabpanel" aria-labelledby="fragment">
+        <pre id="highlighted-source" aria-hidden="true"></pre>
+        <textarea wrap="off" id="shader-source" aria-labelledby="fragment" spellcheck="false" autocapitalize="off">void main() {
+  outColor = vec4(1.0, 0.0, 0.0, 1.0);
+}</textarea>
+      </div>
+      <button type="button" id="run">Run shader</button>
+      <output id="compile-status" aria-live="polite"></output>
+      <span class="row-note entry-note"><span class="term">main():</span> Entry point</span>
+      <div class="row-note normalization-note">
+        <div><span class="term">gl_FragCoord:</span> Current fragment coordinates</div>
+        <div><span class="term">uResolution:</span> Canvas resolution</div>
+      </div>
+      <div class="row-note color-note">
+        <div><span class="term">vec4:</span> Four components (vec3 has three, vec2 has two)</div>
+        <div>Here the color equals rgba(255, 0, 0, 1).</div>
+        <div><span class="term">outColor:</span> The color assigned to this fragment</div>
+      </div>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="Slide navigation">
+    <button type="button" id="back" hidden>← Previous</button>
+    <button type="button" id="next-slide" hidden>Next →</button>
+  </nav>
+  <button type="button" id="fullscreen" aria-keyshortcuts="F" title="Fullscreen (F)" hidden>Fullscreen</button>
+</body>
+</html>

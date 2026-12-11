@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="设计师 Shader 入门第一集。从一帧画面到屏幕，用一个纯色三角形认识片元着色器。">
+  <title>什么是 Shader？ · 给设计师的 shader 课程</title>
+  <link rel="stylesheet" href="slides.css">
+  <script src="slides.js" defer></script>
+  <script src="course-demos.js" defer></script>
+</head>
+<body>
+  <main class="viewer">
+    <div class="stage" id="stage" aria-label="第一集课件">
+      <section class="slide course-cover" id="slide-course-title" aria-labelledby="title-course">
+        <img class="course-cover-art" src="assets/course-cover.webp" width="1920" height="1080" alt="" fetchpriority="high">
+        <h1 id="title-course">给设计师的 <span><em>shader</em> 课程</span></h1>
+      </section>
+      <section class="slide video-slide" id="video-gpu-pipeline" aria-label="从画面到 GPU 流水线" hidden>
+        <video src="videos/shader-01-gpu-pipeline-with-screen-intro.mp4" poster="assets/video-gpu-pipeline.webp"
+          width="1920" height="1080" preload="none" playsinline aria-label="从画面到 GPU 流水线"></video>
+        <button class="video-play" type="button" aria-label="播放从画面到 GPU 流水线">
+          <span aria-hidden="true">▶</span>
+        </button>
+        <p class="video-caption" aria-hidden="true"><strong>从画面到 GPU 流水线</strong><span>0:35</span></p>
+        <button class="video-next" type="button">下一页 →</button>
+        <p class="video-error" role="alert" hidden>无法播放。<a href="videos/shader-01-gpu-pipeline-with-screen-intro.mp4">打开原视频</a></p>
+        <p class="folio" aria-hidden="true">01/09</p>
+      </section>
+      <section class="slide video-slide" id="video-software" aria-label="软件应用" hidden>
+        <video src="videos/shader-01-software-logo-transitions-figma-editor.mp4" poster="assets/video-software.webp"
+          width="1920" height="1080" preload="none" playsinline aria-label="软件应用"></video>
+        <button class="video-play" type="button" aria-label="播放软件应用">
+          <span aria-hidden="true">▶</span>
+        </button>
+        <p class="video-caption" aria-hidden="true"><strong>软件应用</strong><span>0:32</span></p>
+        <button class="video-next" type="button">下一页 →</button>
+        <p class="video-error" role="alert" hidden>无法播放。<a href="videos/shader-01-software-logo-transitions-figma-editor.mp4">打开原视频</a></p>
+        <p class="folio" aria-hidden="true">02/09</p>
+      </section>
+      <section class="slide video-slide" id="video-use-cases" aria-label="使用场景" hidden>
+        <video src="videos/shader-01-real-world-uses.mp4" poster="assets/video-use-cases.webp"
+          width="1920" height="1080" preload="none" playsinline aria-label="使用场景"></video>
+        <button class="video-play" type="button" aria-label="播放使用场景">
+          <span aria-hidden="true">▶</span>
+        </button>
+        <p class="video-caption" aria-hidden="true"><strong>使用场景</strong><span>0:25</span></p>
+        <button class="video-next" type="button">下一页 →</button>
+        <p class="video-error" role="alert" hidden>无法播放。<a href="videos/shader-01-real-world-uses.mp4">打开原视频</a></p>
+        <p class="folio" aria-hidden="true">03/09</p>
+      </section>
+      <section class="slide dark course-rationale" id="slide-course-rationale" aria-labelledby="title-course-rationale" hidden>
+        <h2 id="title-course-rationale">为什么需要这么一门课程</h2>
+        <p class="folio" aria-hidden="true">04/09</p>
+      </section>
+      <section class="slide video-slide" id="video-custom-shaders" aria-label="四个 Shader 实操" hidden>
+        <video src="videos/shader-01-why-learn-shader-custom-figma.mp4" poster="assets/video-custom-shaders.webp"
+          width="1920" height="1080" preload="none" playsinline aria-label="四个 Shader 实操"></video>
+        <button class="video-play" type="button" aria-label="播放四个 Shader 实操">
+          <span aria-hidden="true">▶</span>
+        </button>
+        <p class="video-caption" aria-hidden="true"><strong>四个 Shader 实操</strong><span>0:42</span></p>
+        <button class="video-next" type="button">下一页 →</button>
+        <p class="video-error" role="alert" hidden>无法播放。<a href="videos/shader-01-why-learn-shader-custom-figma.mp4">打开原视频</a></p>
+        <p class="folio" aria-hidden="true">05/09</p>
+      </section>
+      <section class="slide presenter" id="slide-presenter" aria-labelledby="title-presenter" hidden>
+        <div class="slide-top"><span>设计师 Shader 入门</span></div>
+        <h2 id="title-presenter">讲师介绍</h2>
+        <div class="presenter-details">
+          <p class="presenter-experience">多年大型科技公司开发经验</p>
+          <p class="presenter-stack-label" id="presenter-stack-label">主要技术栈</p>
+          <ul class="presenter-stack" aria-labelledby="presenter-stack-label">
+            <li>TypeScript</li>
+            <li>React / React Native</li>
+            <li>WebGL / WebGPU</li>
+          </ul>
+        </div>
+        <img class="presenter-portrait" src="assets/presenter.png" width="1254" height="1254" alt="讲师的插画头像">
+        <p class="folio" aria-hidden="true">06/09</p>
+      </section>
+      <section class="slide course-overview" id="slide-course-overview" aria-labelledby="title-course-overview" data-demo-slide hidden>
+        <div class="slide-top"><span>设计师 Shader 入门</span></div>
+        <h2 id="title-course-overview">这门课会讲什么？</h2>
+        <p class="subtitle">从 GPU、顶点和片元着色器讲起，再用坐标、颜色和时间做出这些效果。</p>
+        <button class="course-demo-toggle" type="button" aria-controls="course-demos" data-demo-toggle hidden>暂停动画</button>
+        <div class="course-demos" id="course-demos">
+          <figure>
+            <div class="course-demo-view course-demo-light" data-demo-pointer>
+              <canvas width="640" height="356" data-course-demo="light" aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption><strong>柔光渐变</strong><span>移动鼠标，光斑会跟过来</span></figcaption>
+          </figure>
+          <figure>
+            <div class="course-demo-view course-demo-pattern">
+              <canvas width="640" height="356" data-course-demo="pattern" aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption><strong>点阵图案</strong><span>用一颗圆点做出整片波纹</span></figcaption>
+          </figure>
+          <figure>
+            <div class="course-demo-view course-demo-orbit">
+              <canvas width="640" height="356" data-course-demo="orbit" aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption><strong>循环光环</strong><span>用时间让光环循环播放</span></figcaption>
+          </figure>
+        </div>
+        <p class="course-practice">在浏览器里改参数和代码，练习绘制形状、添加颗粒和制作交互。</p>
+        <p class="folio" aria-hidden="true">07/09</p>
+      </section>
+      <section class="slide dark" id="slide-ripple-demo" aria-labelledby="title-ripple-demo" data-demo-slide hidden>
+        <div class="slide-top"><span>设计师 Shader 入门</span><span>实时演示</span></div>
+        <h2 id="title-ripple-demo">跟着鼠标走的涟漪</h2>
+        <p class="subtitle" id="ripple-instruction">把鼠标移进画布，看看哪里变形了。</p>
+        <button class="course-demo-toggle" type="button" aria-controls="ripple-view" data-demo-toggle hidden>暂停动画</button>
+        <div class="course-demo-view ripple-view" id="ripple-view" role="img" aria-label="鼠标附近会弯曲的发光网格" aria-describedby="ripple-instruction" data-demo-pointer>
+          <canvas width="960" height="329" data-course-demo="ripple" aria-hidden="true" hidden></canvas>
+        </div>
+        <p class="folio" aria-hidden="true">08/09</p>
+      </section>
+      <section class="slide course-audience" id="slide-course-audience" aria-labelledby="title-course-audience" hidden>
+        <div class="slide-top"><span>设计师 Shader 入门</span></div>
+        <h2 id="title-course-audience">这门课适合谁？</h2>
+        <ul class="course-outline">
+          <li><strong>设计师</strong><p>做界面、视觉或动效，想亲手调出想要的纹理、光感和互动效果。</p></li>
+          <li><strong>前端与创意开发者</strong><p>想看懂 Shader 怎么画出效果，再把它用到自己的网页或交互原型里。</p></li>
+        </ul>
+        <p class="course-practice">图形编程从零讲起，第一次练习从改一个参数开始。</p>
+        <p class="folio" aria-hidden="true">09/09</p>
+      </section>
+    </div>
+    <nav class="toolbar" aria-label="课件控制">
+      <div class="pagination">
+        <button id="previous" type="button">← 上一页</button>
+        <output id="position" aria-live="polite">1 / 10</output>
+        <button id="next" type="button">下一页 →</button>
+      </div>
+      <div class="viewer-options">
+        <details class="video-menu" id="video-menu">
+          <summary>视频（4）</summary>
+          <ul>
+            <li><a href="#video-gpu-pipeline">从画面到 GPU 流水线<span>0:35</span></a></li>
+            <li><a href="#video-software">软件应用<span>0:32</span></a></li>
+            <li><a href="#video-use-cases">使用场景<span>0:25</span></a></li>
+            <li><a href="#video-custom-shaders">四个 Shader 实操<span>0:42</span></a></li>
+          </ul>
+        </details>
+        <button id="fullscreen" type="button" aria-keyshortcuts="F" hidden>全屏</button>
+      </div>
+    </nav>
+    <noscript><p>请启用 JavaScript，以使用翻页功能。</p></noscript>
+  </main>
+</body>
+</html>

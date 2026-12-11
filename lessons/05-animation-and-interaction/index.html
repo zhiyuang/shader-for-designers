@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>动效和交互 · Shader for Designers</title>
+    <link rel="stylesheet" href="article.css">
+    <script defer src="../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="课程导航">
+        <span class="brand">
+          <img width="26" height="26" src="../../assets/brand/course-mark.png" alt="">
+          <span>给设计师的 Shader 课程</span>
+        </span>
+        <details class="picker">
+          <summary>第 05 课<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../01-what-is-a-shader/index.html"><small>01</small>什么是 Shader？</a>
+            <a href="../02-coordinates-and-color/index.html"><small>02</small>坐标和颜色</a>
+            <a href="../03-draw-a-circle/index.html"><small>03</small>Shader 画圆</a>
+            <a href="../04-radial-gradients-and-feathering/index.html"><small>04</small>径向渐变与羽化</a>
+            <a href="../05-animation-and-interaction/index.html" aria-current="page"><small>05</small>动效和交互</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="en/" hreflang="en" aria-label="Switch to English">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="en">EN</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">给设计师的 Shader 课程 · 第 05 课</p>
+            <h1>动效和交互</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">盖文</span>
+              <a href="slides/index.html">打开完整课件</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>本课目录 <span>6 个小节</span></summary>
+          <nav aria-label="本课目录">
+            <ol>
+              <li><a href="#section-1"><span>01</span>最终效果</a></li>
+              <li><a href="#section-2"><span>02</span>时间与鼠标位置</a></li>
+              <li><a href="#section-3"><span>03</span>uniform：一次绘制，共享一个值</a></li>
+              <li><a href="#section-4"><span>04</span>Shader 里使用 Uniform</a></li>
+              <li><a href="#section-5"><span>05</span>sin() 与 cos() 的周期变化</a></li>
+              <li><a href="#section-6"><span>06</span>小结</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>最终效果</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="最终效果" src="slides/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>大家好，今天我们会尝试在 Shader 里加上动效和交互。上节课我们画了一个有渐变和羽化效果的圆，今天我们就尝试让它动起来。</p>
+        <p>这是我们今天要实现的效果。圆形的边缘在慢慢变大和缩小，并且我的鼠标在画面里移到哪里，这个圆就跟到哪里。这里其实有两个变化，一个是<strong>圆心的位置跟着鼠标移动，另一个是圆的半径随着时间变化</strong>。那我们就来看一下，如何实现这两种效果。</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>时间与鼠标位置</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="时间与鼠标位置" src="slides/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>首先我们都知道，动画是一帧一帧画出来的。假如一秒画 60 帧，那么两帧之间大约隔 16.7 毫秒。这里每亮一个刻度，就代表要画一张新的画面。这意味着我们需要在 Shader 里面知道当前时间，然后根据当前的时间做出对应的绘制。这样连接起来，就有了动效。</p>
+        <p>我们再来看一下鼠标位置的输入。在浏览器里面，我们可以监听到当前鼠标的位置坐标。比如右边这张图，我在这里移动鼠标，下面的坐标就会跟着变化。</p>
+        <p>但是现在有个问题。<strong>我们在程序里面已经有了时间和位置的信息，那具体怎么把它们传到 Shader 里面呢？</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>uniform：一次绘制，共享一个值</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="uniform：一次绘制，共享一个值" src="slides/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>这时候我们就要了解 <code>uniform</code> 这个概念。简单理解，它就是从程序传到 Shader 里面的数据。我们一般的程序运行在 CPU 上，而 Shader 代码运行在 GPU 上。这里其实有一个从 CPU 传数据到 GPU 的过程，不过这些都封装在图形接口里面，所以传递起来很简单。</p>
+        <p><strong>那为什么会取 <code>uniform</code> 这个名字呢？</strong>Uniform 在中文里是“统一、一致”的意思。比如程序里的一个数值 <code>uTime</code>，<strong>在一次绘制里，它传给每个片元的值都是一样的</strong>，不会在片元之间存在差异。和它相对的还有一种叫 varying 的值，我们这里先不展开。</p>
+        <p>现在如果让 <code>uTime</code> 开始变化，注意看同一时刻，不同片元的时间值都发生了同样的变化。我们在每帧绘制之前更新一次 <code>uTime</code>，这一帧里所有片元都能读到更新后的值，再根据这个时间做出对应的绘制。鼠标的位置坐标也是用这种方式传进去的。</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>Shader 里使用 Uniform</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Shader 里使用 Uniform" src="slides/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>接下来我们就看一下，如何在 Shader 里面使用 uniform。先回到上一节课的代码。我们把圆心固定在 <code>(0.5, 0.5)</code>，也就是画面正中间，半径固定在 0.42。接下来只改这两个地方，下面计算渐变和羽化的代码都可以沿用。</p>
+        <p>首先，在 <code>main</code> 函数外面声明两个 uniform 输入。<code>uTime</code> 表示经过的时间，它的类型是 <code>float</code>。<code>uMouse</code> 表示鼠标坐标，因为要同时保存横坐标和纵坐标，所以它的类型是 <code>vec2</code>。这两行就是告诉 Shader，它可以从外部程序接收这两个参数的值。</p>
+        <p>接下来用它们替换原来的圆心和半径。先看 <code>center</code> 这一行，我们把固定的圆心坐标换成了 <code>uMouse</code>。再看 <code>radius</code>，我们依然保留 0.42 作为基础半径，给它加上一点变化。变化的大小用 0.05 来控制，再乘上正弦函数的值，也就是 <code>0.42 + 0.05 * sin(uTime)</code>。</p>
+        <p>现在运行一下 Shader。我在这里移动鼠标，圆心也跟着移动。把鼠标停下来，圆心也停下来，而半径一直跟着时间周期性地变化。这样就实现了今天想要的效果。不过在课程结束之前，我们还是来回顾一下，<code>sin()</code> 是如何带来这种周期性变化的。</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>sin() 与 cos() 的周期变化</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="sin() 与 cos() 的周期变化" src="slides/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>正弦和余弦函数，我们在中学数学里应该都学过，这里稍微回顾一下。它们都是<strong>以 2π 为周期的函数，波峰是 1，波谷是 −1</strong>。在 Shader 里，我们也经常用它们来做周期性的变化。</p>
+        <p>像刚才用 <code>sin()</code> 做的半径变化，其实就是把半径放进了 0.37 到 0.47 这个区间里，让它在里面周期性地变化。</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>小结</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="小结" src="slides/index.html?embed=1#slide-6"></iframe>
+        </figure>
+        <p>最后我们再来回顾一下今天的内容。我们通过 <code>uniform</code>，让程序把时间和鼠标坐标传给 Shader，然后在 Shader 里面用这些动态的数据去绘制画面，让画面有了动效和交互。我们也简单回顾了 <code>sin()</code> 和 <code>cos()</code>，以及它们在 Shader 里的作用。</p>
+        <p>以上就是今天的课程内容，喜欢的话记得一键三连！</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">继续学习</h2>
+          <div><a href="../04-radial-gradients-and-feathering/index.html"><small>第 04 课</small>径向渐变与羽化</a><a href="../03-draw-a-circle/index.html"><small>第 03 课</small>Shader 画圆</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

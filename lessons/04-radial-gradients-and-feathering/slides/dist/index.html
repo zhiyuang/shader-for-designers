@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>径向渐变与羽化 · 给设计师的 Shader 课程 04</title>
+  <script type="module" crossorigin>var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),s=(e,i,o,s)=>{if(i&&typeof i==`object`||typeof i==`function`)for(var c=r(i),l=0,u=c.length,d;l<u;l++)d=c[l],!a.call(e,d)&&d!==o&&t(e,d,{get:(e=>i[e]).bind(null,d),enumerable:!(s=n(i,d))||s.enumerable});return e},c=(n,r,o)=>(o=n==null?{}:e(i(n)),s(r||!n||!n.__esModule||!a.call(n,`default`)?t(o,`default`,{value:n,enumerable:!0}):o,n));(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var l=`void main() {
+  vec2 center = vec2(0.5, 0.5);
+  vec2 offset = gl_FragCoord.xy - center * uResolution;
+  float d = length(offset / uResolution.y);
+  float radius = 0.42;
+  float feather = 0.15;
+
+  vec3 gold = vec3(1.0, 0.90, 0.62);
+  vec3 coral = vec3(1.0, 0.46, 0.34);
+  vec3 plum = vec3(0.17, 0.08, 0.22);
+
+  float t = clamp(d / radius, 0.0, 1.0);
+  vec3 disk = mix(gold, coral, t);
+
+  float edge = smoothstep(radius - feather, radius, d);
+  outColor = vec4(mix(disk, plum, edge), 1.0);
+}
+`,u=c(o(((e,t)=>{function n(e){return e instanceof Map?e.clear=e.delete=e.set=function(){throw Error(`map is read-only`)}:e instanceof Set&&(e.add=e.clear=e.delete=function(){throw Error(`set is read-only`)}),Object.freeze(e),Object.getOwnPropertyNames(e).forEach(t=>{let r=e[t],i=typeof r;i!==`object`&&i!==`function`||Object.isFrozen(r)||n(r)}),e}var r=class{constructor(e){e.data===void 0&&(e.data={}),this.data=e.data,this.isMatchIgnored=!1}ignoreMatch(){this.isMatchIgnored=!0}};function i(e){return e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`).replace(/'/g,`&#x27;`)}function a(e,...t){let n=Object.create(null);for(let t in e)n[t]=e[t];return t.forEach(function(e){for(let t in e)n[t]=e[t]}),n}var o=`</span>`,s=e=>!!e.scope,c=(e,{prefix:t})=>{if(e.startsWith(`language:`))return e.replace(`language:`,`language-`);if(e.includes(`.`)){let n=e.split(`.`);return[`${t}${n.shift()}`,...n.map((e,t)=>`${e}${`_`.repeat(t+1)}`)].join(` `)}return`${t}${e}`},l=class{constructor(e,t){this.buffer=``,this.classPrefix=t.classPrefix,e.walk(this)}addText(e){this.buffer+=i(e)}openNode(e){if(!s(e))return;let t=c(e.scope,{prefix:this.classPrefix});this.span(t)}closeNode(e){s(e)&&(this.buffer+=o)}value(){return this.buffer}span(e){this.buffer+=`<span class="${e}">`}},u=(e={})=>{let t={children:[]};return Object.assign(t,e),t},d=class e{constructor(){this.rootNode=u(),this.stack=[this.rootNode]}get top(){return this.stack[this.stack.length-1]}get root(){return this.rootNode}add(e){this.top.children.push(e)}openNode(e){let t=u({scope:e});this.add(t),this.stack.push(t)}closeNode(){if(this.stack.length>1)return this.stack.pop()}closeAllNodes(){for(;this.closeNode(););}toJSON(){return JSON.stringify(this.rootNode,null,4)}walk(e){return this.constructor._walk(e,this.rootNode)}static _walk(e,t){return typeof t==`string`?e.addText(t):t.children&&(e.openNode(t),t.children.forEach(t=>this._walk(e,t)),e.closeNode(t)),e}static _collapse(t){typeof t!=`string`&&t.children&&(t.children.every(e=>typeof e==`string`)?t.children=[t.children.join(``)]:t.children.forEach(t=>{e._collapse(t)}))}},f=class extends d{constructor(e){super(),this.options=e}addText(e){e!==``&&this.add(e)}startScope(e){this.openNode(e)}endScope(){this.closeNode()}__addSublanguage(e,t){let n=e.root;t&&(n.scope=`language:${t}`),this.add(n)}toHTML(){return new l(this,this.options).value()}finalize(){return this.closeAllNodes(),!0}};function p(e){return e?typeof e==`string`?e:e.source:null}function m(e){return _(`(?=`,e,`)`)}function h(e){return _(`(?:`,e,`)*`)}function g(e){return _(`(?:`,e,`)?`)}function _(...e){return e.map(e=>p(e)).join(``)}function v(e){let t=e[e.length-1];return typeof t==`object`&&t.constructor===Object?(e.splice(e.length-1,1),t):{}}function y(...e){return`(`+(v(e).capture?``:`?:`)+e.map(e=>p(e)).join(`|`)+`)`}function b(e){return RegExp(e.toString()+`|`).exec(``).length-1}function x(e,t){let n=e&&e.exec(t);return n&&n.index===0}var S=new RegExp(y(/\[(?:[^\\\]]|\\.)*\]/,/\(\?<(?![=!])[^>]+>/,/\(\?'[^']+'/,/\(\??/,/\\([1-9][0-9]*)/,/\\./));function C(e,{joinWith:t}){let n=0;return e.map(e=>{n+=1;let t=n,r=p(e),i=``;for(;r.length>0;){let e=S.exec(r);if(!e){i+=r;break}i+=r.substring(0,e.index),r=r.substring(e.index+e[0].length),e[0][0]===`\\`&&e[1]?i+=`\\`+String(Number(e[1])+t):(i+=e[0],(e[0]===`(`||/^\(\?[<']/.test(e[0]))&&n++)}return i}).map(e=>`(${e})`).join(t)}var w=/\b\B/,T=`[a-zA-Z]\\w*`,E=`[a-zA-Z_]\\w*`,D=`\\b\\d+(\\.\\d+)?`,O=`(-?)(\\b0[xX][a-fA-F0-9]+|(\\b\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)`,k=`\\b(0b[01]+)`,A=`!|!=|!==|%|%=|&|&&|&=|\\*|\\*=|\\+|\\+=|,|-|-=|/=|/|:|;|<<|<<=|<=|<|===|==|=|>>>=|>>=|>=|>>>|>>|>|\\?|\\[|\\{|\\(|\\^|\\^=|\\||\\|=|\\|\\||~`,j=(e={})=>{let t=/^#![ ]*\//;return e.binary&&(e.begin=_(t,/.*\b/,e.binary,/\b.*/)),a({scope:`meta`,begin:t,end:/$/,relevance:0,"on:begin":(e,t)=>{e.index!==0&&t.ignoreMatch()}},e)},M={begin:`\\\\[\\s\\S]`,relevance:0},N={scope:`string`,begin:`'`,end:`'`,illegal:`\\n`,contains:[M]},P={scope:`string`,begin:`"`,end:`"`,illegal:`\\n`,contains:[M]},F={begin:/\b(a|an|the|are|I'm|isn't|don't|doesn't|won't|but|just|should|pretty|simply|enough|gonna|going|wtf|so|such|will|you|your|they|like|more)\b/},I=function(e,t,n={}){let r=a({scope:`comment`,begin:e,end:t,contains:[]},n);r.contains.push({scope:`doctag`,begin:`[ ]*(?=(TODO|FIXME|NOTE|BUG|OPTIMIZE|HACK|XXX):)`,end:/(TODO|FIXME|NOTE|BUG|OPTIMIZE|HACK|XXX):/,excludeBegin:!0,relevance:0});let i=y(`I`,`a`,`is`,`so`,`us`,`to`,`at`,`if`,`in`,`it`,`on`,/[A-Za-z]+['](d|ve|re|ll|t|s|n)/,/[A-Za-z]+[-][a-z]+/,/[A-Za-z][a-z]{2,}/);return r.contains.push({begin:_(/[ ]+/,`(`,i,/[.]?[:]?([.][ ]|[ ])/,`){3}`)}),r},L=I(`//`,`$`),R=I(`/\\*`,`\\*/`),z=I(`#`,`$`),B=Object.freeze({__proto__:null,APOS_STRING_MODE:N,BACKSLASH_ESCAPE:M,BINARY_NUMBER_MODE:{scope:`number`,begin:k,relevance:0},BINARY_NUMBER_RE:k,COMMENT:I,C_BLOCK_COMMENT_MODE:R,C_LINE_COMMENT_MODE:L,C_NUMBER_MODE:{scope:`number`,begin:O,relevance:0},C_NUMBER_RE:O,END_SAME_AS_BEGIN:function(e){return Object.assign(e,{"on:begin":(e,t)=>{t.data._beginMatch=e[1]},"on:end":(e,t)=>{t.data._beginMatch!==e[1]&&t.ignoreMatch()}})},HASH_COMMENT_MODE:z,IDENT_RE:T,MATCH_NOTHING_RE:w,METHOD_GUARD:{begin:`\\.\\s*[a-zA-Z_]\\w*`,relevance:0},NUMBER_MODE:{scope:`number`,begin:D,relevance:0},NUMBER_RE:D,PHRASAL_WORDS_MODE:F,QUOTE_STRING_MODE:P,REGEXP_MODE:{scope:`regexp`,begin:/\/(?=[^/\n]*\/)/,end:/\/[gimuy]*/,contains:[M,{begin:/\[/,end:/\]/,relevance:0,contains:[M]}]},RE_STARTERS_RE:A,SHEBANG:j,TITLE_MODE:{scope:`title`,begin:T,relevance:0},UNDERSCORE_IDENT_RE:E,UNDERSCORE_TITLE_MODE:{scope:`title`,begin:E,relevance:0}});function ee(e,t){e.input[e.index-1]===`.`&&t.ignoreMatch()}function te(e,t){e.className!==void 0&&(e.scope=e.className,delete e.className)}function ne(e,t){t&&e.beginKeywords&&(e.begin=`\\b(`+e.beginKeywords.split(` `).join(`|`)+`)(?!\\.)(?=\\b|\\s)`,e.__beforeBegin=ee,e.keywords=e.keywords||e.beginKeywords,delete e.beginKeywords,e.relevance===void 0&&(e.relevance=0))}function re(e,t){Array.isArray(e.illegal)&&(e.illegal=y(...e.illegal))}function ie(e,t){if(e.match){if(e.begin||e.end)throw Error(`begin & end are not supported with match`);e.begin=e.match,delete e.match}}function ae(e,t){e.relevance===void 0&&(e.relevance=1)}var oe=(e,t)=>{if(!e.beforeMatch)return;if(e.starts)throw Error(`beforeMatch cannot be used with starts`);let n=Object.assign({},e);Object.keys(e).forEach(t=>{delete e[t]}),e.keywords=n.keywords,e.begin=_(n.beforeMatch,m(n.begin)),e.starts={relevance:0,contains:[Object.assign(n,{endsParent:!0})]},e.relevance=0,delete n.beforeMatch},se=[`of`,`and`,`for`,`in`,`not`,`or`,`if`,`then`,`parent`,`list`,`value`],ce=`keyword`;function V(e,t,n=ce){let r=Object.create(null);return typeof e==`string`?i(n,e.split(` `)):Array.isArray(e)?i(n,e):Object.keys(e).forEach(function(n){Object.assign(r,V(e[n],t,n))}),r;function i(e,n){t&&(n=n.map(e=>e.toLowerCase())),n.forEach(function(t){let n=t.split(`|`);r[n[0]]=[e,le(n[0],n[1])]})}}function le(e,t){return t?Number(t):+!ue(e)}function ue(e){return se.includes(e.toLowerCase())}var H={},U=e=>{console.error(e)},W=(e,...t)=>{console.log(`WARN: ${e}`,...t)},G=(e,t)=>{H[`${e}/${t}`]||(console.log(`Deprecated as of ${e}. ${t}`),H[`${e}/${t}`]=!0)},K=Error();function q(e,t,{key:n}){let r=0,i=e[n],a={},o={};for(let e=1;e<=t.length;e++)o[e+r]=i[e],a[e+r]=!0,r+=b(t[e-1]);e[n]=o,e[n]._emit=a,e[n]._multi=!0}function de(e){if(Array.isArray(e.begin)){if(e.skip||e.excludeBegin||e.returnBegin)throw U(`skip, excludeBegin, returnBegin not compatible with beginScope: {}`),K;if(typeof e.beginScope!=`object`||e.beginScope===null)throw U(`beginScope must be object`),K;q(e,e.begin,{key:`beginScope`}),e.begin=C(e.begin,{joinWith:``})}}function fe(e){if(Array.isArray(e.end)){if(e.skip||e.excludeEnd||e.returnEnd)throw U(`skip, excludeEnd, returnEnd not compatible with endScope: {}`),K;if(typeof e.endScope!=`object`||e.endScope===null)throw U(`endScope must be object`),K;q(e,e.end,{key:`endScope`}),e.end=C(e.end,{joinWith:``})}}function pe(e){e.scope&&typeof e.scope==`object`&&e.scope!==null&&(e.beginScope=e.scope,delete e.scope)}function me(e){pe(e),typeof e.beginScope==`string`&&(e.beginScope={_wrap:e.beginScope}),typeof e.endScope==`string`&&(e.endScope={_wrap:e.endScope}),de(e),fe(e)}function he(e){function t(t,n){return new RegExp(p(t),`m`+(e.case_insensitive?`i`:``)+(e.unicodeRegex?`u`:``)+(n?`g`:``))}class n{constructor(){this.matchIndexes={},this.regexes=[],this.matchAt=1,this.position=0}addRule(e,t){t.position=this.position++,this.matchIndexes[this.matchAt]=t,this.regexes.push([t,e]),this.matchAt+=b(e)+1}compile(){this.regexes.length===0&&(this.exec=()=>null);let e=this.regexes.map(e=>e[1]);this.matcherRe=t(C(e,{joinWith:`|`}),!0),this.lastIndex=0}exec(e){this.matcherRe.lastIndex=this.lastIndex;let t=this.matcherRe.exec(e);if(!t)return null;let n=t.findIndex((e,t)=>t>0&&e!==void 0),r=this.matchIndexes[n];return t.splice(0,n),Object.assign(t,r)}}class r{constructor(){this.rules=[],this.multiRegexes=[],this.count=0,this.lastIndex=0,this.regexIndex=0}getMatcher(e){if(this.multiRegexes[e])return this.multiRegexes[e];let t=new n;return this.rules.slice(e).forEach(([e,n])=>t.addRule(e,n)),t.compile(),this.multiRegexes[e]=t,t}resumingScanAtSamePosition(){return this.regexIndex!==0}considerAll(){this.regexIndex=0}addRule(e,t){this.rules.push([e,t]),t.type===`begin`&&this.count++}exec(e){let t=this.getMatcher(this.regexIndex);t.lastIndex=this.lastIndex;let n=t.exec(e);if(this.resumingScanAtSamePosition()&&!(n&&n.index===this.lastIndex)){let t=this.getMatcher(0);t.lastIndex=this.lastIndex+1,n=t.exec(e)}return n&&(this.regexIndex+=n.position+1,this.regexIndex===this.count&&this.considerAll()),n}}function i(e){let t=new r;return e.contains.forEach(e=>t.addRule(e.begin,{rule:e,type:`begin`})),e.terminatorEnd&&t.addRule(e.terminatorEnd,{type:`end`}),e.illegal&&t.addRule(e.illegal,{type:`illegal`}),t}function o(n,r){let a=n;if(n.isCompiled)return a;[te,ie,me,oe].forEach(e=>e(n,r)),e.compilerExtensions.forEach(e=>e(n,r)),n.__beforeBegin=null,[ne,re,ae].forEach(e=>e(n,r)),n.isCompiled=!0;let s=null;return typeof n.keywords==`object`&&n.keywords.$pattern&&(n.keywords=Object.assign({},n.keywords),s=n.keywords.$pattern,delete n.keywords.$pattern),s||=/\w+/,n.keywords&&=V(n.keywords,e.case_insensitive),a.keywordPatternRe=t(s,!0),r&&(n.begin||=/\B|\b/,a.beginRe=t(a.begin),!n.end&&!n.endsWithParent&&(n.end=/\B|\b/),n.end&&(a.endRe=t(a.end)),a.terminatorEnd=p(a.end)||``,n.endsWithParent&&r.terminatorEnd&&(a.terminatorEnd+=(n.end?`|`:``)+r.terminatorEnd)),n.illegal&&(a.illegalRe=t(n.illegal)),n.contains||=[],n.contains=[].concat(...n.contains.map(function(e){return ge(e===`self`?n:e)})),n.contains.forEach(function(e){o(e,a)}),n.starts&&o(n.starts,r),a.matcher=i(a),a}if(e.compilerExtensions||=[],e.contains&&e.contains.includes(`self`))throw Error("ERR: contains `self` is not supported at the top-level of a language.  See documentation.");return e.classNameAliases=a(e.classNameAliases||{}),o(e)}function J(e){return e?e.endsWithParent||J(e.starts):!1}function ge(e){return e.variants&&!e.cachedVariants&&(e.cachedVariants=e.variants.map(function(t){return a(e,{variants:null},t)})),e.cachedVariants?e.cachedVariants:J(e)?a(e,{starts:e.starts?a(e.starts):null}):Object.isFrozen(e)?a(e):e}var _e=`11.12.0`,ve=class extends Error{constructor(e,t){super(e),this.name=`HTMLInjectionError`,this.html=t}},Y=i,X=a,Z=Symbol(`nomatch`),ye=7,Q=function(e){let t=Object.create(null),i=Object.create(null),a=[],o=!0,s=`Could not find the language '{}', did you forget to load/include a language module?`,c={disableAutodetect:!0,name:`Plain text`,contains:[]},l={ignoreUnescapedHTML:!1,throwUnescapedHTML:!1,noHighlightRe:/^(no-?highlight)$/i,languageDetectRe:/\blang(?:uage)?-([\w-]+)\b/i,classPrefix:`hljs-`,cssSelector:`pre code`,languages:null,__emitter:f};function u(e){return l.noHighlightRe.test(e)}function d(e){let t=e.className+` `;t+=e.parentNode?e.parentNode.className:``;let n=l.languageDetectRe.exec(t);if(n){let t=N(n[1]);return t||(W(s.replace(`{}`,n[1])),W(`Falling back to no-highlight mode for this block.`,e)),t?n[1]:`no-highlight`}return t.split(/\s+/).find(e=>u(e)||N(e))}function p(e,t,n){let r=``,i=``;typeof t==`object`?(r=e,n=t.ignoreIllegals,i=t.language):(G(`10.7.0`,`highlight(lang, code, ...args) has been deprecated.`),G(`10.7.0`,`Please use highlight(code, options) instead.
+https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(n=!0);let a={code:r,language:i};z(`before:highlight`,a);let o=a.result?a.result:v(a.language,a.code,n);return o.code=a.code,z(`after:highlight`,o),o}function v(e,n,i,a){let c=Object.create(null);function u(e,t){return e.keywords[t]}function d(){if(!A.keywords){M.addText(P);return}let e=0;A.keywordPatternRe.lastIndex=0;let t=A.keywordPatternRe.exec(P),n=``;for(;t;){n+=P.substring(e,t.index);let r=D.case_insensitive?t[0].toLowerCase():t[0],i=u(A,r);if(i){let[e,a]=i;if(M.addText(n),n=``,c[r]=(c[r]||0)+1,c[r]<=ye&&(F+=a),e.startsWith(`_`))n+=t[0];else{let n=D.classNameAliases[e]||e;m(t[0],n)}}else n+=t[0];e=A.keywordPatternRe.lastIndex,t=A.keywordPatternRe.exec(P)}n+=P.substring(e),M.addText(n)}function f(){if(P===``)return;let e=null;if(typeof A.subLanguage==`string`){if(!t[A.subLanguage]){M.addText(P);return}e=v(A.subLanguage,P,!0,j[A.subLanguage]),j[A.subLanguage]=e._top}else e=S(P,A.subLanguage.length?A.subLanguage:null);A.relevance>0&&(F+=e.relevance),M.__addSublanguage(e._emitter,e.language)}function p(){A.subLanguage==null?d():f(),P=``}function m(e,t){e!==``&&(M.startScope(t),M.addText(e),M.endScope())}function h(e,t){let n=1,r=t.length-1;for(;n<=r;){if(!e._emit[n]){n++;continue}let r=D.classNameAliases[e[n]]||e[n],i=t[n];r?m(i,r):(P=i,d(),P=``),n++}}function g(e,t){return e.scope&&typeof e.scope==`string`&&M.openNode(D.classNameAliases[e.scope]||e.scope),e.beginScope&&(e.beginScope._wrap?(m(P,D.classNameAliases[e.beginScope._wrap]||e.beginScope._wrap),P=``):e.beginScope._multi&&(h(e.beginScope,t),P=``)),A=Object.create(e,{parent:{value:A}}),A}function _(e,t,n){let i=x(e.endRe,n);if(i){if(e[`on:end`]){let n=new r(e);e[`on:end`](t,n),n.isMatchIgnored&&(i=!1)}if(i){for(;e.endsParent&&e.parent;)e=e.parent;return e}}if(e.endsWithParent)return _(e.parent,t,n)}function y(e){return A.matcher.regexIndex===0?(P+=e[0],1):(R=!0,0)}function b(e){let t=e[0],n=e.rule,i=new r(n),a=[n.__beforeBegin,n[`on:begin`]];for(let n of a)if(n&&(n(e,i),i.isMatchIgnored))return y(t);return n.skip?P+=t:(n.excludeBegin&&(P+=t),p(),!n.returnBegin&&!n.excludeBegin&&(P=t)),g(n,e),n.returnBegin?0:t.length}function C(e){let t=e[0],r=n.substring(e.index),i=_(A,e,r);if(!i)return Z;let a=A;A.endScope&&A.endScope._wrap?(p(),m(t,A.endScope._wrap)):A.endScope&&A.endScope._multi?(p(),h(A.endScope,e)):a.skip?P+=t:(a.returnEnd||a.excludeEnd||(P+=t),p(),a.excludeEnd&&(P=t));do A.scope&&M.closeNode(),!A.skip&&!A.subLanguage&&(F+=A.relevance),A=A.parent;while(A!==i.parent);return i.starts&&g(i.starts,e),a.returnEnd?0:t.length}function w(){let e=[];for(let t=A;t!==D;t=t.parent)t.scope&&e.unshift(t.scope);e.forEach(e=>M.openNode(e))}let T={};function E(t,r){let a=r&&r[0];if(P+=t,a==null)return p(),0;if(T.type===`begin`&&r.type===`end`&&T.index===r.index&&a===``){if(P+=n.slice(r.index,r.index+1),!o){let t=Error(`0 width match regex (${e})`);throw t.languageName=e,t.badRule=T.rule,t}return 1}if(T=r,r.type===`begin`)return b(r);if(r.type===`illegal`&&!i){let e=Error(`Illegal lexeme "`+a+`" for mode "`+(A.scope||`<unnamed>`)+`"`);throw e.mode=A,e}if(r.type===`end`){let e=C(r);if(e!==Z)return e}if(r.type===`illegal`&&a===``)return r.index===n.length||(P+=`
+`),1;if(L>1e5&&L>r.index*3)throw Error(`potential infinite loop, way more iterations than matches`);return P+=a,a.length}let D=N(e);if(!D)throw U(s.replace(`{}`,e)),Error(`Unknown language: "`+e+`"`);let O=he(D),k=``,A=a||O,j={},M=new l.__emitter(l);w();let P=``,F=0,I=0,L=0,R=!1;try{if(D.__emitTokens)D.__emitTokens(n,M);else{for(A.matcher.considerAll();;){L++,R?R=!1:A.matcher.considerAll(),A.matcher.lastIndex=I;let e=A.matcher.exec(n);if(!e)break;let t=E(n.substring(I,e.index),e);I=e.index+t}E(n.substring(I))}return M.finalize(),k=M.toHTML(),{language:e,value:k,relevance:F,illegal:!1,_emitter:M,_top:A}}catch(t){if(t.message&&t.message.includes(`Illegal`))return{language:e,value:Y(n),illegal:!0,relevance:0,_illegalBy:{message:t.message,index:I,context:n.slice(I-100,I+100),mode:t.mode,resultSoFar:k},_emitter:M};if(o)return{language:e,value:Y(n),illegal:!1,relevance:0,errorRaised:t,_emitter:M,_top:A};throw t}}function b(e){let t={value:Y(e),illegal:!1,relevance:0,_top:c,_emitter:new l.__emitter(l)};return t._emitter.addText(e),t}function S(e,n){n=n||l.languages||Object.keys(t);let r=b(e),i=n.filter(N).filter(F).map(t=>v(t,e,!1));i.unshift(r);let[a,o]=i.sort((e,t)=>{if(e.relevance!==t.relevance)return t.relevance-e.relevance;if(e.language&&t.language){if(N(e.language).supersetOf===t.language)return 1;if(N(t.language).supersetOf===e.language)return-1}return 0}),s=a;return s.secondBest=o,s}function C(e,t,n){let r=t&&i[t]||n;e.classList.add(`hljs`),e.classList.add(`language-${r}`)}function w(e){let t=null,n=d(e);if(u(n))return;if(z(`before:highlightElement`,{el:e,language:n}),e.dataset.highlighted){console.log("Element previously highlighted. To highlight again, first unset `dataset.highlighted`.",e);return}if(e.children.length>0&&(l.ignoreUnescapedHTML||(console.warn(`One of your code blocks includes unescaped HTML. This is a potentially serious security risk.`),console.warn(`https://github.com/highlightjs/highlight.js/wiki/security`),console.warn(`The element with unescaped HTML:`),console.warn(e)),l.throwUnescapedHTML))throw new ve(`One of your code blocks includes unescaped HTML.`,e.innerHTML);t=e;let r=t.textContent,i=n?p(r,{language:n,ignoreIllegals:!0}):S(r);e.innerHTML=i.value,e.dataset.highlighted=`yes`,C(e,n,i.language),e.result={language:i.language,re:i.relevance,relevance:i.relevance},i.secondBest&&(e.secondBest={language:i.secondBest.language,relevance:i.secondBest.relevance}),z(`after:highlightElement`,{el:e,result:i,text:r})}function T(e){l=X(l,e)}let E=()=>{k(),G(`10.6.0`,`initHighlighting() deprecated.  Use highlightAll() now.`)};function D(){k(),G(`10.6.0`,`initHighlightingOnLoad() deprecated.  Use highlightAll() now.`)}let O=!1;function k(){function e(){k()}document.readyState===`loading`?(O||window.addEventListener(`DOMContentLoaded`,e,!1),O=!0):document.querySelectorAll(l.cssSelector).forEach(w)}function A(n,r){let i=null;try{i=r(e)}catch(e){if(U(`Language definition for '{}' could not be registered.`.replace(`{}`,n)),o)U(e);else throw e;i=c}i.name||(i.name=n),t[n]=i,i.rawDefinition=r.bind(null,e),i.aliases&&P(i.aliases,{languageName:n})}function j(e){delete t[e];for(let t of Object.keys(i))i[t]===e&&delete i[t]}function M(){return Object.keys(t)}function N(e){return e=(e||``).toLowerCase(),t[e]||t[i[e]]}function P(e,{languageName:t}){typeof e==`string`&&(e=[e]),e.forEach(e=>{i[e.toLowerCase()]=t})}function F(e){let t=N(e);return t&&!t.disableAutodetect}function I(e){e[`before:highlightBlock`]&&!e[`before:highlightElement`]&&(e[`before:highlightElement`]=t=>{e[`before:highlightBlock`](Object.assign({block:t.el},t))}),e[`after:highlightBlock`]&&!e[`after:highlightElement`]&&(e[`after:highlightElement`]=t=>{e[`after:highlightBlock`](Object.assign({block:t.el},t))})}function L(e){I(e),a.push(e)}function R(e){let t=a.indexOf(e);t!==-1&&a.splice(t,1)}function z(e,t){let n=e;a.forEach(function(e){e[n]&&e[n](t)})}function ee(e){return G(`10.7.0`,`highlightBlock will be removed entirely in v12.0`),G(`10.7.0`,`Please use highlightElement now.`),w(e)}Object.assign(e,{highlight:p,highlightAuto:S,highlightAll:k,highlightElement:w,highlightBlock:ee,configure:T,initHighlighting:E,initHighlightingOnLoad:D,registerLanguage:A,unregisterLanguage:j,listLanguages:M,getLanguage:N,registerAliases:P,autoDetection:F,inherit:X,addPlugin:L,removePlugin:R}),e.debugMode=function(){o=!1},e.safeMode=function(){o=!0},e.versionString=_e,e.regex={concat:_,lookahead:m,either:y,optional:g,anyNumberOfTimes:h};for(let e in B)typeof B[e]==`object`&&n(B[e]);return Object.assign(e,B),e},$=Q({});$.newInstance=()=>Q({}),t.exports=$,$.HighlightJS=$,$.default=$}))()).default;function d(e){return{name:`GLSL`,keywords:{keyword:`break continue discard do else for if return while switch case default attribute binding buffer ccw centroid centroid varying coherent column_major const cw depth_any depth_greater depth_less depth_unchanged early_fragment_tests equal_spacing flat fractional_even_spacing fractional_odd_spacing highp in index inout invariant invocations isolines layout line_strip lines lines_adjacency local_size_x local_size_y local_size_z location lowp max_vertices mediump noperspective offset origin_upper_left out packed patch pixel_center_integer point_mode points precise precision quads r11f_g11f_b10f r16 r16_snorm r16f r16i r16ui r32f r32i r32ui r8 r8_snorm r8i r8ui readonly restrict rg16 rg16_snorm rg16f rg16i rg16ui rg32f rg32i rg32ui rg8 rg8_snorm rg8i rg8ui rgb10_a2 rgb10_a2ui rgba16 rgba16_snorm rgba16f rgba16i rgba16ui rgba32f rgba32i rgba32ui rgba8 rgba8_snorm rgba8i rgba8ui row_major sample shared smooth std140 std430 stream triangle_strip triangles triangles_adjacency uniform varying vertices volatile writeonly`,type:`atomic_uint bool bvec2 bvec3 bvec4 dmat2 dmat2x2 dmat2x3 dmat2x4 dmat3 dmat3x2 dmat3x3 dmat3x4 dmat4 dmat4x2 dmat4x3 dmat4x4 double dvec2 dvec3 dvec4 float iimage1D iimage1DArray iimage2D iimage2DArray iimage2DMS iimage2DMSArray iimage2DRect iimage3D iimageBuffer iimageCube iimageCubeArray image1D image1DArray image2D image2DArray image2DMS image2DMSArray image2DRect image3D imageBuffer imageCube imageCubeArray int isampler1D isampler1DArray isampler2D isampler2DArray isampler2DMS isampler2DMSArray isampler2DRect isampler3D isamplerBuffer isamplerCube isamplerCubeArray ivec2 ivec3 ivec4 mat2 mat2x2 mat2x3 mat2x4 mat3 mat3x2 mat3x3 mat3x4 mat4 mat4x2 mat4x3 mat4x4 sampler1D sampler1DArray sampler1DArrayShadow sampler1DShadow sampler2D sampler2DArray sampler2DArrayShadow sampler2DMS sampler2DMSArray sampler2DRect sampler2DRectShadow sampler2DShadow sampler3D samplerBuffer samplerCube samplerCubeArray samplerCubeArrayShadow samplerCubeShadow image1D uimage1DArray uimage2D uimage2DArray uimage2DMS uimage2DMSArray uimage2DRect uimage3D uimageBuffer uimageCube uimageCubeArray uint usampler1D usampler1DArray usampler2D usampler2DArray usampler2DMS usampler2DMSArray usampler2DRect usampler3D samplerBuffer usamplerCube usamplerCubeArray uvec2 uvec3 uvec4 vec2 vec3 vec4 void`,built_in:`gl_MaxAtomicCounterBindings gl_MaxAtomicCounterBufferSize gl_MaxClipDistances gl_MaxClipPlanes gl_MaxCombinedAtomicCounterBuffers gl_MaxCombinedAtomicCounters gl_MaxCombinedImageUniforms gl_MaxCombinedImageUnitsAndFragmentOutputs gl_MaxCombinedTextureImageUnits gl_MaxComputeAtomicCounterBuffers gl_MaxComputeAtomicCounters gl_MaxComputeImageUniforms gl_MaxComputeTextureImageUnits gl_MaxComputeUniformComponents gl_MaxComputeWorkGroupCount gl_MaxComputeWorkGroupSize gl_MaxDrawBuffers gl_MaxFragmentAtomicCounterBuffers gl_MaxFragmentAtomicCounters gl_MaxFragmentImageUniforms gl_MaxFragmentInputComponents gl_MaxFragmentInputVectors gl_MaxFragmentUniformComponents gl_MaxFragmentUniformVectors gl_MaxGeometryAtomicCounterBuffers gl_MaxGeometryAtomicCounters gl_MaxGeometryImageUniforms gl_MaxGeometryInputComponents gl_MaxGeometryOutputComponents gl_MaxGeometryOutputVertices gl_MaxGeometryTextureImageUnits gl_MaxGeometryTotalOutputComponents gl_MaxGeometryUniformComponents gl_MaxGeometryVaryingComponents gl_MaxImageSamples gl_MaxImageUnits gl_MaxLights gl_MaxPatchVertices gl_MaxProgramTexelOffset gl_MaxTessControlAtomicCounterBuffers gl_MaxTessControlAtomicCounters gl_MaxTessControlImageUniforms gl_MaxTessControlInputComponents gl_MaxTessControlOutputComponents gl_MaxTessControlTextureImageUnits gl_MaxTessControlTotalOutputComponents gl_MaxTessControlUniformComponents gl_MaxTessEvaluationAtomicCounterBuffers gl_MaxTessEvaluationAtomicCounters gl_MaxTessEvaluationImageUniforms gl_MaxTessEvaluationInputComponents gl_MaxTessEvaluationOutputComponents gl_MaxTessEvaluationTextureImageUnits gl_MaxTessEvaluationUniformComponents gl_MaxTessGenLevel gl_MaxTessPatchComponents gl_MaxTextureCoords gl_MaxTextureImageUnits gl_MaxTextureUnits gl_MaxVaryingComponents gl_MaxVaryingFloats gl_MaxVaryingVectors gl_MaxVertexAtomicCounterBuffers gl_MaxVertexAtomicCounters gl_MaxVertexAttribs gl_MaxVertexImageUniforms gl_MaxVertexOutputComponents gl_MaxVertexOutputVectors gl_MaxVertexTextureImageUnits gl_MaxVertexUniformComponents gl_MaxVertexUniformVectors gl_MaxViewports gl_MinProgramTexelOffset gl_BackColor gl_BackLightModelProduct gl_BackLightProduct gl_BackMaterial gl_BackSecondaryColor gl_ClipDistance gl_ClipPlane gl_ClipVertex gl_Color gl_DepthRange gl_EyePlaneQ gl_EyePlaneR gl_EyePlaneS gl_EyePlaneT gl_Fog gl_FogCoord gl_FogFragCoord gl_FragColor gl_FragCoord gl_FragData gl_FragDepth gl_FrontColor gl_FrontFacing gl_FrontLightModelProduct gl_FrontLightProduct gl_FrontMaterial gl_FrontSecondaryColor gl_GlobalInvocationID gl_InstanceID gl_InvocationID gl_Layer gl_LightModel gl_LightSource gl_LocalInvocationID gl_LocalInvocationIndex gl_ModelViewMatrix gl_ModelViewMatrixInverse gl_ModelViewMatrixInverseTranspose gl_ModelViewMatrixTranspose gl_ModelViewProjectionMatrix gl_ModelViewProjectionMatrixInverse gl_ModelViewProjectionMatrixInverseTranspose gl_ModelViewProjectionMatrixTranspose gl_MultiTexCoord0 gl_MultiTexCoord1 gl_MultiTexCoord2 gl_MultiTexCoord3 gl_MultiTexCoord4 gl_MultiTexCoord5 gl_MultiTexCoord6 gl_MultiTexCoord7 gl_Normal gl_NormalMatrix gl_NormalScale gl_NumSamples gl_NumWorkGroups gl_ObjectPlaneQ gl_ObjectPlaneR gl_ObjectPlaneS gl_ObjectPlaneT gl_PatchVerticesIn gl_Point gl_PointCoord gl_PointSize gl_Position gl_PrimitiveID gl_PrimitiveIDIn gl_ProjectionMatrix gl_ProjectionMatrixInverse gl_ProjectionMatrixInverseTranspose gl_ProjectionMatrixTranspose gl_SampleID gl_SampleMask gl_SampleMaskIn gl_SamplePosition gl_SecondaryColor gl_TessCoord gl_TessLevelInner gl_TessLevelOuter gl_TexCoord gl_TextureEnvColor gl_TextureMatrix gl_TextureMatrixInverse gl_TextureMatrixInverseTranspose gl_TextureMatrixTranspose gl_Vertex gl_VertexID gl_ViewportIndex gl_WorkGroupID gl_WorkGroupSize gl_in gl_out EmitStreamVertex EmitVertex EndPrimitive EndStreamPrimitive abs acos acosh all any asin asinh atan atanh atomicAdd atomicAnd atomicCompSwap atomicCounter atomicCounterDecrement atomicCounterIncrement atomicExchange atomicMax atomicMin atomicOr atomicXor barrier bitCount bitfieldExtract bitfieldInsert bitfieldReverse ceil clamp cos cosh cross dFdx dFdy degrees determinant distance dot equal exp exp2 faceforward findLSB findMSB floatBitsToInt floatBitsToUint floor fma fract frexp ftransform fwidth greaterThan greaterThanEqual groupMemoryBarrier imageAtomicAdd imageAtomicAnd imageAtomicCompSwap imageAtomicExchange imageAtomicMax imageAtomicMin imageAtomicOr imageAtomicXor imageLoad imageSize imageStore imulExtended intBitsToFloat interpolateAtCentroid interpolateAtOffset interpolateAtSample inverse inversesqrt isinf isnan ldexp length lessThan lessThanEqual log log2 matrixCompMult max memoryBarrier memoryBarrierAtomicCounter memoryBarrierBuffer memoryBarrierImage memoryBarrierShared min mix mod modf noise1 noise2 noise3 noise4 normalize not notEqual outerProduct packDouble2x32 packHalf2x16 packSnorm2x16 packSnorm4x8 packUnorm2x16 packUnorm4x8 pow radians reflect refract round roundEven shadow1D shadow1DLod shadow1DProj shadow1DProjLod shadow2D shadow2DLod shadow2DProj shadow2DProjLod sign sin sinh smoothstep sqrt step tan tanh texelFetch texelFetchOffset texture texture1D texture1DLod texture1DProj texture1DProjLod texture2D texture2DLod texture2DProj texture2DProjLod texture3D texture3DLod texture3DProj texture3DProjLod textureCube textureCubeLod textureGather textureGatherOffset textureGatherOffsets textureGrad textureGradOffset textureLod textureLodOffset textureOffset textureProj textureProjGrad textureProjGradOffset textureProjLod textureProjLodOffset textureProjOffset textureQueryLevels textureQueryLod textureSize transpose trunc uaddCarry uintBitsToFloat umulExtended unpackDouble2x32 unpackHalf2x16 unpackSnorm2x16 unpackSnorm4x8 unpackUnorm2x16 unpackUnorm4x8 usubBorrow`,literal:`true false`},illegal:`"`,contains:[e.C_LINE_COMMENT_MODE,e.C_BLOCK_COMMENT_MODE,e.C_NUMBER_MODE,{className:`meta`,begin:`#`,end:`$`}]}}u.registerLanguage(`glsl`,d);var f=document.querySelector(`main`),p=document.querySelector(`#back`),m=document.querySelector(`#next-slide`),h=document.querySelector(`#slide-counter`),g=0,_=Array.from(document.querySelectorAll(`.function-slide`)),v=document.querySelector(`#radial-slide textarea`).defaultValue;document.querySelector(`#final-slide textarea`).defaultValue=l.trim();function y(e,t){let n=e.querySelector(`canvas`),r=e.querySelector(`textarea`),i=e.querySelector(`pre code`);function a(){i.innerHTML=u.highlight(r.value,{language:`glsl`}).value+`
+`,i.parentElement.classList.toggle(`cue`,r.value===r.defaultValue)}r.addEventListener(`input`,a),r.addEventListener(`scroll`,()=>{i.style.left=-r.scrollLeft+`px`,i.style.top=-r.scrollTop+`px`}),a();function o(){let i=e.querySelector(`.error`);try{let e=n.getContext(`webgl2`);if(!e)throw Error(`当前浏览器无法使用 WebGL 2。`);let a=makeProgram(e,t(r.value));n.width=n.height=Math.max(1,Math.round(n.clientWidth*devicePixelRatio)),e.viewport(0,0,n.width,n.height),e.useProgram(a),e.uniform2f(e.getUniformLocation(a,`uResolution`),n.width,n.height),e.drawArrays(e.TRIANGLES,0,3),e.useProgram(null),e.deleteProgram(a),i.value=``}catch(e){i.value=e instanceof Error?e.message:String(e)}}let s=e.querySelector(`.run`);return s?s.addEventListener(`click`,o):r.addEventListener(`input`,o),o}function b(e){let t=e.querySelector(`canvas`),n=e.querySelector(`.demo-controls`),r=e=>n.querySelector(`#demo-`+e).valueAsNumber,i=`uniform float uRadius, uGradientRange, uFeather;
+`+l.replace(`radius = 0.42`,`radius = uRadius`).replace(`d / radius`,`d / (radius * uGradientRange)`).replace(`feather = 0.15`,`feather = uFeather`),a;function o(){let n=e.querySelector(`.error`);try{let e=t.getContext(`webgl2`);if(!e)throw Error(`当前浏览器无法使用 WebGL 2。`);a??=makeProgram(e,i);let o=Math.max(1,Math.round(t.clientWidth*devicePixelRatio));(t.width!==o||t.height!==o)&&(t.width=t.height=o),e.viewport(0,0,o,o),e.useProgram(a),e.uniform2f(e.getUniformLocation(a,`uResolution`),o,o),e.uniform1f(e.getUniformLocation(a,`uRadius`),r(`radius`)),e.uniform1f(e.getUniformLocation(a,`uGradientRange`),r(`gradient-range`)/100),e.uniform1f(e.getUniformLocation(a,`uFeather`),r(`feather`)),e.drawArrays(e.TRIANGLES,0,3),n.value=``}catch(e){n.value=e instanceof Error?e.message:String(e)}}return n.addEventListener(`input`,e=>{let t=e.target;t instanceof HTMLInputElement&&(n.querySelector(`output[for="${t.id}"]`).value=t.id===`demo-gradient-range`?t.value+`%`:t.valueAsNumber.toFixed(2),o())}),o}var x=_.map(e=>{let t=Array.from(e.querySelectorAll(`.gradient-preview`)),n=t.map(e=>y(e,e=>v.replace(`clamp(d / radius, 0.0, 1.0)`,()=>e)));return e.id===`demo-slide`&&n.push(b(e)),!t.length&&e.querySelector(`textarea`)&&n.push(y(e,e=>e)),t=>{e.hidden=!t,t&&n.forEach(e=>e())}}),S=/^#slide-(\d+)$/.exec(location.hash),C=Math.min(Number(S?.[1]??0),_.length),w=new URLSearchParams(location.search).has(`embed`);document.documentElement.classList.toggle(`embedded`,w);function T(e){if(w&&e!==C)return;g=Math.max(0,Math.min(_.length,e));let t=g;f.dataset.view=t?`lesson`:`cover`,p.hidden=h.hidden=t===0,m.hidden=t===_.length,h.value=String(t).padStart(2,`0`)+`/`+String(_.length).padStart(2,`0`),f.setAttribute(`aria-label`,t?_[t-1].querySelector(`h2`).textContent:`第四集封面`),x.forEach((e,n)=>e(n+1===t))}m.addEventListener(`click`,()=>T(g+1)),p.addEventListener(`click`,()=>T(g-1)),f.addEventListener(`click`,e=>{e.target instanceof Element&&!e.target.closest(`pre, button, .demo-controls`)&&T(g+1)}),T(C);var E=document.querySelector(`#fullscreen`);function D(){E.hidden=!document.fullscreenEnabled||!!document.fullscreenElement}function O(){document.fullscreenEnabled&&!document.fullscreenElement&&document.documentElement.requestFullscreen().catch(()=>{E.textContent=`请在浏览器中打开以使用全屏`})}E.addEventListener(`click`,O),document.addEventListener(`fullscreenchange`,D),document.addEventListener(`keydown`,e=>{e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement||e.metaKey||e.ctrlKey||e.altKey||e.repeat||(!(e.target instanceof HTMLButtonElement)&&[`ArrowLeft`,`ArrowRight`,` `].includes(e.key)&&(e.preventDefault(),T(g+(e.key===`ArrowLeft`?-1:1))),e.key.toLowerCase()!==`f`||e.repeat||e.metaKey||e.ctrlKey||e.altKey||O())}),D();</script>
+  <style rel="stylesheet" crossorigin>*{box-sizing:border-box}html,body{background:#111416;margin:0}body{place-items:center;min-height:100dvh;display:grid}main{--screen-background:#2b1438;cursor:pointer;aspect-ratio:16/9;isolation:isolate;grid-template-columns:1fr 1fr;align-items:center;width:min(100vw,177.778dvh);display:grid;position:relative;overflow:hidden;container-type:inline-size}main:before{content:"";z-index:-1;--line:max(1px, .16cqw);background-image:linear-gradient(#c6d5c854 var(--line), transparent var(--line)), linear-gradient(90deg, #c6d5c854 var(--line), transparent var(--line));background-size:4cqw 4cqw;position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,#0000 40%,#000 68%);mask-image:linear-gradient(90deg,#0000 40%,#000 68%)}header{margin-left:6cqw}header p{color:#e1e5dc;white-space:nowrap;align-items:center;gap:1.6cqw;margin:0 0 3.2cqw;font:600 4.9cqw/1.12 system-ui,sans-serif;display:flex;transform:translateY(-1cqw)}.episode{color:#c4eb7d;border-right:1px solid #747d72;padding-right:1.6cqw;font:600 5.6cqw/1 ui-monospace,monospace}h1{color:#f7f5eb;white-space:nowrap;margin:0 0 0 -.5cqw;font:700 8cqw/1 Kaiti SC,KaiTi,STKaiti,serif}h1 span{letter-spacing:-.04em;color:#c4eb7d;margin:1.2cqw 0 0 .5cqw;font:italic 4.4cqw/1.1 Georgia,serif;display:block}.slide-nav{gap:8px;display:flex;position:fixed;bottom:12px;left:12px}.slide-nav button,.run{color:#c3cbd4;cursor:pointer;background:#1d2126;border:1px solid #55606c;border-radius:4px;padding:.45em .9em}body{-webkit-user-select:none;user-select:none}h1{font-size:6.6cqw}h1 span{font-size:3.2cqw}.glow{aspect-ratio:1;background:radial-gradient(circle closest-side,#ffefad 0%,#ffca78 23%,#ff885c 42%,#e75b66 56%,#9e4575eb 66%,#634575b5 75%,#48395659 85%,#0000 100%);justify-self:center;width:45cqw}[hidden]{display:none!important}main:not([data-view=cover]){grid-template-columns:1fr}main:not([data-view=cover]) :is(header,.glow),main:not([data-view=cover]):before{display:none}.screen-figure{justify-self:center;width:40cqw;margin:0;position:relative}.blank-screen{aspect-ratio:1;background:var(--screen-background);border:2px solid #c3cbd4;width:100%;display:block}.screen-figure figcaption{text-align:center;color:#c3cbd4;width:100%;margin-top:1.15cqw;font-size:1.9cqw;position:absolute}.length-explanation{align-self:center;width:88%}.length-explanation h3{color:#c4eb7d;margin:0;font-size:3cqw}.length-explanation p{margin:1.1cqw 0;font-size:1.85cqw;line-height:1.6}.length-explanation pre{background:#1d2126;border:1px solid #55606c;border-radius:.5cqw;margin:2cqw 0 1cqw;padding:1.4cqw;font:1.65cqw/1.5 ui-monospace,monospace}pre:has(>textarea){position:relative;overflow:hidden}pre:has(>textarea)>code{font:inherit;position:relative}pre>textarea{width:100%;height:100%;padding:inherit;resize:none;font:inherit;white-space:pre;color:#0000;caret-color:#eef1f4;cursor:text;-webkit-user-select:text;user-select:text;background:0 0;border:0;margin:0;position:absolute;inset:0}pre>textarea:focus{outline:none}pre>textarea::selection{background:#84d6df55}#slide-counter{color:#c3cbd4;pointer-events:none;font:14px/1.5 ui-monospace,monospace;position:fixed;bottom:12px;right:12px}.function-slide{color:#eef1f4;grid-template-columns:1fr 1fr;align-items:center;font-family:system-ui,sans-serif;display:grid}.function-title{margin:0;font:400 3.25cqw/1.25 Kaiti SC,KaiTi,serif;position:absolute;top:1.5cqw;left:5cqw}.length-explanation h3{font-family:ui-monospace,monospace;font-size:2.7cqw}.length-explanation pre{font-size:1.42cqw}.length-explanation pre.cue{background:linear-gradient(#84d6df26,#84d6df26) 0 1.4cqw/100% 1lh no-repeat,linear-gradient(#84d6df,#84d6df) 0 1.4cqw/3px 1lh no-repeat,#1d2126}.hljs-type,.hljs-keyword{color:#cdabff}.hljs-built_in{color:#84d6df}.hljs-number{color:#ffb093}.error{white-space:pre-wrap;color:#ffbf81;font-size:1.1cqw;display:block}.circle-example pre.cue{background-position:0 calc(1.4cqw + 8lh)}.circle-example .application{width:94%}.circle-example h3{color:#c3cbd4;font:400 1.4cqw system-ui,sans-serif}.circle-example pre{margin-top:.8cqw;font-size:1.36cqw}#smoothstep-slide .curve-equation{white-space:nowrap;color:#c3cbd4;background:#202624;border:1px solid #39433d;border-radius:.45cqw;width:fit-content;margin-block:.65cqw 1.2cqw;padding:.45cqw .7cqw;font:1.12cqw/1.5 ui-monospace,monospace}#comparison-slide{grid-template-columns:1fr 5cqw 1fr;justify-self:center;row-gap:1.5cqw;width:90cqw;margin-top:4cqw}#comparison-slide figure{justify-self:center;width:36cqw;margin:0}.compare-step{grid-area:1/1/3/2}#comparison-slide .comparison-arrow{color:#c4eb7d;grid-area:1/2/3/3;place-self:center;font:400 3.4cqw/1 system-ui,sans-serif}.compare-smoothstep,.compare-clamp{grid-column:3}#comparison-slide figcaption{align-items:baseline;gap:1cqw;margin-bottom:.5cqw;display:flex}#comparison-slide strong{color:#c4eb7d;font:600 1.65cqw ui-monospace,monospace}#comparison-slide span{color:#c3cbd4;font-size:1.22cqw}#comparison-slide figure svg{background:#1d2126;border:1px solid #55606c;border-radius:.5cqw;width:100%;display:block}.comparison-curve{fill:none;stroke:currentColor;stroke-width:3px;color:#c4eb7d}.gradient-preview{justify-self:center;width:34cqw;margin:3cqw 0 0}.gradient-preview figcaption{width:100%}.gradient-preview pre{margin:.75cqw 0 .45cqw;padding:.65cqw 1cqw}.gradient-preview pre.cue{background:#1d2126}#final-slide pre{font-size:1.23cqw}#final-slide pre.cue{--blend-row:calc(1.4cqw + 11lh);--edge-row:calc(1.4cqw + 14lh);background:linear-gradient(#84d6df26, #84d6df26) 0 var(--blend-row) / 100% 1lh no-repeat, linear-gradient(#84d6df, #84d6df) 0 var(--blend-row) / 3px 1lh no-repeat, linear-gradient(#84d6df26, #84d6df26) 0 var(--edge-row) / 100% 1lh no-repeat, linear-gradient(#84d6df, #84d6df) 0 var(--edge-row) / 3px 1lh no-repeat, #1d2126}.demo-controls{cursor:default;background:#1d2126;border:1px solid #55606c;border-radius:.5cqw;gap:2.2cqw;width:85%;padding:2.4cqw;display:grid}.demo-controls label{grid-template-columns:1fr auto;gap:.7cqw;font-size:1.8cqw;display:grid}.demo-controls label output{color:#c4eb7d;font-family:ui-monospace,monospace}.demo-controls input{accent-color:#c4eb7d;cursor:pointer;grid-column:1/-1;width:100%;margin:0}.demo-controls .error:empty{display:none}.summary-list{grid-column:1/-1;margin:0 7cqw;padding-left:1.4em;font-size:2.6cqw;line-height:1.6}.summary-list li+li{margin-top:1.6cqw}.summary-list strong{color:#c4eb7d}.embedded :is(.slide-nav,#slide-counter){display:none}.embedded main{cursor:auto}
+/*$vite$:1*/</style>
+  <script>const vertexSource = `#version 300 es
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+
+const fragmentHeader = `#version 300 es
+precision highp float;
+uniform vec2 uResolution;
+uniform float uControl;
+uniform float uTime;
+uniform vec2 uMouse;
+uniform float uPixelRatio;
+out vec4 outColor;
+#line 1
+`;
+
+function compile(gl, type, source) {
+  const shader = gl.createShader(type);
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    const error = gl.getShaderInfoLog(shader);
+    gl.deleteShader(shader);
+    throw new Error(error || "Shader compilation failed.");
+  }
+  return shader;
+}
+
+function makeProgram(gl, source, vertexCode = vertexSource, header = fragmentHeader) {
+  const vertex = compile(gl, gl.VERTEX_SHADER, vertexCode);
+  let fragment;
+  try {
+    fragment = compile(gl, gl.FRAGMENT_SHADER, header + source);
+  } catch (error) {
+    gl.deleteShader(vertex);
+    throw error;
+  }
+  const next = gl.createProgram();
+  gl.attachShader(next, vertex);
+  gl.attachShader(next, fragment);
+  gl.linkProgram(next);
+  gl.detachShader(next, vertex);
+  gl.detachShader(next, fragment);
+  gl.deleteShader(vertex);
+  gl.deleteShader(fragment);
+  if (!gl.getProgramParameter(next, gl.LINK_STATUS)) {
+    const error = gl.getProgramInfoLog(next);
+    gl.deleteProgram(next);
+    throw new Error(error || "Shader linking failed.");
+  }
+  return next;
+}
+
+</script>
+</head>
+<body>
+  <main data-view="cover" aria-label="第四集封面">
+    <header>
+      <p><span class="episode">04</span><span>给设计师的<br>Shader 课程</span></p>
+      <h1>径向渐变与羽化<span lang="en">Radial Gradients &amp; Feathering</span></h1>
+    </header>
+    <div class="glow" role="img" aria-label="金黄色的圆心向外过渡为珊瑚色和紫色，边缘逐渐融入网格背景"></div>
+    <section id="demo-slide" class="function-slide" hidden aria-labelledby="demo-title">
+      <h2 class="function-title" id="demo-title">径向渐变与羽化</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="可调节半径、渐变范围和羽化宽度的径向渐变"></canvas>
+        <figcaption>最终效果</figcaption>
+      </figure>
+      <div class="demo-controls">
+          <label for="demo-radius">半径<output for="demo-radius">0.42</output>
+            <input type="range" id="demo-radius" min="0.20" max="0.50" value="0.42" step="0.01">
+          </label>
+          <label for="demo-gradient-range">渐变范围<output for="demo-gradient-range">100%</output>
+            <input type="range" id="demo-gradient-range" min="1" max="100" value="100" step="1" aria-label="渐变范围（半径的百分比）">
+          </label>
+          <label for="demo-feather">羽化宽度<output for="demo-feather">0.15</output>
+            <input type="range" id="demo-feather" min="0.01" max="0.20" value="0.15" step="0.01">
+          </label>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="circle-slide" class="function-slide circle-example" hidden aria-labelledby="circle-title">
+      <h2 class="function-title" id="circle-title">课程 03</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="深紫色背景上的珊瑚色圆"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑第三课的画圆代码">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = step(radius, d);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="comparison-slide" class="function-slide" hidden aria-labelledby="comparison-title">
+      <h2 class="function-title" id="comparison-title">渐变函数</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <g id="comparison-axes">
+            <path d="M28 123H334l-7 -3m7 3l-7 3 M62 133V15l-3 7m3 -7l3 7" fill="none" stroke="#a7a2af"/>
+            <path d="M62 35H294V123 M178 35V123" fill="none" stroke="#55606c" stroke-dasharray="3 5"/>
+            <g fill="#c3cbd4" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">
+              <text x="47" y="40">1</text><text x="62" y="145">0</text><text x="178" y="145">0.5</text>
+              <text x="294" y="145">1</text><text x="345" y="128">x</text><text x="48" y="18">y</text>
+            </g>
+          </g>
+        </defs>
+      </svg>
+      <figure class="compare-step">
+        <figcaption><strong>step(0.5, x)</strong><span>在 0.5 处从 0 跳到 1</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="step 函数图像，在 0.5 处从 0 跳到 1">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H178 M178 35H329"/><circle cx="178" cy="123" r="4" fill="#1d2126"/><circle cx="178" cy="35" r="4" fill="currentColor"/></g>
+        </svg>
+      </figure>
+      <span class="comparison-arrow" aria-hidden="true">→</span>
+      <figure class="compare-smoothstep">
+        <figcaption><strong>smoothstep(0, 1, x)</strong><span>两端平缓，中间上升较快</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="smoothstep 函数图像，两端平缓，中间上升较快">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H62 C139.33 123 216.67 35 294 35 H329"/></g>
+        </svg>
+      </figure>
+      <figure class="compare-clamp">
+        <figcaption><strong>clamp(x, 0, 1)</strong><span>在 0 和 1 之间随 x 线性上升</span></figcaption>
+        <svg viewBox="0 0 362 156" role="img" aria-label="clamp 函数图像，在 0 和 1 之间随 x 线性上升">
+          <use href="#comparison-axes"/>
+          <g class="comparison-curve"><path d="M28 123H62L294 35H329"/></g>
+        </svg>
+      </figure>
+    </section>
+    <section id="smoothstep-slide" class="function-slide" hidden aria-labelledby="smoothstep-title">
+      <h2 class="function-title" id="smoothstep-title">用 smoothstep 羽化圆的边缘</h2>
+      <figure class="screen-figure">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="横轴为 x，纵轴为 y。从 edge0 到 edge1，y 沿 S 形曲线由 0 上升到 1。">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M44 282H370l-8 -4m8 4l-8 4 M51 295V62l-4 8m4 -8l4 8"/>
+            <path d="M51 109H295V282 M51 195.5H208V282" stroke-dasharray="4 6"/>
+          </g>
+          <path d="M52 282H121 C179 282 237 109 295 109 H358" fill="none" stroke="#c4eb7d" stroke-width="4"/>
+          <circle cx="208" cy="195.5" r="5" fill="#ffb093"/>
+          <g fill="#f7f5eb" font-size="16" font-family="system-ui" text-anchor="middle">
+            <text x="51" y="45">y</text><text x="365" y="306">x</text>
+            <text x="30" y="287">0</text><text x="26" y="201">0.5</text><text x="30" y="115">1</text>
+            <text x="121" y="308">edge0</text><text x="295" y="308">edge1</text>
+          </g>
+        </svg>
+        <figcaption>y = smoothstep(edge0, edge1, x)</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3>smoothstep(edge0, edge1, x)</h3>
+        <p class="curve-equation">y = 3t² − 2t³，t = clamp((x − edge0) / (edge1 − edge0), 0, 1)</p>
+        <p>从起点到终点，结果从 0 平滑升到 1，两端变化慢，中间变化快。起点之前保持 0，终点之后保持 1。</p>
+      </div>
+    </section>
+    <section id="feather-slide" class="function-slide circle-example" hidden aria-labelledby="feather-title">
+      <h2 class="function-title" id="feather-title">用 smoothstep 画出羽化效果</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="深紫色背景上的柔边珊瑚色圆"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑羽化圆边的代码">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = smoothstep(radius - 0.08, radius, d);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="clamp-slide" class="function-slide" hidden aria-labelledby="clamp-title">
+      <h2 class="function-title" id="clamp-title">用 clamp 限定取值范围</h2>
+      <figure class="screen-figure">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="横轴为 x，纵轴为 y。当 x 小于 min，y 保持为 min；从 min 到 max，y 等于 x；超过 max 后，y 保持为 max。">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M44 282H370l-8 -4m8 4l-8 4 M51 295V62l-4 8m4 -8l4 8"/>
+            <path d="M51 109H295V282 M51 233H121V282" stroke-dasharray="4 6"/>
+          </g>
+          <path d="M52 233H121L295 109H358" fill="none" stroke="#c4eb7d" stroke-width="4"/>
+          <g fill="#f7f5eb" font-size="16" font-family="system-ui" text-anchor="middle">
+            <text x="51" y="45">y</text><text x="365" y="306">x</text>
+            <text x="26" y="238">min</text><text x="26" y="115">max</text>
+            <text x="121" y="308">min</text><text x="295" y="308">max</text>
+          </g>
+        </svg>
+        <figcaption>y = clamp(x, min, max)</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3>clamp(x, min, max)</h3>
+        <p>小于下限时取下限，大于上限时取上限。在两个界限之间，输入多少就输出多少。</p>
+      </div>
+    </section>
+    <section id="radial-slide" class="function-slide circle-example" hidden aria-labelledby="radial-title">
+      <h2 class="function-title" id="radial-title">用 clamp 画出径向渐变</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="从珊瑚色圆心向深紫色背景过渡的径向渐变"></canvas>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑径向渐变的代码">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+  float mask = clamp(d / radius, 0.0, 1.0);
+  vec3 color = mix(coral, plum, mask);
+  outColor = vec4(color, 1.0);
+}</textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="gradient-results" class="function-slide" hidden aria-labelledby="gradient-results-title">
+      <h2 class="function-title" id="gradient-results-title">径向渐变：smoothstep 与 clamp</h2>
+      <figure class="gradient-preview">
+        <canvas class="blank-screen" aria-label="smoothstep 径向渐变"></canvas>
+        <figcaption class="length-explanation">
+          <pre><code aria-hidden="true"></code><textarea aria-label="编辑 smoothstep 混合比例" wrap="off" spellcheck="false">smoothstep(0.0, 1.0, d / radius)</textarea></pre>
+          <output class="error" role="status"></output>
+        </figcaption>
+      </figure>
+      <figure class="gradient-preview">
+        <canvas class="blank-screen" aria-label="clamp 径向渐变"></canvas>
+        <figcaption class="length-explanation">
+          <pre><code aria-hidden="true"></code><textarea aria-label="编辑 clamp 混合比例" wrap="off" spellcheck="false">clamp(d / radius, 0.0, 1.0)</textarea></pre>
+          <output class="error" role="status"></output>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="final-slide" class="function-slide circle-example" hidden aria-labelledby="final-title">
+      <h2 class="function-title" id="final-title">最终效果：径向渐变与羽化</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="从金色到珊瑚色的径向渐变，圆边逐渐融入深紫色背景"></canvas>
+        <figcaption>圆内渐变，边缘羽化</figcaption>
+      </figure>
+      <div class="length-explanation application">
+        <h3>片元着色器</h3>
+        <pre><code aria-hidden="true"></code><textarea wrap="off" spellcheck="false" aria-label="编辑最终效果的代码"></textarea></pre>
+        <button class="run" type="button">运行 Shader</button>
+        <output class="error" role="status"></output>
+      </div>
+    </section>
+    <section id="summary-slide" class="function-slide" hidden aria-labelledby="summary-title">
+      <h2 id="summary-title" class="function-title">小结</h2>
+      <ul class="summary-list">
+        <li><strong>clamp</strong> 把距离与半径的比值限制在 0 到 1，得到径向渐变的混合比例。</li>
+        <li><strong>smoothstep</strong> 让背景色占比在羽化带内从 0 平滑升到 1。</li>
+      </ul>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="演示控制">
+    <button type="button" id="back" hidden>← 上一页</button>
+    <button type="button" id="next-slide">下一页 →</button>
+    <button type="button" id="fullscreen" aria-keyshortcuts="F" hidden>全屏</button>
+  </nav>
+  <output id="slide-counter" aria-label="幻灯片页码" hidden>01/10</output>
+</body>
+</html>

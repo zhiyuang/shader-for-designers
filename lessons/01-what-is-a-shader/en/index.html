@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>What Is a Shader? · Shader for Designers</title>
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="Course navigation">
+        <span class="brand">
+          <img width="26" height="26" src="../../../assets/brand/course-mark.png" alt="">
+          <span>Shader for Designers</span>
+        </span>
+        <details class="picker">
+          <summary>Lesson 01<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../../01-what-is-a-shader/en/" aria-current="page"><small>01</small>What Is a Shader?</a>
+            <a href="../../02-coordinates-and-color/en/"><small>02</small>Coordinates and Color</a>
+            <a href="../../03-draw-a-circle/en/"><small>03</small>Drawing a Circle</a>
+            <a href="../../04-radial-gradients-and-feathering/en/"><small>04</small>Radial Gradients and Feathering</a>
+            <a href="../../05-animation-and-interaction/en/"><small>05</small>Animation and Interaction</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="../" hreflang="zh-CN" aria-label="切换到中文">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="zh-CN">中文</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="960" height="540" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">Shader for Designers · Lesson 01</p>
+            <h1>What Is a Shader?</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../slides/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
+              <a href="slides/index.html">Open full slide deck</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>Contents <span>10 sections</span></summary>
+          <nav aria-label="Contents">
+            <ol>
+              <li><a href="#section-1"><span aria-hidden="true">01</span>Shader for Designers</a></li>
+              <li><a href="#section-2"><span aria-hidden="true">02</span>From an Image to the GPU Pipeline</a></li>
+              <li><a href="#section-3"><span aria-hidden="true">03</span>Shaders in Design Software</a></li>
+              <li><a href="#section-4"><span aria-hidden="true">04</span>Where Shaders Show Up</a></li>
+              <li><a href="#section-5"><span aria-hidden="true">05</span>Why This Course Now?</a></li>
+              <li><a href="#section-6"><span aria-hidden="true">06</span>Custom Shaders in Four Design Tools</a></li>
+              <li><a href="#section-7"><span aria-hidden="true">07</span>About the Instructor</a></li>
+              <li><a href="#section-8"><span aria-hidden="true">08</span>What Will We Cover?</a></li>
+              <li><a href="#section-9"><span aria-hidden="true">09</span>Ripples That Follow the Pointer</a></li>
+              <li><a href="#section-10"><span aria-hidden="true">10</span>Who Is This Course For?</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>Shader for Designers</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Shader for Designers" src="figures/slide-course-title.html"></iframe>
+        </figure>
+        <p>Hello everyone! This is a new series I’m calling Shader for Designers. <strong>What gave me the idea?</strong> Lately I’ve noticed shader features appearing in more of the tools we use, from Figma to website builders like Framer.</p>
+        <p>AI has taken off over the past few years, too. You can make striking visual effects with vibe coding, and many of those effects draw on shader techniques. That’s why I wanted to make this course for designers now. I hope understanding what goes into an effect gives you more control over the next thing you make.</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>From an Image to the GPU Pipeline</h2>
+        </div>
+        <figure>
+          <video controls style="display:block;width:100%;height:auto" src="../slides/videos/shader-01-gpu-pipeline-with-screen-intro.mp4" poster="../slides/assets/video-gpu-pipeline.webp"
+                    width="1920" height="1080" preload="none" playsinline aria-label="From an Image to the GPU Pipeline">
+                    <track kind="captions" srclang="en" label="English" src="slides/captions/gpu-pipeline.vtt" default>
+                  </video>
+        </figure>
+        <p>Let’s start with the word shader. The Chinese name roughly translates as “something that applies color.” Think about an image you see on a screen. It starts with the application’s code, goes through the GPU, and finally appears on the display.</p>
+        <p>Inside the GPU there’s a rendering pipeline. Vertex data goes to the vertex shader. Rasterization follows, and then the fragment shader runs before the image reaches the screen. Those two names, <strong>vertex shader and fragment shader</strong>, will keep coming up as we start writing shaders.</p>
+        <p>For now, here’s the picture to keep in mind. The GPU pipeline <strong>takes a shape described with numbers and turns it into pixels on your screen</strong>.</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>Shaders in Design Software</h2>
+        </div>
+        <figure>
+          <video controls style="display:block;width:100%;height:auto" src="../slides/videos/shader-01-software-logo-transitions-figma-editor.mp4" poster="../slides/assets/video-software.webp"
+                    width="1920" height="1080" preload="none" playsinline aria-label="Shaders in Design Software">
+                    <track kind="captions" srclang="en" label="English" src="slides/captions/software.vtt" default>
+                  </video>
+        </figure>
+        <p>You’ve already encountered shaders in the design software you use. Think of the effects you can apply to an image in Figma. Photoshop has similar effects, and interactive design tools like TouchDesigner make extensive use of shaders.</p>
+        <p>Another big use is 3D. In tools like Unity, shaders define how the materials on the surfaces of 3D objects look. They also help create the virtual environments around those objects.</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>Where Shaders Show Up</h2>
+        </div>
+        <figure>
+          <video controls style="display:block;width:100%;height:auto" src="../slides/videos/shader-01-real-world-uses.mp4" poster="../slides/assets/video-use-cases.webp"
+                    width="1920" height="1080" preload="none" playsinline aria-label="Where Shaders Show Up">
+                    <track kind="captions" srclang="en" label="English" src="slides/captions/use-cases.vtt" default>
+                  </video>
+        </figure>
+        <p><strong>What sorts of effects can you make with a shader?</strong> Wallpaper is one common example, especially animated wallpaper. You’ll see shaders on website homepages with striking visual effects, and in 2D and 3D scenes you can interact with on the page. Digital artists also use them to generate images.</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>Why This Course Now?</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Why This Course Now?" src="figures/slide-course-rationale.html"></iframe>
+        </figure>
+        <p><strong>Why offer this course now?</strong> <strong>What makes this a good time to learn about shaders?</strong></p>
+        <p>Over the past six months, I’ve noticed more and more applications adding custom shader support. We just saw some effects in Figma. Each built-in effect gives you a particular set of controls and a particular range of looks. With large language models and vibe coding, it’s getting easier for designers to make their own shader effects.</p>
+        <p>As these tools evolve, I think a little background in how shaders work will help both designers and engineers get more out of them.</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>Custom Shaders in Four Design Tools</h2>
+        </div>
+        <figure>
+          <video controls style="display:block;width:100%;height:auto" src="../slides/videos/shader-01-why-learn-shader-custom-figma.mp4" poster="../slides/assets/video-custom-shaders.webp"
+                    width="1920" height="1080" preload="none" playsinline aria-label="Custom Shaders in Four Design Tools">
+                    <track kind="captions" srclang="en" label="English" src="slides/captions/custom-shaders.vtt" default>
+                  </video>
+        </figure>
+        <p>Let’s look at a few of those features. First up is Figma. You can use an agent to create a custom shader, or write the shader code yourself, and then apply it to a design.</p>
+        <p>Framer, which is used to design interactive websites, has also introduced custom shaders. Rive is a motion design tool that added shader support early on. <strong>And have you heard of Paper?</strong> It’s a newer design tool that supported custom shaders from the start.</p>
+        <p>As more tools open up this part of the design process, we get <strong>a wider range of visual styles to explore</strong>.</p>
+        <div class="slide-heading">
+          <h2 id="section-7"><span aria-hidden="true">07</span>About the Instructor</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="About the Instructor" src="figures/slide-presenter.html"></iframe>
+        </figure>
+        <p>A little about me. I’ve spent years developing software at large technology companies, working mostly on front-end and back-end systems. In my own work, I’m always looking for places where technology and design can meet.</p>
+        <div class="slide-heading">
+          <h2 id="section-8"><span aria-hidden="true">08</span>What Will We Cover?</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="What Will We Cover?" src="figures/slide-course-overview.html"></iframe>
+        </figure>
+        <p>We’ll start with shaders. We’ll combine shader programming and vibe coding to make visual effects, and I’ll explain how the effects work. If you’re a designer coming to programming for the first time, I hope this gives you ideas to try the next time you work with a coding assistant.</p>
+        <p>We’ll start with vertex and fragment shaders and use them to make images. Then we’ll add motion and try interactions driven by the mouse and keyboard.</p>
+        <div class="slide-heading">
+          <h2 id="section-9"><span aria-hidden="true">09</span>Ripples That Follow the Pointer</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Ripples That Follow the Pointer" src="figures/slide-ripple-demo.html"></iframe>
+        </figure>
+        <p>Here you can see a ripple follow the mouse across the page. A shader is drawing that effect.</p>
+        <div class="slide-heading">
+          <h2 id="section-10"><span aria-hidden="true">10</span>Who Is This Course For?</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Who Is This Course For?" src="figures/slide-course-audience.html"></iframe>
+        </figure>
+        <p>I have two groups of people in mind. The first is designers. More of the applications we use now support custom shaders, and learning to work with them gives us another way to get the effects we want.</p>
+        <p>The second is front-end and creative developers. You can take an effect you’ve made with a shader and put it in your own page or code, whether you’re building a website or a portfolio.</p>
+        <p>If there’s something about shaders you’d like to learn, leave a comment. I’ll keep those ideas in mind as I prepare the next lessons.</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">Keep learning</h2>
+          <div><a href="../../02-coordinates-and-color/en/index.html"><small>Lesson 02</small>Coordinates and Color</a><a href="../../03-draw-a-circle/en/index.html"><small>Lesson 03</small>Drawing a Circle</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

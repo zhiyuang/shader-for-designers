@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+How does an image get onto your screen?
+
+00:00:06.000 --> 00:00:14.000
+The application sends a draw call to the GPU.
+The rendered image appears on the screen.
+
+00:00:14.000 --> 00:00:16.000
+Vertex data gives the triangle three vertices.
+
+00:00:16.000 --> 00:00:20.000
+The vertex shader computes a position for each vertex.
+
+00:00:20.000 --> 00:00:26.000
+Rasterization finds the samples covered by the triangle.
+
+00:00:26.000 --> 00:00:30.000
+The fragment shader computes a color for each fragment.
+
+00:00:30.000 --> 00:00:34.700
+The vertex shader sets positions.
+The fragment shader supplies colors.

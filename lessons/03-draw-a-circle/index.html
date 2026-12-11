@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shader 画圆 · Shader for Designers</title>
+    <link rel="stylesheet" href="article.css">
+    <script defer src="../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="课程导航">
+        <span class="brand">
+          <img width="26" height="26" src="../../assets/brand/course-mark.png" alt="">
+          <span>给设计师的 Shader 课程</span>
+        </span>
+        <details class="picker">
+          <summary>第 03 课<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../01-what-is-a-shader/index.html"><small>01</small>什么是 Shader？</a>
+            <a href="../02-coordinates-and-color/index.html"><small>02</small>坐标和颜色</a>
+            <a href="../03-draw-a-circle/index.html" aria-current="page"><small>03</small>Shader 画圆</a>
+            <a href="../04-radial-gradients-and-feathering/index.html"><small>04</small>径向渐变与羽化</a>
+            <a href="../05-animation-and-interaction/index.html"><small>05</small>动效和交互</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="en/" hreflang="en" aria-label="Switch to English">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="en">EN</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">给设计师的 Shader 课程 · 第 03 课</p>
+            <h1>Shader 画圆</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">盖文</span>
+              <a href="slides/index.html">打开完整课件</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>本课目录 <span>11 个小节</span></summary>
+          <nav aria-label="本课目录">
+            <ol>
+              <li><a href="#section-1"><span>01</span>Shader 画圆</a></li>
+              <li><a href="#section-2"><span>02</span>为什么要画圆</a></li>
+              <li><a href="#section-3"><span>03</span>初始准备</a></li>
+              <li><a href="#section-4"><span>04</span>怎样画一个圆</a></li>
+              <li><a href="#section-5"><span>05</span>用 length() 计算距离</a></li>
+              <li><a href="#section-6"><span>06</span>计算像素到圆心的距离</a></li>
+              <li><a href="#section-7"><span>07</span>用 step 和 mix 画圆</a></li>
+              <li><a href="#section-8"><span>08</span>用 step 划分圆内外</a></li>
+              <li><a href="#section-9"><span>09</span>用 mix 给圆上色</a></li>
+              <li><a href="#section-10"><span>10</span>Playground</a></li>
+              <li><a href="#section-11"><span>11</span>小结</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>Shader 画圆</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Shader 画圆" src="slides/index.html?embed=1#slide-0"></iframe>
+        </figure>
+        <p>Hello，大家好！这节课我们尝试在 Shader 里画一个圆。</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>为什么要画圆</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="为什么要画圆" src="slides/index.html?embed=1#slide-1"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p><strong>为什么要在 Shader 里画圆呢？</strong>因为圆形是 Shader 里比较基础的图形。在圆形的基础上，可以衍生出很多不同的效果。</p>
+        <p>通过画圆，我们也可以了解 Shader 里的一些基础函数和方法，帮助我们以后实现更复杂的效果。比如现在展示的径向渐变效果，就是把本节课的圆形和下节课的羽化渐变组合起来。</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>初始准备</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="初始准备" src="slides/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>我们从初始代码开始。上节课讲到了归一化坐标，这里还是用 UV 来表示归一化坐标。现在屏幕上绘制的是 <code>plum</code> 这个颜色。我们在这个基础上画一个圆。</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>怎样画一个圆</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="怎样画一个圆" src="slides/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>画圆时，首先要想的是圆心在哪里，半径是多少。所以，确定圆心和半径是第一步。</p>
+        <p>为了方便，我们把圆心定在屏幕的中点，也就是 <code>(0.5, 0.5)</code>，半径先取 0.25。在归一化坐标系下，屏幕的宽度和高度都是 1。所以 0.25 就是四分之一。</p>
+        <p><strong>有了圆心和半径，怎么确定屏幕上任意一点到圆心的距离呢？</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>用 length() 计算距离</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 length() 计算距离" src="slides/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>我们先回到 Shader 里坐标的定义。每个位置的坐标都由 <code>x</code> 和 <code>y</code> 组成。如果你了解向量，<strong>两个坐标相减，得到的就是两点之间的向量</strong>。向量由长度和方向决定，这里也可以用两个分量来表示。但我们想要的距离是一个一维的数值。为了求向量的长度，Shader 提供了一个内置函数，叫 <code>length</code>。</p>
+        <p><code>length</code> 用起来很简单。传入一个向量，就能算出它的长度。在画圆的例子里，我们传入的向量是 <code>uv</code> 减去 <code>center</code>。这里的 <code>uv</code> 表示屏幕上当前像素的坐标，<code>center</code> 是圆心。调用 <code>length</code>，就能得到这个像素到圆心的距离 <code>d</code>。</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>计算像素到圆心的距离</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="计算像素到圆心的距离" src="slides/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>有了这个距离值，接下来就比较简单了。我们只需要判断屏幕上的点到圆心的距离。如果距离小于 0.25，就给它赋一个橙色。如果距离大于 0.25，就给它当前的背景色。</p>
+        <p>在代码里，可以直接加一个 <code>if</code> 语句。<strong>如果距离小于半径</strong>，就把橙色赋给 <code>outColor</code>，然后提前返回。如果条件不满足，就给当前片元赋上之前的背景色。运行一下 Shader，看看效果。这时我们就在屏幕中渲染出了一个圆形。这是一种直接在 Shader 里画圆的方式。</p>
+        <p><strong>除了这种方式，还有其他方式吗？</strong>Shader 里提供了很多内置函数。<code>length</code> 是其中一个。还有很多辅助函数，能用不同方式实现同一种功能。</p>
+        <div class="slide-heading">
+          <h2 id="section-7"><span aria-hidden="true">07</span>用 step 和 mix 画圆</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="用 step 和 mix 画圆" src="slides/index.html?embed=1#slide-6"></iframe>
+        </figure>
+        <p>这里试试另一种方式，用 <code>step</code> 和 <code>mix</code> 两个内置函数来画圆。用 <code>step</code> 和 <code>mix</code>，代码会变得非常简单。只用这两行代码，就能实现刚才的效果。<strong>那 <code>step</code> 和 <code>mix</code> 到底是做什么的？</strong>实际上，<code>step</code> 和 <code>mix</code> 是 Shader 编程里非常常用的两个函数。</p>
+        <div class="slide-heading">
+          <h2 id="section-8"><span aria-hidden="true">08</span>用 step 划分圆内外</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 step 划分圆内外" src="slides/index.html?embed=1#slide-7"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>首先来看 <code>step</code> 函数。要传入两个值，一个是 edge，一个是 <code>x</code>。从左图可以看到，当 <code>x</code> 小于 edge 时，输出为 0。当 <code>x</code> 大于 edge 时，输出为 1。<code>step</code> 的效果和 <code>if else</code> 很像。满足条件时得到 <code>true</code>，不满足时得到 <code>false</code>。区别是 <code>step</code> 返回的是数值 0 或 1。</p>
+        <p><strong>在 Shader 编程里，返回 0 和 1 为什么有用？</strong>这和后面用到的 <code>mix</code> 函数有关。因为后续的很多操作，都要基于具体的数值继续计算。</p>
+        <p>我们看看运行 <code>step</code> 之后，屏幕上会产生什么效果。传给 <code>step</code> 的 edge 就是 <code>radius</code>，也就是圆的半径。第二个值 <code>x</code>，是当前片元或像素点到圆心的距离。如果距离小于 <code>radius</code>，输出就是 0。如果距离大于 <code>radius</code>，输出就是 1。</p>
+        <p>从左边的屏幕可以看到，在圆形内部这个区域，每个片元计算出的 <code>mask</code> 都是 0。在圆外，<code>mask</code> 是 1。<strong>有了这个由 0 和 1 组成的遮罩，我们怎样通过 <code>mix</code> 混合颜色呢？</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-9"><span aria-hidden="true">09</span>用 mix 给圆上色</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 mix 给圆上色" src="slides/index.html?embed=1#slide-8"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>接下来看看 <code>mix</code> 的作用。<code>mix</code> 接受三个参数。第一个参数 <code>a</code> 是颜色值，<code>b</code> 也是颜色值。<code>t</code> 是 0 到 1 之间的数值。<code>mix</code> 根据 <code>t</code>，把 <code>a</code> 和 <code>b</code> 两种颜色混合起来。它的公式可以写成下面这样。用颜色 <code>a</code> 乘以权重 <code>(1 - t)</code>，再加上颜色 <code>b</code> 乘以权重 <code>t</code>。</p>
+        <p>通过左边的示例，我们看看它具体是什么样的。在这个示例里，传入的 <code>a</code> 是 <code>coral</code>，也就是珊瑚色。<code>b</code> 是 <code>plum</code>，也就是深紫色。<strong>现在我们来看一下，把滑块调到不同的 <code>t</code> 值时，混合出来的颜色有什么区别？</strong></p>
+        <p>先把滑块拖到最左边。可以看到，当 <code>t</code> 为 0 时，输出的颜色就是 <code>coral</code>，也就是 <code>a</code> 的值。再把滑块拖到最右边。在最右边，<code>t</code> 等于 1，输出的颜色就是 <code>plum</code>，对应函数里的 <code>b</code>。</p>
+        <p>在 0 到 1 的区间里，随着 <code>t</code> 不断增大，输出的颜色就逐渐从 <code>coral</code> 过渡到 <code>plum</code>。中间的每个位置，都会根据 <code>t</code> 的比例把两种颜色混合在一起。</p>
+        <p><strong>如果把上一步用 <code>step</code> 算出的 <code>mask</code> 值当作 <code>t</code> 传入这个函数，会发生什么？</strong>这时我们会发现，圆内的 <code>mask</code> 值是 0，圆外是 1。</p>
+        <p>传给 <code>mix</code> 的两个颜色，第一个是 <code>coral</code>，第二个是 <code>plum</code>。在圆内，<code>mask</code> 为 0，所以画出来的是 <code>coral</code>，也就是偏橙的珊瑚色。在圆外，<code>mask</code> 为 1，所以画出来的是 <code>plum</code>。这样就在屏幕上画出了填充颜色的圆。</p>
+        <div class="slide-heading">
+          <h2 id="section-10"><span aria-hidden="true">10</span>Playground</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Playground" src="slides/index.html?embed=1#slide-9"></iframe>
+        </figure>
+        <p>再回到 Shader 代码，看看具体是怎样一步一步实现的。首先在 Shader 的开头定义两个常量，一个是圆心，位置是 <code>(0.5, 0.5)</code>，另一个是半径，取 0.25。然后算出当前片元到圆心的距离，这里用到的是 <code>length</code> 函数。</p>
+        <p>有了 <code>d</code>，再定义背景色和圆形的颜色。接下来用 <code>step</code> 算出圆形的遮罩，再用 <code>mix</code> 混合圆形的颜色和背景色。最后，圆内绘制的是 <code>coral</code>，圆外绘制的是 <code>plum</code>。把这个颜色值赋给 <code>outColor</code>。之前计算的颜色是一个三维向量，最后再加上一个值为 1 的 alpha 分量就可以了。这样就画出了一个填充颜色的圆。</p>
+        <p>我们还可以修改代码，看看不同的效果。先改一下圆心的位置。我们把横坐标改成 0.2。这时 0.2 小于圆的半径，所以圆的一部分超出了屏幕。我们再改一下圆的半径，改成 0.2 试试。改成 0.2 之后，圆刚好贴着屏幕边缘。</p>
+        <p>再把圆心的位置往上移一点，这时圆也往上移了。还可以把圆再往右移一点。接下来可以改一下 <code>mask</code> 的计算，<strong>把遮罩反转，圆的颜色和背景色就会互换</strong>。就是这样的效果。</p>
+        <div class="slide-heading">
+          <h2 id="section-11"><span aria-hidden="true">11</span>小结</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="小结" src="slides/index.html?embed=1#slide-10"></iframe>
+        </figure>
+        <p>最后回顾一下这节课。我们学了 Shader 里的三个内置函数。第一个是 <code>length</code>，用来计算向量的长度。第二个是 <code>step</code>，用来按阈值过滤数值，或者说，做一个判断，输出的值是 0 或 1。第三个函数是 <code>mix</code>，根据 0 到 1 之间的数值，混合两种不同的颜色。</p>
+        <p>以上就是今天这节课的内容。下节课我们会尝试实现渐变或者羽化效果，让整个画面更加丰富。谢谢大家！</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">继续学习</h2>
+          <div><a href="../04-radial-gradients-and-feathering/index.html"><small>第 04 课</small>径向渐变与羽化</a><a href="../02-coordinates-and-color/index.html"><small>第 02 课</small>坐标和颜色</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

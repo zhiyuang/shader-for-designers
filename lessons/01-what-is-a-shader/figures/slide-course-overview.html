@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>这门课会讲什么？</title>
+    <link rel="stylesheet" href="../slides/slides.css">
+    <script defer src="../slides/course-demos.js"></script>
+  </head>
+  <body>
+    <section class="slide course-overview" id="slide-course-overview" aria-labelledby="title-course-overview" data-demo-slide>
+        <div class="slide-top"><span>设计师 Shader 入门</span></div>
+        <h2 id="title-course-overview">这门课会讲什么？</h2>
+        <p class="subtitle">从 GPU、顶点和片元着色器讲起，再用坐标、颜色和时间做出这些效果。</p>
+        <button class="course-demo-toggle" type="button" aria-controls="course-demos" data-demo-toggle hidden>暂停动画</button>
+        <div class="course-demos" id="course-demos">
+          <figure>
+            <div class="course-demo-view course-demo-light" data-demo-pointer>
+              <canvas width="640" height="356" data-course-demo="light" aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption><strong>柔光渐变</strong><span>移动鼠标，光斑会跟过来</span></figcaption>
+          </figure>
+          <figure>
+            <div class="course-demo-view course-demo-pattern">
+              <canvas width="640" height="356" data-course-demo="pattern" aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption><strong>点阵图案</strong><span>用一颗圆点做出整片波纹</span></figcaption>
+          </figure>
+          <figure>
+            <div class="course-demo-view course-demo-orbit">
+              <canvas width="640" height="356" data-course-demo="orbit" aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption><strong>循环光环</strong><span>用时间让光环循环播放</span></figcaption>
+          </figure>
+        </div>
+        <p class="course-practice">在浏览器里改参数和代码，练习绘制形状、添加颗粒和制作交互。</p>
+        <p class="folio" aria-hidden="true">07/09</p>
+      </section>
+  </body>
+</html>

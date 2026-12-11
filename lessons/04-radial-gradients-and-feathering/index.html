@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>径向渐变与羽化 · Shader for Designers</title>
+    <link rel="stylesheet" href="article.css">
+    <script defer src="../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="课程导航">
+        <span class="brand">
+          <img width="26" height="26" src="../../assets/brand/course-mark.png" alt="">
+          <span>给设计师的 Shader 课程</span>
+        </span>
+        <details class="picker">
+          <summary>第 04 课<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../01-what-is-a-shader/index.html"><small>01</small>什么是 Shader？</a>
+            <a href="../02-coordinates-and-color/index.html"><small>02</small>坐标和颜色</a>
+            <a href="../03-draw-a-circle/index.html"><small>03</small>Shader 画圆</a>
+            <a href="../04-radial-gradients-and-feathering/index.html" aria-current="page"><small>04</small>径向渐变与羽化</a>
+            <a href="../05-animation-and-interaction/index.html"><small>05</small>动效和交互</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="en/" hreflang="en" aria-label="Switch to English">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="en">EN</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">给设计师的 Shader 课程 · 第 04 课</p>
+            <h1>径向渐变与羽化</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">盖文</span>
+              <a href="slides/dist/index.html">打开完整课件</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>本课目录 <span>10 个小节</span></summary>
+          <nav aria-label="本课目录">
+            <ol>
+              <li><a href="#section-1"><span>01</span>径向渐变与羽化</a></li>
+              <li><a href="#section-2"><span>02</span>课程 03</a></li>
+              <li><a href="#section-3"><span>03</span>渐变函数</a></li>
+              <li><a href="#section-4"><span>04</span>用 smoothstep 羽化圆的边缘</a></li>
+              <li><a href="#section-5"><span>05</span>用 smoothstep 画出羽化效果</a></li>
+              <li><a href="#section-6"><span>06</span>用 clamp 限定取值范围</a></li>
+              <li><a href="#section-7"><span>07</span>用 clamp 画出径向渐变</a></li>
+              <li><a href="#section-8"><span>08</span>径向渐变：smoothstep 与 clamp</a></li>
+              <li><a href="#section-9"><span>09</span>最终效果：径向渐变与羽化</a></li>
+              <li><a href="#section-10"><span>10</span>小结</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>径向渐变与羽化</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="径向渐变与羽化" src="slides/dist/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>大家好，今天我们看一下如何在 Shader 里画出渐变和羽化的效果。我们先来看一下今天的这个效果。在上节课圆形的基础上，加上了从圆心向外的金色渐变，到了边缘，又逐渐过渡到背景的深紫色。</p>
+        <p>我这里调整一下羽化的宽度，现在圆边很清晰，但注意看里面，金色到珊瑚色的渐变还在。我这里再调整一下渐变的范围，可以看到金色的渐变范围也随着缩小了。这时候我们再调整一下整个圆的半径，渐变和羽化的效果也随着发生变化。接下来我们就看一下是如何做出这个效果的。</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>课程 03</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="课程 03" src="slides/dist/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>上节课画圆的时候，我们先计算出每个像素到圆心的距离 <code>d</code>，然后用 <code>step</code> 函数和 <code>radius</code> 比较。如果小于 <code>radius</code> 就返回 0，到了或者超过 <code>radius</code> 就返回 1。因此在下一步混合颜色的时候，不是 0 就是 1，所以边缘是很清晰的。</p>
+        <p>如果我们想得到一个 0 到 1 之间的中间值，这时候就需要依赖一些过渡函数。</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>渐变函数</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="渐变函数" src="slides/dist/index.html?embed=1#slide-3"></iframe>
+        </figure>
+        <p>今天我们主要看两个非常有用的函数，<code>smoothstep</code> 和 <code>clamp</code>。左边是刚才用到的 <code>step</code> 函数，它走到阈值之前都是返回 0，一碰到阈值就返回 1。</p>
+        <p>右上角就是我们今天介绍的 <code>smoothstep</code> 函数。它是一条 S 形的曲线，<strong>刚开始的时候变化很慢，中间变快，快到 1 的时候又慢了下来</strong>。</p>
+        <p>右下角是 <code>clamp</code> 函数。在这张图里，我们把范围设成 0 到 1。中间这段是直线，是线性的变化。走出这个范围之后，它的返回值就停在了初始值和末端值。接下来我们先用 <code>smoothstep</code> 函数，给刚才的圆尝试做一个羽化的效果。</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>用 smoothstep 羽化圆的边缘</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="用 smoothstep 羽化圆的边缘" src="slides/dist/index.html?embed=1#slide-4"></iframe>
+        </figure>
+        <p><code>smoothstep</code> 函数接收三个参数。前两个参数决定过渡从哪里开始、到哪里结束，第三个参数是我们要检查的位置。我们在画圆的时候，传进来的就是像素到圆心的距离 <code>d</code>。</p>
+        <p>看左边的这个坐标图，在 <code>edge0</code> 之前，输出的一直是 0。从 <code>edge0</code> 开始，曲线慢慢抬起来。走到两个边界正中间的时候，返回值刚好是 0.5。继续走到 <code>edge1</code>，输出又变成了 1，之后就一直保持在 1。</p>
+        <p>右边这个小框里的公式，描述的就是这条曲线。熟悉动画的同学可能会发现，这个公式和动画里常用的缓入缓出曲线很像。</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>用 smoothstep 画出羽化效果</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="用 smoothstep 画出羽化效果" src="slides/dist/index.html?embed=1#slide-5"></iframe>
+        </figure>
+        <p>现在我们回到代码，把 <code>step</code> 这一行替换成 <code>smoothstep</code>。我们设置圆的半径是 0.25，这里把过渡起点设成半径减去 0.08，也就是 0.17，终点还是圆的半径 0.25。</p>
+        <p>所以从圆心到 0.17 这个范围，像素都保持珊瑚色。再往外走，背景色才慢慢地加进来。到了圆形边缘，就完全变成了背景的深紫色。</p>
+        <p>我这里把 0.08 改成 0.02，这时候边缘就变得非常清晰了。因为<strong>同样一次颜色过渡，现在被压进了更窄的一圈</strong>。在课程开头，羽化宽度的滑块调的就是这个参数。</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>用 clamp 限定取值范围</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="用 clamp 限定取值范围" src="slides/dist/index.html?embed=1#slide-6"></iframe>
+        </figure>
+        <p>接下来我们看一下 <code>clamp</code> 函数。刚才 <code>smoothstep</code> 的输入值放在最后，<code>clamp</code> 的输入值是放在最前面。<code>clamp(x, min, max)</code> 的意思就是把 <code>x</code> 限制在 <code>min</code> 和 <code>max</code> 这两个数值之间。</p>
+        <p>比如说我们把范围设置成 0 到 1。如果输入的 <code>x</code> 是 0.4，输出的还是 0.4。如果输入的是 1.3，那输出就是 1。如果输入的是任何负数，返回的都是 0。所以左边这个图中间是一段直线，两头都是水平的。<strong>那我们来看看，如果用它来画渐变，会是什么效果？</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-7"><span aria-hidden="true">07</span>用 clamp 画出径向渐变</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="用 clamp 画出径向渐变" src="slides/dist/index.html?embed=1#slide-7"></iframe>
+        </figure>
+        <p>这里我们先用 <code>d / radius</code>，就是把当前这个点到圆心的距离比上半径，然后 <code>clamp</code> 把它限制到 0 到 1 之间。这样<strong>整个渐变就是线性的</strong>。</p>
+        <p>在圆心这个点，因为距离是 0，所以最后 <code>clamp</code> 出来的结果也是 0，颜色就是珊瑚色。如果走到半径的一半，那距离比上半径是 0.5，输出的结果也刚好是 0.5。这时候珊瑚色和背景的深紫色各占一半。</p>
+        <p>如果走到圆形的边缘，刚好距离 <code>d</code> 比上半径是 1，这时候就变成了深紫色。继续往圆外走，这个比例会超过 1，外面这一层 <code>clamp</code> 就会把它限制在 1。于是整个圆形外面的区域都保持同一个背景色，深紫色。</p>
+        <div class="slide-heading">
+          <h2 id="section-8"><span aria-hidden="true">08</span>径向渐变：smoothstep 与 clamp</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="径向渐变：smoothstep 与 clamp" src="slides/dist/index.html?embed=1#slide-8"></iframe>
+        </figure>
+        <p>现在我们来并排对比一下 <code>smoothstep</code> 和 <code>clamp</code> 的效果。两边的圆心、半径和颜色都设置成一样的，输入也都是距离比上半径。左边用 <code>smoothstep</code>，右边用 <code>clamp</code>。而且这一次，左边也是从圆心到边缘都参与过渡。这样两边就控制了变量，我们可以对比这两个函数的区别。</p>
+        <p>如果你看这两幅图，只看圆心，两边的圆心都是珊瑚色。如果看两边半径正中间的那一圈，颜色也基本上是一样的。</p>
+        <p>比较明显的差别在于，<code>smoothstep</code> 画出来的效果，在圆心附近一小圈保留了更多的珊瑚色，而在圆形的边缘保留了更多的深紫色。但在 <code>clamp</code> 这边，你会发现从圆心到圆形的边缘，一直是线性的变化。这也就对应了刚才的两条曲线。<code>smoothstep</code> 这条 S 形曲线，在起始和结尾两端变化的速度都比较慢，所以它的颜色更加集中。</p>
+        <div class="slide-heading">
+          <h2 id="section-9"><span aria-hidden="true">09</span>最终效果：径向渐变与羽化</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="最终效果：径向渐变与羽化" src="slides/dist/index.html?embed=1#slide-9"></iframe>
+        </figure>
+        <p>有了这两个效果以后，最后我们尝试把这两个函数用在同一个圆上。我们在原来的基础上，再加上一个从圆心向外的金色渐变。看右边高亮的两行代码，它们各控制一次不同的颜色混合。</p>
+        <p>第一行用 <code>clamp</code> 完成线性的渐变 <code>t</code>，下面的 <code>mix</code> 根据这个比例去混合金色和珊瑚色。第二行我们算的是 <code>edge</code>，它决定了圆形边缘羽化的效果。这里圆的半径是 0.42，羽化宽度是 0.15，所以从圆心到 0.27，我们看到的都是刚才已经算好的、圆形内部的渐变颜色 <code>disk</code>。从 0.27 再往外，背景色开始慢慢融入。到了 0.42，当前像素就完全变成背景色。</p>
+        <p>这里我们可以尝试改一下决定金色渐变范围的值。我们把计算 <code>t</code> 时除以的 <code>radius</code> 换成 <code>(0.2 * radius)</code>，就收紧了整个金色渐变的范围。接下来改一下 <code>feather</code> 的值，它决定了羽化的范围。我们把 <code>feather</code> 从 0.15 改成 0.01，现在可以看到，圆形边缘的羽化范围就跟着收紧了。</p>
+        <p>这样我们就达到了课程一开始介绍的效果。我们当时设置的滑块，控制的也是这两个参数。</p>
+        <div class="slide-heading">
+          <h2 id="section-10"><span aria-hidden="true">10</span>小结</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="小结" src="slides/dist/index.html?embed=1#slide-10"></iframe>
+        </figure>
+        <p>最后我们回顾一下。今天学到的是在 Shader 里面非常常用的两个函数，<code>smoothstep</code> 和 <code>clamp</code>。<code>clamp</code> 更多是线性的变化，把一个数值控制在一个区间之内。而 <code>smoothstep</code> 对应之前我们学的 <code>step</code> 函数，它在控制输出范围的同时，中间有一个 S 形的过渡。</p>
+        <p>今后我们在 Shader 编程中，也会经常用到 <code>clamp</code> 和 <code>smoothstep</code> 这两个函数。OK，谢谢大家，以上就是今天的课程内容。</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">继续学习</h2>
+          <div><a href="../05-animation-and-interaction/index.html"><small>第 05 课</small>动效和交互</a><a href="../03-draw-a-circle/index.html"><small>第 03 课</small>Shader 画圆</a></div>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

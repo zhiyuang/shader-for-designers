@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawing a Circle · Shader for Designers 03</title>
+  <link rel="stylesheet" href="../../slides/src/cover.css">
+  <script defer src="../../shared/shader-program.js"></script>
+  <script defer src="../../slides/runtime/presentation.js"></script>
+</head>
+<body>
+  <main data-view="cover" aria-label="Lesson 3 cover">
+    <header>
+      <p><span class="episode">03</span><span>Shader for<br>Designers</span></p>
+      <h1>Drawing<br>a Circle</h1>
+    </header>
+    <svg class="color-echo" viewBox="0 0 960 1080" role="img" aria-label="Five overlapping colored circles grow smaller toward the lower right">
+      <circle cx="495" cy="540" r="337" fill="#ff644c"/>
+      <circle cx="531" cy="549" r="269" fill="#ffac3b"/>
+      <circle cx="568" cy="560" r="203" fill="#fff3a1"/>
+      <circle cx="598" cy="567" r="139" fill="#cadf52"/>
+      <circle cx="630" cy="574" r="76" fill="#393fce"/>
+    </svg>
+    <section id="result-slide" hidden aria-labelledby="result-title">
+      <h2 id="result-title"><span aria-hidden="true">🫧</span>Why draw a circle?</h2>
+      <figure class="glow-result">
+        <div class="glow-image" role="img" aria-label="A coral glow near the top left fades into a deep purple background"></div>
+        <figcaption>Radial gradient</figcaption>
+      </figure>
+      <div class="breakdown">
+        <figure class="ingredient">
+          <div class="disk-sample" aria-hidden="true"></div>
+          <figcaption><strong>Circle <small class="lesson-note">This lesson</small></strong><span>The center and radius set the glow’s position and size.</span></figcaption>
+        </figure>
+        <figure class="ingredient">
+          <div class="falloff-sample" aria-hidden="true"></div>
+          <figcaption><strong>Feathering <small class="lesson-note">Next lesson</small></strong><span>The color fades into the background toward the edge.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="normalize-slide" hidden aria-labelledby="normalize-title">
+      <h2 id="normalize-title">Getting started</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" role="img" aria-label="Fragment shader preview"></canvas>
+        <figcaption id="screen-caption" aria-live="polite">Starting screen</figcaption>
+      </figure>
+      <div class="shader-source">
+        <h3>Fragment shader</h3>
+        <pre><code id="normalize-code" class="language-glsl">void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  outColor = vec4(plum, 1.0);
+}</code></pre>
+        <button type="button" id="run-shader">Run shader</button>
+        <output id="shader-error" role="status"></output>
+      </div>
+    </section>
+    <section id="circle-slide" hidden aria-labelledby="circle-title">
+      <h2 id="circle-title"><b class="heading-text">Defining the circle</b></h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" role="img" aria-label="Fragment shader preview"></canvas>
+        <svg class="circle-construction" viewBox="0 0 400 400" role="img" aria-label="Center point with a radius extending to the right">
+          <circle class="circumference" cx="200" cy="200" r="100" pathLength="1" fill="none" stroke="#ff7d59" stroke-width="2"/>
+          <path class="radius-line" d="M200 200 H300" pathLength="1" stroke="#c4eb7d" stroke-width="3"/>
+          <circle cx="200" cy="200" r="5" fill="#fff3a1"/>
+          <text class="geometry-name" x="190" y="208" text-anchor="end" fill="#fff3a1">Center</text>
+          <text class="parameter-value" x="200" y="226" text-anchor="middle" fill="#fff3a1">(0.5, 0.5)</text>
+          <text class="geometry-name radius-label" x="250" y="190" text-anchor="middle" fill="#c4eb7d">Radius</text>
+          <text class="parameter-value" x="250" y="190" text-anchor="middle" fill="#c4eb7d">0.25</text>
+        </svg>
+        <div class="uv-corners" aria-label="UV coordinates">
+          <span>(0, 1)</span><span>(1, 1)</span>
+          <span>(0, 0)</span><span>(1, 0)</span>
+        </div>
+        <figcaption id="circle-caption" aria-live="polite">UV coordinates</figcaption>
+      </figure>
+      <div class="shader-source">
+        <h3>Fragment shader</h3>
+        <pre><code id="circle-code" class="language-glsl"><span>void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+</span><span class="parameter-lines">  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+</span><span class="distance-line">  float d = length(uv - center);
+</span><span>
+</span><span class="solution-code">  if (d &lt; radius) {
+    vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+    outColor = vec4(coral, 1.0);
+    return;
+  }
+
+</span><span>  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  outColor = vec4(plum, 1.0);
+}</span></code></pre>
+        <button type="button" id="run-circle">Run shader</button>
+        <output id="circle-error" role="status"></output>
+      </div>
+      <p id="distance-question" hidden><span aria-hidden="true">🤔</span>How far is a point from the center?</p>
+    </section>
+    <section id="length-slide" hidden aria-labelledby="length-title">
+      <h2 id="length-title">Measuring distance with length()</h2>
+      <div class="screen-figure">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="Vector v points from the lower left to the upper right">
+          <g stroke="#c4eb7d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M125 300 L275 100 l-17 8 m17 -8 l-3 19"/>
+          </g>
+          <g class="vector-measure" transform="translate(125 300) rotate(-53.1301)">
+            <path d="M0 24 v12 M250 24 v12" stroke="#ffb093" stroke-width="2"/>
+            <path class="distance-trace" d="M0 30 H250" pathLength="1" stroke="#ff9b78" stroke-width="2"/>
+            <text class="distance-value" x="125" y="52" text-anchor="middle" fill="#ffb093" font-family="ui-monospace, monospace" font-size="16">length(v)</text>
+          </g>
+          <circle cx="125" cy="300" r="5" fill="#fff3a1"/>
+          <text x="183" y="195" fill="#c4eb7d" font-family="Georgia, serif" font-style="italic" font-size="24">v</text>
+        </svg>
+      </div>
+      <div class="length-explanation">
+        <h3><code>length(v)</code> <small class="lesson-note">Built-in function</small></h3>
+        <p>Returns the length of vector <code>v</code>.</p>
+        <pre><code class="language-glsl">float d = length(uv - center);</code></pre>
+        <p><code>uv - center</code> points from the center to the current pixel. Its length is the distance between them.</p>
+      </div>
+    </section>
+    <section id="mask-slide" hidden aria-labelledby="mask-title">
+      <h2 id="mask-title">Drawing a circle with step() and mix()</h2>
+      <figure class="screen-figure">
+        <canvas class="blank-screen" aria-label="Preview of the colored circle and its mask" role="img"></canvas>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="shader-source">
+        <h3>Fragment shader</h3>
+        <pre><code class="language-glsl"><span>void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec2 center = vec2(0.5, 0.5);
+  float radius = 0.25;
+  float d = length(uv - center);
+
+  vec3 plum = vec3(43.0, 20.0, 56.0) / 255.0;
+  vec3 coral = vec3(255.0, 125.0, 89.0) / 255.0;
+</span><span class="mask-operations">  float mask = step(radius, d);
+  vec3 color = mix(coral, plum, mask);</span><span>
+  outColor = vec4(color, 1.0);
+}</span></code></pre>
+        <button type="button">Run shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+    <section id="step-slide" class="function-slide" hidden aria-labelledby="step-title">
+      <h2 id="step-title" class="function-title">Inside or outside with step()</h2>
+      <figure class="screen-figure step-graph">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="Graph of step. Below the threshold y is 0. At and above it y is 1.">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M52 281 H356 l-8 -4 m8 4 l-8 4 M64 300 V64 l-4 8 m4 -8 l4 8"/>
+            <path d="M64 141 H214 V281" stroke-dasharray="4 6" opacity=".65"/>
+          </g>
+          <g fill="none" stroke="#c4eb7d" stroke-width="4">
+            <path d="M65 281 H214 M214 141 H342"/>
+            <circle cx="214" cy="281" r="5" fill="#2b1438"/>
+            <circle cx="214" cy="141" r="5" fill="#c4eb7d"/>
+          </g>
+          <g fill="#f7f5eb" font-size="18" font-family="ui-monospace, monospace">
+            <text x="356" y="304">x</text><text x="43" y="68">y</text>
+            <text x="39" y="287">0</text><text x="39" y="147">1</text>
+            <text x="214" y="309" text-anchor="middle" fill="#ffb093">edge</text>
+          </g>
+        </svg>
+        <figcaption>y = step(edge, x)</figcaption>
+      </figure>
+      <figure class="screen-figure step-example">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="Circle mask with 0 inside and 1 at the edge and beyond">
+          <rect width="400" height="400" fill="#fff"/>
+          <circle cx="200" cy="200" r="100" fill="#000"/>
+          <g font-family="ui-monospace, monospace" font-size="19" text-anchor="middle">
+            <text x="200" y="206" fill="#fff">0</text>
+            <text x="200" y="345" fill="#251c28">1</text>
+          </g>
+        </svg>
+        <figcaption>Circle mask</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3><code>step(edge, x)</code> <small class="lesson-note">Built-in function</small></h3>
+        <p>When x is below edge, the result is 0. At or above edge, it is 1.</p>
+        <pre class="step-example"><code class="language-glsl">float mask = step(radius, d);</code></pre>
+        <p class="step-example">Inside the circle, d is less than the radius, so the mask is 0 (black). At the edge and beyond, it is 1 (white).</p>
+      </div>
+    </section>
+    <section id="blend-slide" class="function-slide" hidden aria-labelledby="blend-title">
+      <h2 id="blend-title" class="function-title">Coloring the circle with mix()</h2>
+      <figure class="screen-figure blend-ramp">
+        <div class="blank-screen blend-board">
+          <div class="blend-swatch" aria-hidden="true"></div>
+          <output for="blend-factor" id="blend-reading">t = 0.50</output>
+          <input id="blend-factor" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Mixing weight t">
+          <div class="ramp-ends"><span>0 · coral</span><span>1 · plum</span></div>
+        </div>
+        <figcaption>Move the slider to blend the colors</figcaption>
+      </figure>
+      <figure class="screen-figure blend-example">
+        <svg class="blank-screen" viewBox="0 0 400 400" role="img" aria-label="The same mask selects coral inside and plum at the edge and beyond">
+          <rect width="400" height="400" fill="#2b1438"/>
+          <circle cx="200" cy="200" r="100" fill="#ff7d59"/>
+          <g font-family="ui-monospace, monospace" font-size="19" text-anchor="middle">
+            <text x="200" y="206" fill="#251c28">0 → coral</text>
+            <text x="200" y="345" fill="#fff">1 → plum</text>
+          </g>
+        </svg>
+        <figcaption>Color from the same mask</figcaption>
+      </figure>
+      <div class="length-explanation">
+        <h3><code>mix(a, b, t)</code> <small class="lesson-note">Built-in function</small></h3>
+        <pre><code class="language-glsl">mix(a, b, t) = a * (1-t) + b * t;</code></pre>
+        <p>At t = 0, the result is color a. At 1, it is b. At 0.5, it is halfway between them.</p>
+        <pre class="blend-example"><code class="language-glsl">vec3 color = mix(coral, plum, mask);</code></pre>
+        <p class="blend-example">Use mask as t. A 0 selects coral inside the circle. A 1 selects plum on and outside the edge.</p>
+      </div>
+    </section>
+    <section id="summary-slide" class="function-slide" hidden aria-labelledby="summary-title">
+      <h2 id="summary-title" class="function-title">Recap</h2>
+      <ul class="summary-list">
+        <li><strong>length</strong> measures the distance from a pixel to the center.</li>
+        <li><strong>step</strong> compares distance with radius to separate the inside from the outside.</li>
+        <li><strong>mix</strong> uses the mask to choose the color inside and outside the circle.</li>
+      </ul>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="Slide navigation">
+    <button type="button" id="back" hidden>← Previous</button>
+    <button type="button" id="next-slide">Next →</button>
+    <button type="button" id="fullscreen" aria-keyshortcuts="F" title="Fullscreen (F)" hidden>Fullscreen</button>
+  </nav>
+  <output id="slide-counter" aria-label="Slide number"></output>
+</body>
+</html>
