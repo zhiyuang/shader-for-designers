@@ -100,6 +100,12 @@ def build(root, en):
 </html>
 """)
 
+def playground_href(root, en):
+    prefix = "../../" if en else "../"
+    language_dir = "en/" if en else ""
+    return escape(f"{prefix}playground/{language_dir}index.html?lesson={root.name[:2]}")
+
+
 def related_lessons(root, en):
     number = int(root.name[:2])
     source_path = "en/README.md" if en else "README.md"
@@ -118,7 +124,9 @@ def related_lessons(root, en):
         links.append(f'<a href="{href}"><small>{label}</small>{escape(title)}</a>')
     return (f'<nav class="related-lessons" aria-labelledby="related-lessons">\n'
             f'  <h2 id="related-lessons">{heading}</h2>\n'
-            f'  <div>{"".join(links)}</div>\n</nav>')
+            f'  <div>{"".join(links)}</div>\n'
+            f'  <a class="playground-link" href="{playground_href(root, en)}">'
+            f'{("Try this shader in the playground" if en else "在 Playground 中试试本课的 Shader")} &rarr;</a>\n</nav>')
 
 
 def topbar(root, en):
@@ -140,9 +148,10 @@ def topbar(root, en):
     return f"""<header class="coursebar">
   <nav aria-label="{'Course navigation' if en else '课程导航'}">
     <span class="brand">
-      <img width="26" height="26" src="{assets}brand/course-mark.png" alt="">
+      <a class="home-icon" href="{lessons}../{'en/' if en else ''}index.html" aria-label="{'Course homepage' if en else '课程首页'}"><img width="26" height="26" src="{assets}brand/course-mark.png" alt=""></a>
       <span>{course}</span>
     </span>
+    <a class="playground-nav" href="{playground_href(root, en)}">{'Playground' if en else '动手试一试'}</a>
     <details class="picker">
       <summary>{number}<i aria-hidden="true"></i></summary>
       <div class="options">

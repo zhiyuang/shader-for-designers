@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shader Playground</title>
+  <link rel="stylesheet" href="../playground.css">
+  <script defer src="../../05-animation-and-interaction/shared/shader-program.js"></script>
+  <script defer src="../presets.js"></script>
+  <script defer src="../vendor/highlight-js/glsl.js"></script>
+  <script defer src="../playground.js"></script>
+</head>
+<body>
+  <header class="coursebar">
+      <nav aria-label="Course navigation">
+        <span class="brand">
+          <a class="home-icon" href="../../../en/index.html" aria-label="Course homepage"><img width="26" height="26" src="../../../assets/brand/course-mark.png" alt=""></a>
+          <span>Shader for Designers</span>
+        </span>
+        <span aria-current="page">Playground</span>
+        <span class="rule"></span>
+        <a class="language" id="lang" href="../index.html" hreflang="zh-CN" aria-label="切换到中文">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="zh-CN">中文</span>
+        </a>
+      </nav>
+    </header>
+  <main>
+    <div class="masthead">
+      <h1>Shader <em>Playground</em></h1>
+      <div class="example-nav">
+        <details class="picker" id="lesson">
+          <summary><span id="lessonLabel">Example</span><span class="number" id="currentNumber"></span><b id="currentTitle"></b></summary>
+          <div class="choices" id="choices"></div>
+        </details>
+        <a id="read">Read this lesson →</a>
+      </div>
+      <img class="wave-grid" src="../wave-grid.svg" alt="">
+    </div>
+    <div class="workspace">
+      <section><div class="panel-head"><h2 id="result">Preview</h2></div><div class="preview-stage"><canvas id="preview" aria-labelledby="result"></canvas></div><div class="preview-meta"><span id="previewHint"></span><span id="dimensions"></span></div></section>
+      <section class="editor"><div class="actions panel-head"><h2><label for="source" id="codeLabel">Fragment shader</label></h2><button id="run">Run shader</button></div>
+        <div class="code-surface">
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+        </div>
+        <output id="status" role="status"></output>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Shader for Designers
 
+[课程首页](index.html) · [English homepage](en/index.html)
+
+[Shader Playground](lessons/playground/index.html) · [English playground](lessons/playground/en/index.html)
+
 [Read Lesson 01 with interactive slides](lessons/01-what-is-a-shader/index.html) · [Markdown article](lessons/01-what-is-a-shader/README.md) · [Original lesson deck](lessons/01-what-is-a-shader/slides/index.html) · [English article](lessons/01-what-is-a-shader/en/index.html)
 
 [Read Lesson 02 with interactive slides](lessons/02-coordinates-and-color/index.html) · [Markdown article](lessons/02-coordinates-and-color/README.md) · [Full lesson deck](lessons/02-coordinates-and-color/slides/dist/index.html) · [English article](lessons/02-coordinates-and-color/en/index.html)

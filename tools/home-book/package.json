@@ -1,0 +1,9 @@
+{
+  "name": "shader-course-home-book",
+  "private": true,
+  "scripts": {
+    "build": "esbuild book.js --bundle --format=iife --global-name=CourseBook --minify --loader:.svg=dataurl --outfile=../../assets/scripts/book-3d.min.js"
+  },
+  "dependencies": { "three": "0.182.0" },
+  "devDependencies": { "esbuild": "0.27.3" }
+}

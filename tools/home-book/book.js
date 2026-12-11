@@ -1,0 +1,183 @@
+import * as T from 'three';
+import jacket from '../../assets/books/course-cover.svg';
+import pixels from '../../assets/books/01.svg';
+import coordinates from '../../assets/books/02.svg';
+import distance from '../../assets/books/03.svg';
+import falloff from '../../assets/books/04.svg';
+import motion from '../../assets/books/05.svg';
+
+const artwork = [pixels, coordinates, distance, falloff, motion];
+const W = 1.22, H = 1.52;
+
+function lines(ctx, text, x, y, width, lineHeight) {
+  const words = text.includes(' ') && !/[\u3400-\u9fff]/.test(text) ? text.split(/(?<=\s)/) : [...text];
+  let line = '';
+  for (const word of words) {
+    if (line && ctx.measureText(line + word).width > width) {
+      ctx.fillText(line.trim(), x, y); y += lineHeight; line = '';
+    }
+    line += word;
+  }
+  ctx.fillText(line.trim(), x, y);
+}
+
+async function printSpread(entry, index) {
+  const img = new Image(); img.src = artwork[index]; await img.decode();
+  const book = entry.querySelector('.book'), style = getComputedStyle(book);
+  return [false,true].map(right => {
+    const canvas = document.createElement('canvas'); canvas.width=640; canvas.height=800;
+    const c = canvas.getContext('2d');
+    const ink = right ? style.color : '#272621';
+    c.fillStyle = right ? style.backgroundColor : '#fffaf0'; c.fillRect(0,0,640,800);
+    c.fillStyle=ink; c.font='600 25px system-ui';
+    c.fillText(right?'SHADER STUDIES':entry.querySelector('.label').textContent,50,76);
+    c.fillRect(50,100,540,2);
+    c.font='bold 60px Georgia, "Songti SC", serif';
+    lines(c,right?book.querySelector('.cover-title').textContent:entry.querySelector('h2').textContent,50,199,530,76);
+    if(right) c.drawImage(img,0,260,640,467);
+    else {
+      c.font='34px system-ui'; lines(c,entry.querySelector('p').textContent,50,500,525,49);
+    }
+    c.font='20px monospace';c.fillText(String(index*2+(right?2:1)).padStart(2,'0'),right?555:50,754);
+    const tex = new T.CanvasTexture(canvas); tex.colorSpace=T.SRGBColorSpace;
+    return tex;
+  });
+}
+
+export async function create(stage, entries, lost) {
+  const spreads=await Promise.all(entries.map(printSpread));
+  const coverArt=new Image();coverArt.src=jacket;await coverArt.decode();
+  const coverTexture=new T.Texture(coverArt);
+  coverTexture.colorSpace=T.SRGBColorSpace;coverTexture.needsUpdate=true;
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene(), camera=new T.PerspectiveCamera(28,1,.1,30);
+  camera.position.set(.05,-2.0,5.8); camera.lookAt(0,.08,.25);
+  scene.add(new T.AmbientLight(0xffffff,1.64));
+  const light=new T.DirectionalLight(0xfff5e5,1.85);light.position.set(-2,2,4);light.castShadow=true;
+  light.shadow.mapSize.set(1024,1024);light.shadow.normalBias=.008;
+  Object.assign(light.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:10});scene.add(light);
+  const binding=new T.Group();
+  scene.add(binding);
+  // Each printed leaf is a solid rectangle, bound along its left edge.
+  // BoxGeometry gives it two independently printed faces and four stock edges.
+  const thickness=.012, paper=0xfff3db;
+  const last=entries.length-1;
+  const boards=[];
+  const stock=new T.MeshStandardMaterial({color:paper,roughness:1});
+  let depth=0;
+  // Five spreads use two covers and four double-sided leaves. The first
+  // left-hand page and last right-hand page are printed on the inside covers.
+  for(let i=-1;i<=last;i++){
+    const cover=i===-1 || i===last;
+    const gauge=cover?.026:thickness;
+    const face=tex=>new T.MeshStandardMaterial({map:tex,roughness:.96});
+    const recto=i===-1?coverTexture:spreads[i][1];
+    const verso=i===last?new T.MeshStandardMaterial({color:0x192d88}):face(spreads[i+1][0]);
+    const board=new T.Mesh(new T.BoxGeometry(W,H,gauge),
+      [stock,stock,stock,stock,face(recto),verso]);
+    board.position.x=W/2;board.castShadow=board.receiveShadow=true;
+    const hinge=new T.Group();hinge.add(board);binding.add(hinge);
+    boards.push({i,hinge,offset:depth+gauge/2});
+    depth+=gauge;
+  }
+  const floor=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.15}));
+  floor.position.z=-.20;floor.receiveShadow=true;scene.add(floor);
+  // Soft rectangular footprint for the cover hold. Bake the penumbra once,
+  // then blend into the directional shadow map as the rigid boards open.
+  const mask=document.createElement('canvas');mask.width=384;mask.height=460;
+  const ctx=mask.getContext('2d');
+  ctx.shadowColor='rgba(39,41,79,.58)';ctx.shadowBlur=7;
+  ctx.shadowOffsetX=500;ctx.fillStyle='#292b50';
+  ctx.beginPath();ctx.roundRect(30-500,30,324,400,13);ctx.fill();
+  const shadowTex=new T.CanvasTexture(mask);shadowTex.colorSpace=T.SRGBColorSpace;
+  const softShadow=new T.Mesh(new T.PlaneGeometry(W*1.15,H*1.15),
+    new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
+  softShadow.renderOrder=1;scene.add(softShadow);
+  function render(){renderer.render(scene,camera);}
+  const canvas=renderer.domElement;canvas.className='folio-canvas';
+  stage.append(canvas);stage.classList.add('has-3d');
+  const ro=new ResizeObserver(resize);ro.observe(stage);
+  function resize(){
+    const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);camera.aspect=w/h;
+    camera.zoom=Math.min(1.32,1.06*camera.aspect);camera.updateProjectionMatrix();render();
+  }
+  let frame, active=true, running=false, elapsed=0, previous=null;
+  // Hold the cover, open, leaf through all five spreads, then close for the loop.
+  const hold=1450, opening=620, closing=540, dwell=1150, flip=1040;
+  const pages=(entries.length-1)*(dwell+flip)+dwell;
+  const total=hold+opening+pages+closing;
+  const ease=f=>f*f*(3-2*f);
+  function pose(ms){
+    const time=ms%total;
+    const local=time-hold-opening;
+    const clamp=x=>Math.max(0,Math.min(1,x));
+    // Reference: the closed book pivots to a narrow fore-edge before the
+    // leaves separate. On return the boards meet edge-on and reveal the jacket.
+    const openingT=clamp(1+local/opening), closingT=clamp((local-pages)/closing);
+    const ramp=(v,a,b)=>ease(clamp((v-a)/(b-a)));
+    const fan=ramp(openingT,.51,1)*(1-ramp(closingT,0,.53));
+    const yaw=Math.PI*.5*ramp(openingT,.06,.55)*(1-ramp(closingT,.50,1));
+    const edgeBeat=Math.sin(Math.PI*openingT)**2+Math.sin(Math.PI*closingT)**2;
+    const index=Math.min(entries.length-1,Math.max(0,Math.floor(local/(dwell+flip))));
+    const phase=local-index*(dwell+flip)-dwell;
+    const turn=index===entries.length-1?0:ease(clamp((phase-120)/750));
+    // Resting inner faces form a V. Successive cards fan toward the table
+    // on both sides, even while the active card is turning.
+    function restAngle(i,spread){
+      const left=i<spread, depth=left?spread-i-1:i-spread;
+      const a=T.MathUtils.degToRad([47,34,21,10,4][Math.min(depth,4)]);
+      return left?Math.PI-a:a;
+    }
+    for(const {i,hinge,offset} of boards){
+      const angle=T.MathUtils.lerp(restAngle(i,index),restAngle(i,index+1),turn);
+      // In binding space the boards lie flush until the fore-edge is seen.
+      hinge.rotation.y=-(angle-yaw)*fan;
+      // Lay hinges across the open spine in scene space. In binding space,
+      // an X offset alone points toward the camera once yaw reaches 90°,
+      // pushing the last printed board through every earlier spread.
+      const across=(offset-depth/2)*fan;
+      hinge.position.x=Math.cos(yaw)*across;
+      hinge.position.z=(depth/2-offset)*(1-fan)-Math.sin(yaw)*across;
+    }
+    binding.rotation.y=-yaw;
+    binding.position.x=-W*.5*(1-fan)*Math.cos(yaw);
+    binding.position.z=-W*.5*(1-fan)*Math.sin(yaw);
+    floor.position.z=-.20+binding.position.z;
+    const coverHold=(1-ramp(openingT,0,.50))+ramp(closingT,.54,1);
+    // Looking almost straight down, the cover stays square to the table.
+    // A small lift and an upper-left key leave space for a lower-right shadow.
+    binding.position.z+=.10*coverHold;
+    binding.position.x-=.045*coverHold;
+    binding.position.y=.065*edgeBeat+.066*coverHold;
+    light.position.set(-2+.7*coverHold,2+1.4*coverHold,4);
+    floor.material.opacity=.15*(1-coverHold);
+    softShadow.position.set(.045,-.18,-.19);
+    softShadow.material.opacity=.76*coverHold;
+    softShadow.visible=coverHold>0;
+    binding.scale.setScalar(1+.05*edgeBeat);
+    binding.rotation.z=(-.026+.014*fan)*(1-coverHold);
+    camera.position.x=.05*(1-coverHold);camera.position.y=-1.05*(1-coverHold);camera.lookAt(0,.04*(1-coverHold),.32);
+    render();
+  }
+  function tick(now){
+    if(!active||!running)return;
+    if(previous!==null)elapsed+=Math.min(100,now-previous);
+    previous=now;pose(elapsed);frame=requestAnimationFrame(tick);
+  }
+  function setPlaying(on){
+    if(!active||running===on)return;
+    running=on;previous=null;cancelAnimationFrame(frame);
+    if(on)frame=requestAnimationFrame(tick);
+  }
+  function dispose(){
+    if(!active)return;active=false;cancelAnimationFrame(frame);ro.disconnect();canvas.remove();
+    stage.classList.remove('has-3d');scene.traverse(o=>{o.geometry?.dispose();if(Array.isArray(o.material))new Set(o.material).forEach(m=>m.dispose());else o.material?.dispose();});
+    spreads.flat().forEach(t=>t.dispose());coverTexture.dispose();shadowTex.dispose();light.shadow.dispose();renderer.dispose();
+  }
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dispose();lost();},{once:true});
+  resize();pose(0);
+  return {setPlaying,dispose};
+}
