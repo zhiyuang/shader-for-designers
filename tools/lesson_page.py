@@ -151,7 +151,7 @@ def topbar(root, en):
       <a class="home-icon" href="{lessons}../{'en/' if en else ''}index.html" aria-label="{'Course homepage' if en else '课程首页'}"><img width="26" height="26" src="{assets}brand/course-mark.png" alt=""></a>
       <span>{course}</span>
     </span>
-    <a class="playground-nav" href="{playground_href(root, en)}">{'Playground' if en else '动手试一试'}</a>
+    <a class="playground-nav" target="_blank" rel="noopener" href="{playground_href(root, en)}">{'Playground' if en else '动手试一试'}</a>
     <details class="picker">
       <summary>{number}<i aria-hidden="true"></i></summary>
       <div class="options">
@@ -163,6 +163,7 @@ def topbar(root, en):
       {globe}
       <span lang="{'zh-CN' if en else 'en'}">{'中文' if en else 'EN'}</span>
     </a>
+    <a class="github-link" target="_blank" rel="noopener" href="https://github.com/zhiyuang/shader-for-designers" aria-label="{'View course source on GitHub' if en else '在 GitHub 上查看课程源码'}" title="{'View course source on GitHub' if en else '在 GitHub 上查看课程源码'}"><img src="{assets}brand/github.svg" width="18" height="18" alt=""></a>
   </nav>
 </header>"""
 

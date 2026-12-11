@@ -24,3 +24,5 @@
   background-color:currentColor;opacity:.75;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13l9-9M6 4h6v6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+.coursebar .github-link{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:7px;border-radius:6px}
+.coursebar .github-link:is(:hover,:focus-visible){background:#f1f1eb}

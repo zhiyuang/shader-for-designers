@@ -1,19 +1,87 @@
+<img src="assets/brand/course-mark.png" width="64" height="64" alt="Shader for Designers course logo">
+
 # Shader for Designers
 
-[课程首页](index.html) · [English homepage](en/index.html)
+[English](#shader-for-designers) · [简体中文](#中文说明)
 
-[Shader Playground](lessons/playground/index.html) · [English playground](lessons/playground/en/index.html)
+A bilingual course by Gavin (盖文) for designers learning GLSL. Across five lessons, you go from coloring a pixel to drawing a soft circle of light that follows the cursor. Each article pairs an original slide with the explanation for that slide. You can click through its reveals, open the full deck, or edit the shader in the playground.
 
-[Read Lesson 01 with interactive slides](lessons/01-what-is-a-shader/index.html) · [Markdown article](lessons/01-what-is-a-shader/README.md) · [Original lesson deck](lessons/01-what-is-a-shader/slides/index.html) · [English article](lessons/01-what-is-a-shader/en/index.html)
+[Start the course in English](https://shaders.work/en/) · [中文课程首页](https://shaders.work/) · [Open the playground](https://shaders.work/lessons/playground/en/)
 
-[Read Lesson 02 with interactive slides](lessons/02-coordinates-and-color/index.html) · [Markdown article](lessons/02-coordinates-and-color/README.md) · [Full lesson deck](lessons/02-coordinates-and-color/slides/dist/index.html) · [English article](lessons/02-coordinates-and-color/en/index.html)
+## Lessons
 
-[Read Lesson 03 with interactive slides](lessons/03-draw-a-circle/index.html) · [Markdown article](lessons/03-draw-a-circle/README.md) · [Full lesson deck](lessons/03-draw-a-circle/slides/index.html) · [English article](lessons/03-draw-a-circle/en/index.html)
+The article links open the published course. The source and deck links point to the files in this repository.
 
-[Read Lesson 04 with interactive slides](lessons/04-radial-gradients-and-feathering/index.html) · [Markdown article](lessons/04-radial-gradients-and-feathering/README.md) · [Full lesson deck](lessons/04-radial-gradients-and-feathering/slides/dist/index.html) · [English article](lessons/04-radial-gradients-and-feathering/en/index.html)
+| Lesson | Articles | Markdown source | Full slide decks |
+| --- | --- | --- | --- |
+| 01 · What Is a Shader? | [中文](https://shaders.work/lessons/01-what-is-a-shader/) · [EN](https://shaders.work/lessons/01-what-is-a-shader/en/) | [中文](lessons/01-what-is-a-shader/README.md) · [EN](lessons/01-what-is-a-shader/en/README.md) | [中文](lessons/01-what-is-a-shader/slides/index.html) · [EN](lessons/01-what-is-a-shader/en/slides/index.html) |
+| 02 · Coordinates and Color | [中文](https://shaders.work/lessons/02-coordinates-and-color/) · [EN](https://shaders.work/lessons/02-coordinates-and-color/en/) | [中文](lessons/02-coordinates-and-color/README.md) · [EN](lessons/02-coordinates-and-color/en/README.md) | [中文](lessons/02-coordinates-and-color/slides/dist/index.html) · [EN](lessons/02-coordinates-and-color/en/slides/index.html) |
+| 03 · Drawing a Circle | [中文](https://shaders.work/lessons/03-draw-a-circle/) · [EN](https://shaders.work/lessons/03-draw-a-circle/en/) | [中文](lessons/03-draw-a-circle/README.md) · [EN](lessons/03-draw-a-circle/en/README.md) | [中文](lessons/03-draw-a-circle/slides/index.html) · [EN](lessons/03-draw-a-circle/en/slides/index.html) |
+| 04 · Radial Gradients and Feathering | [中文](https://shaders.work/lessons/04-radial-gradients-and-feathering/) · [EN](https://shaders.work/lessons/04-radial-gradients-and-feathering/en/) | [中文](lessons/04-radial-gradients-and-feathering/README.md) · [EN](lessons/04-radial-gradients-and-feathering/en/README.md) | [中文](lessons/04-radial-gradients-and-feathering/slides/dist/index.html) · [EN](lessons/04-radial-gradients-and-feathering/en/slides/index.html) |
+| 05 · Animation and Interaction | [中文](https://shaders.work/lessons/05-animation-and-interaction/) · [EN](https://shaders.work/lessons/05-animation-and-interaction/en/) | [中文](lessons/05-animation-and-interaction/README.md) · [EN](lessons/05-animation-and-interaction/en/README.md) | [中文](lessons/05-animation-and-interaction/slides/index.html) · [EN](lessons/05-animation-and-interaction/en/slides/index.html) |
 
-[Read Lesson 05 with interactive slides](lessons/05-animation-and-interaction/index.html) · [Markdown article](lessons/05-animation-and-interaction/README.md) · [Full lesson deck](lessons/05-animation-and-interaction/slides/index.html) · [English article](lessons/05-animation-and-interaction/en/index.html)
+## Try a shader
 
-Open the lesson’s `index.html` in a browser for the local preview. The draft includes the original Chinese HTML deck and its local media. Nothing has been published.
+Open the playground from a lesson to load its example. Edit the GLSL in the code panel and select **Run shader** to see the result. The example menu also includes standalone experiments with mesh gradients, moiré patterns, and paper creases. The preview uses WebGL 2.
 
-[Course plan](COURSE_PLAN.md)
+[English playground](https://shaders.work/lessons/playground/en/) · [中文动手试一试](https://shaders.work/lessons/playground/)
+
+## Run locally
+
+The finished site is checked in as static HTML, CSS, and JavaScript. From the repository root, start a local server with Python 3.
+
+```sh
+python3 -m http.server 8000
+```
+
+Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](http://localhost:8000/en/). No package installation or API keys are needed to preview the site. Lesson 1 streams its four video clips from Cloudflare R2 at `media.shaders.work`, so playback needs an internet connection. Posters and English captions are served with the site.
+
+## Edit the course
+
+- **Lesson articles and slides** live in `lessons/NN-slug/`, with the English edition in its `en/` directory. Edit the relevant `README.md`, then run the lesson’s builder from the repository root. For example, `python3 lessons/01-what-is-a-shader/build.py` regenerates both editions of Lesson 1. See the [authoring guide](AGENTS.md) for slide order, narration, and deck builds.
+- **Playground examples** live in [presets.js](lessons/playground/presets.js). Each preset keeps its GLSL and bilingual labels together.
+- **The animated homepage book** is built with Three.js. Its [source and build instructions](tools/home-book/README.md) are separate from the compiled script used by the site.
+- **Deployment** serves the repository root as a static site on Vercel. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
+
+---
+
+## 中文说明
+
+《给设计师的 Shader 课程》是盖文（Gavin）为设计师制作的一套中英双语 GLSL 入门课。五节课从给一个像素上色讲起，逐步画出一个边缘柔和、能跟随鼠标移动的光斑。每篇文章都按原课件的顺序编排，每张幻灯片下方就是对应的讲解。你可以点击幻灯片逐步查看演示，打开完整课件，也可以进入「动手试一试」修改代码。
+
+[开始学习](https://shaders.work/) · [英文课程首页](https://shaders.work/en/) · [动手试一试](https://shaders.work/lessons/playground/)
+
+### 课程目录
+
+点击「在线文章」即可阅读课程。「Markdown 源文件」和「完整课件」指向本仓库中对应的文件。
+
+| 课程 | 在线文章 | Markdown 源文件 | 完整课件 |
+| --- | --- | --- | --- |
+| 01 · 什么是 Shader？ | [中文](https://shaders.work/lessons/01-what-is-a-shader/) · [EN](https://shaders.work/lessons/01-what-is-a-shader/en/) | [中文](lessons/01-what-is-a-shader/README.md) · [EN](lessons/01-what-is-a-shader/en/README.md) | [中文](lessons/01-what-is-a-shader/slides/index.html) · [EN](lessons/01-what-is-a-shader/en/slides/index.html) |
+| 02 · 坐标和颜色 | [中文](https://shaders.work/lessons/02-coordinates-and-color/) · [EN](https://shaders.work/lessons/02-coordinates-and-color/en/) | [中文](lessons/02-coordinates-and-color/README.md) · [EN](lessons/02-coordinates-and-color/en/README.md) | [中文](lessons/02-coordinates-and-color/slides/dist/index.html) · [EN](lessons/02-coordinates-and-color/en/slides/index.html) |
+| 03 · Shader 画圆 | [中文](https://shaders.work/lessons/03-draw-a-circle/) · [EN](https://shaders.work/lessons/03-draw-a-circle/en/) | [中文](lessons/03-draw-a-circle/README.md) · [EN](lessons/03-draw-a-circle/en/README.md) | [中文](lessons/03-draw-a-circle/slides/index.html) · [EN](lessons/03-draw-a-circle/en/slides/index.html) |
+| 04 · 径向渐变与羽化 | [中文](https://shaders.work/lessons/04-radial-gradients-and-feathering/) · [EN](https://shaders.work/lessons/04-radial-gradients-and-feathering/en/) | [中文](lessons/04-radial-gradients-and-feathering/README.md) · [EN](lessons/04-radial-gradients-and-feathering/en/README.md) | [中文](lessons/04-radial-gradients-and-feathering/slides/dist/index.html) · [EN](lessons/04-radial-gradients-and-feathering/en/slides/index.html) |
+| 05 · 动效和交互 | [中文](https://shaders.work/lessons/05-animation-and-interaction/) · [EN](https://shaders.work/lessons/05-animation-and-interaction/en/) | [中文](lessons/05-animation-and-interaction/README.md) · [EN](lessons/05-animation-and-interaction/en/README.md) | [中文](lessons/05-animation-and-interaction/slides/index.html) · [EN](lessons/05-animation-and-interaction/en/slides/index.html) |
+
+### 动手试一试
+
+从课程顶部进入「动手试一试」，就会载入本课的示例。在代码面板中修改 GLSL，点击 **运行 Shader** 即可查看效果。示例菜单里还有网格渐变、摩尔纹和纸张褶皱等独立实验。实时预览使用 WebGL 2。
+
+[中文版 Playground](https://shaders.work/lessons/playground/) · [英文版 Playground](https://shaders.work/lessons/playground/en/)
+
+### 本地预览
+
+仓库已包含可直接运行的 HTML、CSS 和 JavaScript。在仓库根目录用 Python 3 启动本地服务器即可，无需安装项目依赖或配置 API 密钥。
+
+```sh
+python3 -m http.server 8000
+```
+
+打开[中文首页](http://localhost:8000/)或[英文首页](http://localhost:8000/en/)开始浏览。第 1 课的四段视频托管在 Cloudflare R2，通过 `media.shaders.work` 播放，需要联网。视频封面和英文字幕随网站一起提供。
+
+### 修改课程与部署
+
+- **文章和课件**放在 `lessons/NN-slug/` 下，英文版位于对应课程的 `en/` 子目录。修改相应语言的 `README.md` 后，在仓库根目录运行该课的构建脚本。例如，`python3 lessons/01-what-is-a-shader/build.py` 会重新生成第 1 课的中英文页面。幻灯片顺序、讲解文字和课件构建约定见[编写指南](AGENTS.md)。
+- **Playground 示例**集中在 [presets.js](lessons/playground/presets.js)，每个示例的 GLSL 代码和中英文标签放在一起。
+- **首页的翻书动画**使用 Three.js 制作。[源码和构建说明](tools/home-book/README.md)与网页实际加载的编译后脚本分开存放。
+- **网站部署**使用 Vercel，从仓库根目录提供静态文件。中文入口是 `index.html`，英文入口是 `en/index.html`。
