@@ -87,6 +87,7 @@ def build(root, en):
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{escape(title[2:])} · Shader for Designers</title>
     <link rel="stylesheet" href="{lesson}article.css">
+    <script defer src="{assets}scripts/course-analytics.js"></script>
     <script defer src="{assets}scripts/topbar.js"></script>
   </head>
   <body>

@@ -82,6 +82,7 @@ def build(en):
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{title} · {'Shader for Designers' if en else '给设计师的 Shader 课程'}</title>
     <link rel="stylesheet" href="{shared}article.css">
+    <script defer src="{assets}/scripts/course-analytics.js"></script>
     <script defer src="{assets}/scripts/topbar.js"></script>
   </head>
   <body>

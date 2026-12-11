@@ -152,8 +152,15 @@ el("lang").addEventListener("click", () => {
   try {sessionStorage.setItem(draftKey, JSON.stringify(edits));} catch {}
 });
 editor.oninput = () => {highlightSource(); drafts[index] = editor.value; status(gl?"dirty":"unavailable");};
-el("run").onclick = run;
-editor.onkeydown = e => {if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {e.preventDefault(); run();}};
+function runFromEditor() {
+  run();
+  const preset = presets[index];
+  if (editor.value !== preset.source && (message === "ok" || message === "error")) {
+    window.courseAnalytics?.editedShaderRun(preset, message);
+  }
+}
+el("run").onclick = runFromEditor;
+editor.onkeydown = e => {if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {e.preventDefault(); runFromEditor();}};
 canvas.onpointermove = e => {
   const r = canvas.getBoundingClientRect();
   mouse[0] = (e.clientX-r.left)/r.width; mouse[1] = 1-(e.clientY-r.top)/r.height; draw();
