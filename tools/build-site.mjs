@@ -3,20 +3,26 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { addSeo, origin, sitemap } from './seo.mjs';
+
+const paths = new Set();
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'site-dist';
 const publicPath = path => path.replace(/^\/lessons\/([^/]+)\/en\//, '/en/lessons/$1/');
 
 function publishHtml(file) {
-  const base = new URL(file, 'https://shaders.work/');
+  const base = new URL(file, origin);
   const html = readFileSync(file, 'utf8');
   // Resolve links against their original location before moving the document.
-  return html.replace(/\b(href|src|srcset|poster)="([^"]+)"/g, (attribute, name, value) => {
+  const rewritten = html.replace(/\b(href|src|srcset|poster)="([^"]+)"/g, (attribute, name, value) => {
     if (/^(?:#|\?|\/\/|[a-z]+:)/i.test(value)) return attribute;
     const url = new URL(value, base);
     const path = publicPath(url.pathname).replace(/\/index\.html$/, '/');
     return name + '="' + path + url.search + url.hash + '"';
   });
+  const path = publicPath(base.pathname).replace(/\/index\.html$/, '/');
+  paths.add(path);
+  return addSeo(rewritten, path);
 }
 
 function publish(file) {
@@ -39,3 +45,9 @@ function publishDirectory(directory) {
 rmSync(output, { recursive: true, force: true });
 publish('index.html');
 for (const directory of ['assets', 'en', 'lessons']) publishDirectory(directory);
+
+writeFileSync(output + '/sitemap.xml', sitemap(paths));
+writeFileSync(output + '/robots.txt', `User-agent: *
+Allow: /
+Sitemap: ${origin}/sitemap.xml
+`);
