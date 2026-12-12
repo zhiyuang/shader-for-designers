@@ -4,6 +4,7 @@
   const ingestHost = 'https://us.i.posthog.com';
   if (!projectToken || !ingestHost || location.hostname !== 'shaders.work' || window.self !== window.top) return;
 
+  if (document.documentElement.dataset.redirecting) return;
   const language = document.documentElement.lang;
   const visitorKey = 'course.analytics.visitor';
   let visitorId;
@@ -36,7 +37,8 @@
     capture('homepage_viewed', {});
   }
 
-  if (/^\/lessons\/playground(?:\/en)?(?:\/index\.html|\/)?$/.test(location.pathname)) {
+  const coursePath = location.pathname.replace(/^\/en\//, '/');
+  if (/^\/lessons\/playground(?:\/en)?(?:\/index\.html|\/)?$/.test(coursePath)) {
     // Legacy English links redirect before displaying the playground.
     const redirectsToEnglish = language !== 'en' && new URLSearchParams(location.search).get('lang') === 'en';
     if (!redirectsToEnglish) {
@@ -47,7 +49,7 @@
     }
   }
 
-  const lesson = location.pathname.match(/^\/lessons\/(\d+)-[^/]+\/(?:en\/)?(?:index\.html)?$/);
+  const lesson = coursePath.match(/^\/lessons\/(\d+)-[^/]+\/(?:en\/)?(?:index\.html)?$/);
   if (lesson) {
     const properties = {lesson_number: lesson[1]};
     capture('lesson_viewed', properties);

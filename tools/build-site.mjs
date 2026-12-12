@@ -1,0 +1,41 @@
+// Keep translations beside their sources and publish them under /en/.
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+process.chdir(fileURLToPath(new URL('../', import.meta.url)));
+const output = 'site-dist';
+const publicPath = path => path.replace(/^\/lessons\/([^/]+)\/en\//, '/en/lessons/$1/');
+
+function publishHtml(file) {
+  const base = new URL(file, 'https://shaders.work/');
+  const html = readFileSync(file, 'utf8');
+  // Resolve links against their original location before moving the document.
+  return html.replace(/\b(href|src|srcset|poster)="([^"]+)"/g, (attribute, name, value) => {
+    if (/^(?:#|\?|\/\/|[a-z]+:)/i.test(value)) return attribute;
+    const url = new URL(value, base);
+    const path = publicPath(url.pathname).replace(/\/index\.html$/, '/');
+    return name + '="' + path + url.search + url.hash + '"';
+  });
+}
+
+function publish(file) {
+  const destination = output + publicPath('/' + file);
+  mkdirSync(dirname(destination), { recursive: true });
+  if (file.endsWith('.html')) writeFileSync(destination, publishHtml(file));
+  else copyFileSync(file, destination);
+}
+
+function publishDirectory(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = directory + '/' + entry.name;
+    if (entry.name.startsWith('.') || entry.name === 'node_modules' || path === 'assets/brand/concepts') continue;
+    if (path.endsWith('/slides/src/index.html')) continue;
+    if (entry.isDirectory()) publishDirectory(path);
+    else if (entry.isFile() && /\.(html|css|js|svg|png|jpe?g|webp|gif|ico|woff2?|vtt|frag|txt)$/i.test(path)) publish(path);
+  }
+}
+
+rmSync(output, { recursive: true, force: true });
+publish('index.html');
+for (const directory of ['assets', 'en', 'lessons']) publishDirectory(directory);

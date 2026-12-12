@@ -15,3 +15,6 @@ __pycache__/
 /assets/brand/concepts/
 
 # The lesson pages load slides/dist/ directly, so keep those bundles.
+
+# Static Vercel build
+/site-dist/

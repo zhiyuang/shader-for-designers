@@ -6,7 +6,7 @@ const query = new URLSearchParams(location.search);
 const en = document.documentElement.lang === "en";
 // Forward links saved before the English page had its own path.
 if (!en && query.get("lang") === "en") {
-  const target = new URL("en/index.html", location.href);
+  const target = new URL(el("lang").href);
   query.delete("lang");
   target.search = query.toString();
   location.replace(target);
@@ -74,7 +74,11 @@ function labels() {
   el("choices").replaceChildren(...groups);
   el("read").hidden = Boolean(preset.experiment);
   if (preset.experiment) el("read").removeAttribute("href");
-  else el("read").href = (en?"../../":"../")+preset.folder+(en?"/en/index.html":"/index.html");
+  else if (location.pathname.startsWith("/en/lessons/") || (!en && location.protocol !== "file:")) {
+    el("read").href = "../" + preset.folder + "/";
+  } else {
+    el("read").href = en ? "../../" + preset.folder + "/en/index.html" : "../" + preset.folder + "/index.html";
+  }
   el("lang").search = presetQuery(preset);
   if (message) status(message,detail);
 }

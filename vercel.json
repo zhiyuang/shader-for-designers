@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/index.html",
+      "destination": "/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/lessons/:lesson/en/",
+      "destination": "/en/lessons/:lesson/",
+      "permanent": true
+    },
+    {
+      "source": "/lessons/:lesson/en/:rest*",
+      "destination": "/en/lessons/:lesson/:rest*",
+      "permanent": true
+    }
+  ],
+  "buildCommand": "node tools/build-site.mjs",
+  "outputDirectory": "site-dist",
+  "trailingSlash": true
+}
