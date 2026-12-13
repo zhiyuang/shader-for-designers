@@ -50,16 +50,22 @@
   }
 
   const lesson = coursePath.match(/^\/lessons\/(\d+)-[^/]+\/(?:en\/)?(?:index\.html)?$/);
-  if (lesson) {
-    const properties = {lesson_number: lesson[1]};
-    capture('lesson_viewed', properties);
-    function trackPlaygroundLink(event) {
-      if (event.type === 'auxclick' && event.button !== 1) return;
-      if (event.target.closest('.playground-nav, .playground-link')) capture('playground_opened', properties);
+  const lessonProperties = lesson ? {lesson_number: lesson[1]} : {};
+  if (lesson) capture('lesson_viewed', lessonProperties);
+
+  function trackCourseLink(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    if (event.target.closest('.github-link')) {
+      capture('github_clicked', {
+        page_path: location.pathname,
+        ...lessonProperties
+      });
+    } else if (lesson && event.target.closest('.playground-nav, .playground-link')) {
+      capture('playground_opened', lessonProperties);
     }
-    document.addEventListener('click', trackPlaygroundLink);
-    document.addEventListener('auxclick', trackPlaygroundLink);
   }
+  document.addEventListener('click', trackCourseLink);
+  document.addEventListener('auxclick', trackCourseLink);
 
   window.courseAnalytics = {
     editedShaderRun(preset, result) {
