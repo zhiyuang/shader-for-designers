@@ -40,7 +40,13 @@
       <img class="wave-grid" src="../wave-grid.svg" alt="">
     </div>
     <div class="workspace">
-      <section><div class="panel-head"><h2 id="result">Preview</h2></div><div class="preview-stage"><canvas id="preview" aria-labelledby="result"></canvas></div><div class="preview-meta"><span id="previewHint"></span><span id="dimensions"></span></div></section>
+      <section><div class="panel-head"><h2 id="result">Preview</h2>
+        <div id="inkControls" hidden>
+          <label for="density">Ink density</label>
+          <input id="density" type="range" min="0.35" max="1.6" step="0.01" value="1">
+          <button id="pause" type="button">Pause</button>
+        </div>
+      </div><div class="preview-stage"><canvas id="preview" aria-labelledby="result"></canvas></div><div class="preview-meta"><span id="previewHint"></span><span id="dimensions"></span></div></section>
       <section class="editor"><div class="actions panel-head"><h2><label for="source" id="codeLabel">Fragment shader</label></h2><button id="run">Run shader</button></div>
         <div class="code-surface">
           <pre id="highlight" aria-hidden="true"></pre>

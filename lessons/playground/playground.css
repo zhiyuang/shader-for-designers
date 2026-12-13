@@ -94,3 +94,9 @@ output.error{color:#a32134}
 
 .choice-group{padding:6px 10px 3px;color:var(--muted);font-size:.72rem;font-weight:650}
 .choices{max-height:54dvh;overflow-y:auto}
+
+.preview-stage.square{container-type:size}
+.square canvas{width:100cqmin;height:100cqmin;margin:auto}
+#inkControls:not([hidden]){margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.78rem;min-width:0;white-space:nowrap}
+#density{min-width:0;width:110px;accent-color:#aab6ff}
+#pause{background:transparent;border-color:#626a7b;padding:3px 8px}

@@ -14,6 +14,7 @@ if (!en && query.get("lang") === "en") {
 let index = Math.max(0, presets.findIndex(p => p.experiment ? p.experiment === query.get("experiment") : !query.has("experiment") && p.folder.slice(0,2) === query.get("lesson")));
 const drafts = presets.map(p => p.source);
 let program, uniforms, started, frame, message = "", detail = "";
+let pausedAt = null;
 const mouse = [0.5, 0.5];
 const strings = {
   ok:["运行成功","Running"], dirty:["已修改，运行后查看结果","Edited — run to preview"],
@@ -40,6 +41,9 @@ function status(key, log = "") {
 function labels() {
   const preset = presets[index];
   const language = en ? "en" : "zh";
+  const inkWash = preset.experiment === "ink-wash";
+  el("inkControls").hidden = !inkWash;
+  canvas.parentElement.classList.toggle("square", inkWash);
   el("previewHint").textContent = preset.hint?.[language] ?? ([0,4].includes(index)
     ? (en ? "Move the pointer on the canvas" : "移动指针与画布互动")
     : (en ? "Shader output" : "着色器输出"));
@@ -104,10 +108,27 @@ function draw() {
   }
   gl.viewport(0,0,width,height);
   gl.uniform2f(uniforms.uResolution,width,height);
-  gl.uniform1f(uniforms.uTime,(performance.now()-started)/1000);
+  gl.uniform1f(uniforms.uTime,((pausedAt ?? performance.now())-started)/1000);
+  gl.uniform1f(uniforms.uControl, el("density").valueAsNumber);
   for (const name of ["uCenter","uMouse"]) gl.uniform2f(uniforms[name],...mouse);
   gl.drawArrays(gl.TRIANGLES,0,3);
 }
+function setPaused(time) {
+  pausedAt = time;
+  el("pause").textContent = time === null ? (en ? "Pause" : "暂停") : (en ? "Resume" : "继续");
+}
+el("density").oninput = draw;
+el("pause").onclick = () => {
+  if (pausedAt === null) {
+    cancelAnimationFrame(frame);
+    setPaused(performance.now());
+    draw();
+  } else {
+    started += performance.now() - pausedAt;
+    setPaused(null);
+    animate();
+  }
+};
 function animate() {
   draw();
   if (uniforms.uTime !== null) frame = requestAnimationFrame(animate);
@@ -120,7 +141,8 @@ function run() {
     gl.useProgram(next);
     if (program) gl.deleteProgram(program);
     program = next;
-    uniforms = Object.fromEntries(["uResolution","uMouse","uCenter","uTime"].map(n=>[n,gl.getUniformLocation(program,n)]));
+    uniforms = Object.fromEntries(["uResolution","uMouse","uCenter","uTime","uControl"].map(n=>[n,gl.getUniformLocation(program,n)]));
+    setPaused(null);
     started = performance.now(); animate(); status("ok");
   } catch (e) {status("error",e.message);}
 }
