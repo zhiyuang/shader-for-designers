@@ -1,8 +1,6 @@
 # 我用代码画了一幅水墨画，然后把它放进了五款设计软件
 
-大家好，我是盖文。上周分享了如何把我们自己的 Shader 上传到 Figma，然后嵌入到 Figma 的工作流中。
-
-然后我就在想，**能不能用类似的方式，把 Shader 也传到其他的设计软件里，让它嵌入设计师日常的工作流中？**
+大家好，我是盖文。这次我想做个实验，**能不能把同一段 Shader 代码放进五款设计软件里，让它融入设计师日常的工作流？**
 
 主要是基于两点考虑。
 
@@ -13,19 +11,19 @@
 
 ![《烟江孤舟》](original.webp)
 
-加上上周的 Figma，我们一共试了五款设计软件。下面是一个简单的对比。
+我们把《烟江孤舟》分别放进了下面这五款设计软件里，先来看一下各自的移植方式。
 
 | 平台       | [Figma](#figma) | [After Effects](#ae) | [Framer](#framer)     | [Rive](#rive)             | [Blender](#blender) |
 | ---------- | --------------- | -------------------- | --------------------- | ------------------------- | ------------------- |
 | 用到的工具 | Figma MCP       | DynamicFX、JSX       | Framer 集成工具       | Rive CLI、Luau            | Blender Python API  |
-| 移植方法   | 用 WGSL 做填充  | 插件运行 GLSL 450    | 用 GLSL 写原生 Shader | 在 GPU Canvas 上运行 WGSL | 用脚本生成原生节点  |
+| 移植方法   | WGSL 动态填充   | 插件运行 GLSL 450    | 用 GLSL 写原生 Shader | 在 GPU Canvas 上运行 WGSL | 用脚本生成原生节点  |
 | 接入位置   | 图层填充        | 图层效果             | 网页画布              | 画板                      | 材质节点组          |
 
 ## Figma
 
-上周我们用 **Figma MCP** 把 Codex 和 Figma 连了起来，把第三节课画圆的 GLSL 代码改写成 WGSL，做成 Shader Fill，再通过 MCP 上传到 Figma。
+在 Figma 里，我们先把《烟江孤舟》的 GLSL 代码改写成 WGSL，用 TypeScript 把每一帧的时间和可调参数传给 Shader，再通过 **Figma MCP** 把它作为动态填充（Shader Fill）上传到自己的账号。
 
-这样选中一个矩形，就可以直接在填充里使用这个 Shader，调整圆的半径和颜色。
+回到 Figma，选中一个矩形，在填充里找到「烟江孤舟 · Ink Wash」，就能看到这幅画动起来。这里有七个滑块，可以调墨的浓度、动画速度、雾飘动的速度，还有太阳和小舟各自的横纵坐标。
 
 ## After Effects
 

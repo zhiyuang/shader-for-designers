@@ -5,7 +5,7 @@ const pages = {
   '/experiments/ink-wash/': {
     zh: {
       title: '我用代码画了一幅水墨画，然后把它放进了五款设计软件',
-      description: '从上周的 Figma 动态填充出发，盖文记录了把 WebGL 水墨画《烟江孤舟》移植到 After Effects、Framer、Rive 和 Blender 的过程，以及每一步遇到的问题。',
+      description: '盖文把 WebGL 水墨画《烟江孤舟》移植到 Figma、After Effects、Framer、Rive 和 Blender，分享通过 Figma MCP 上传动态填充等五种接入方式。',
     },
   },
   '/': {

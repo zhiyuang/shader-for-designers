@@ -40,8 +40,7 @@
       </div>
     </div>
   </header>
-  <p>大家好，我是盖文。上周分享了如何把我们自己的 Shader 上传到 Figma，然后嵌入到 Figma 的工作流中。</p>
-<p>然后我就在想，<strong>能不能用类似的方式，把 Shader 也传到其他的设计软件里，让它嵌入设计师日常的工作流中？</strong></p>
+  <p>大家好，我是盖文。这次我想做个实验，<strong>能不能把同一段 Shader 代码放进五款设计软件里，让它融入设计师日常的工作流？</strong></p>
 <p>主要是基于两点考虑。</p>
 <ol>
 <li>想探索一下 Shader 融入设计师们日常的工作流的方式，而不是为了 Shader 单独设立一个工作流。这也是最近很多设计工具的一个方向，比如 Figma、Paper Design 都在支持 Shader。</li>
@@ -49,7 +48,7 @@
 </ol>
 <p>这次我在课程的 <a href="../../lessons/playground/index.html?experiment=ink-wash">Playground</a> 里用 Vibe Coding 画了一幅水墨画，叫《烟江孤舟》。下面这幅画就是用 WebGL 2 实时运行的 GLSL Shader。</p>
 <figure id="webgl"><div class="single"><img src="original.webp" alt="《烟江孤舟》" width="960" height="960"></div><figcaption>《烟江孤舟》 · Shader 原画</figcaption></figure>
-<p>加上上周的 Figma，我们一共试了五款设计软件。下面是一个简单的对比。</p>
+<p>我们把《烟江孤舟》分别放进了下面这五款设计软件里，先来看一下各自的移植方式。</p>
 <div class="comparison" tabindex="0" role="region" aria-label="五个平台的移植方法"><table><thead><tr>
 <th scope="col">平台</th>
 <th scope="col"><a href="#figma">Figma</a></th>
@@ -66,7 +65,7 @@
 <td>Blender Python API</td>
 </tr>
 <tr><th scope="row">移植方法</th>
-<td>用 WGSL 做填充</td>
+<td>WGSL 动态填充</td>
 <td>插件运行 GLSL 450</td>
 <td>用 GLSL 写原生 Shader</td>
 <td>在 GPU Canvas 上运行 WGSL</td>
@@ -81,8 +80,8 @@
 </tr>
 </tbody></table></div>
 <div class="slide-heading"><h2 id="figma">Figma</h2></div>
-<p>上周我们用 <strong>Figma MCP</strong> 把 Codex 和 Figma 连了起来，把第三节课画圆的 GLSL 代码改写成 WGSL，做成 Shader Fill，再通过 MCP 上传到 Figma。</p>
-<p>这样选中一个矩形，就可以直接在填充里使用这个 Shader，调整圆的半径和颜色。</p>
+<p>在 Figma 里，我们先把《烟江孤舟》的 GLSL 代码改写成 WGSL，用 TypeScript 把每一帧的时间和可调参数传给 Shader，再通过 <strong>Figma MCP</strong> 把它作为动态填充（Shader Fill）上传到自己的账号。</p>
+<p>回到 Figma，选中一个矩形，在填充里找到「烟江孤舟 · Ink Wash」，就能看到这幅画动起来。这里有七个滑块，可以调墨的浓度、动画速度、雾飘动的速度，还有太阳和小舟各自的横纵坐标。</p>
 <div class="slide-heading"><h2 id="ae">After Effects</h2></div>
 <p>在 AE 里，我们先安装了 <a href="https://github.com/JUNKDOGE-JOE/dynamicfx"><strong>DynamicFX</strong></a> 插件，把画水墨画的代码改写成插件能运行的 GLSL 450。</p>
 <p>接下来运行一段 <a href="https://github.com/zhiyuang/shader-publish/blob/main/examples/ink-wash/ae/Test-InkWash.jsx">JSX 脚本</a>，新建合成和纯色图层，给图层加上 DynamicFX，再把 Shader 代码写进插件的 Source 表达式里。</p>
