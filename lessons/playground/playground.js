@@ -11,7 +11,11 @@ if (!en && query.get("lang") === "en") {
   target.search = query.toString();
   location.replace(target);
 }
-let index = Math.max(0, presets.findIndex(p => p.experiment ? p.experiment === query.get("experiment") : !query.has("experiment") && p.folder.slice(0,2) === query.get("lesson")));
+const lesson = query.get("lesson");
+const experiment = query.get("experiment") ?? (lesson ? null : "ink-wash");
+let index = Math.max(0, presets.findIndex(p => experiment !== null
+  ? p.experiment === experiment
+  : p.folder?.slice(0,2) === lesson));
 const drafts = presets.map(p => p.source);
 let program, uniforms, started, frame, message = "", detail = "";
 let pausedAt = null;

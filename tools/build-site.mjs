@@ -44,7 +44,7 @@ function publishDirectory(directory) {
 
 rmSync(output, { recursive: true, force: true });
 publish('index.html');
-for (const directory of ['assets', 'en', 'lessons']) publishDirectory(directory);
+for (const directory of ['assets', 'en', 'lessons', 'experiments']) publishDirectory(directory);
 
 writeFileSync(output + '/sitemap.xml', sitemap(paths));
 writeFileSync(output + '/robots.txt', `User-agent: *

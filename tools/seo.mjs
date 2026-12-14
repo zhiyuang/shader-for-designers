@@ -2,6 +2,12 @@ export const origin = 'https://shaders.work';
 
 const course = { zh: '给设计师的 Shader 课程', en: 'Shader for Designers' };
 const pages = {
+  '/experiments/ink-wash/': {
+    zh: {
+      title: '我用代码画了一幅水墨画，然后把它放进了五款设计软件',
+      description: '从上周的 Figma 动态填充出发，盖文记录了把 WebGL 水墨画《烟江孤舟》移植到 After Effects、Framer、Rive 和 Blender 的过程，以及每一步遇到的问题。',
+    },
+  },
   '/': {
     zh: {
       title: '给设计师的 Shader 课程 · GLSL 入门互动教程',
@@ -93,7 +99,7 @@ export function addSeo(html, path) {
   const url = origin + path;
   const playground = key === '/lessons/playground/';
   const lesson = key !== '/' && !playground;
-  const name = lesson ? html.match(/<h1>([^<]+)<\/h1>/)?.[1] : playground ? 'Shader Playground' : course[lang];
+  const name = key.startsWith('/experiments/') ? pageTitle : lesson ? html.match(/<h1>([^<]+)<\/h1>/)?.[1] : playground ? 'Shader Playground' : course[lang];
   if (!name) throw new Error('Missing lesson heading for ' + path);
   const title = lesson ? pageTitle + ' · ' + course[lang] : pageTitle;
 
@@ -106,7 +112,7 @@ export function addSeo(html, path) {
   };
   if (lesson) {
     data.headline = name;
-    data.isPartOf = { '@type': 'Course', '@id': home + '#course', name: course[lang], url: home };
+    if (key.startsWith('/lessons/')) data.isPartOf = { '@type': 'Course', '@id': home + '#course', name: course[lang], url: home };
     const cover = html.match(/class="cover"[^>]*>\s*<img src="([^"]+)"/)?.[1];
     if (cover) data.image = new URL(cover, url).href;
   } else if (playground) {
@@ -123,7 +129,7 @@ export function addSeo(html, path) {
     `<meta name="description" content="${escapeHtml(description)}">`,
     `<link rel="canonical" href="${url}">`,
     `<link rel="alternate" hreflang="zh-Hans" href="${origin}${key}">`,
-    `<link rel="alternate" hreflang="en" href="${origin}/en${key}">`,
+    ...(pages[key].en ? [`<link rel="alternate" hreflang="en" href="${origin}/en${key}">`] : []),
     `<link rel="alternate" hreflang="x-default" href="${origin}${key}">`,
     `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`,
   ];
@@ -135,7 +141,7 @@ export function addSeo(html, path) {
 export function sitemap(paths) {
   const entries = [];
   for (const key of Object.keys(pages)) {
-    for (const path of [key, '/en' + key]) {
+    for (const path of (pages[key].en ? [key, '/en' + key] : [key])) {
       if (!paths.has(path)) throw new Error('Missing published page ' + path);
       entries.push(`  <url><loc>${origin}${path}</loc></url>`);
     }

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我用代码画了一幅水墨画，然后把它放进了五款设计软件</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg">
+  <link rel="stylesheet" href="article.css">
+  <script defer src="../../lessons/playground/presets.js"></script>
+  <script defer src="painting.js"></script>
+  <script defer src="copy.js"></script>
+</head>
+<body>
+<header class="coursebar">
+  <nav aria-label="课程导航">
+    <span class="brand"><a class="home-icon" href="../../index.html" aria-label="课程首页"><img width="26" height="26" src="../../assets/brand/course-mark.png" alt=""></a><span>给设计师的 Shader 课程</span></span>
+    <a class="playground-nav" target="_blank" rel="noopener" href="../../lessons/playground/index.html?experiment=ink-wash">编辑原画代码</a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="lesson-head">
+    <div class="identity">
+      <div class="experiment-line">
+        <p class="eyebrow">创意技术实验</p>
+        <nav class="platforms" aria-label="跳到各平台的移植介绍">
+          <a href="#figma" title="Figma"><img src="icons/figma.svg" alt="Figma"></a>
+          <a href="#framer" title="Framer"><img src="icons/framer.svg" alt="Framer"></a>
+          <a href="#rive" title="Rive"><img src="icons/rive.svg" alt="Rive"></a>
+          <a href="#ae" title="After Effects"><img src="icons/adobeaftereffects.svg" alt="After Effects"></a>
+          <a href="#blender" title="Blender"><img src="icons/blender.svg" alt="Blender"></a>
+        </nav>
+      </div>
+      <h1>我用代码画了一幅<span class="brush">水墨画</span>，
+然后把它放进了<span class="brush">五款设计软件</span></h1>
+      <div class="byline">
+        <span class="author"><img src="../../lessons/01-what-is-a-shader/slides/assets/presenter.png" width="24" height="24" alt="">盖文</span>
+        <time datetime="2026-12-14">2026.12.14</time>
+        <span class="duration"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.5 2"/></svg>8 min 阅读时间</span>
+      </div>
+    </div>
+  </header>
+  <p>大家好，我是盖文。上周分享了如何把我们自己的 Shader 上传到 Figma，然后嵌入到 Figma 的工作流中。</p>
+<p>然后我就在想，<strong>能不能用类似的方式，把 Shader 也传到其他的设计软件里，让它嵌入设计师日常的工作流中？</strong></p>
+<p>主要是基于两点考虑。</p>
+<ol>
+<li>想探索一下 Shader 融入设计师们日常的工作流的方式，而不是为了 Shader 单独设立一个工作流。这也是最近很多设计工具的一个方向，比如 Figma、Paper Design 都在支持 Shader。</li>
+<li>想初步验证一下，Shader 能不能像 SVG 一样，作为一个单独的设计资源，在各个设计工具里都保留可以调节的参数。</li>
+</ol>
+<p>这次我在课程的 <a href="../../lessons/playground/index.html?experiment=ink-wash">Playground</a> 里用 Vibe Coding 画了一幅水墨画，叫《烟江孤舟》。下面这幅画就是用 WebGL 2 实时运行的 GLSL Shader。</p>
+<figure id="webgl"><div class="single"><img src="original.webp" alt="《烟江孤舟》" width="960" height="960"></div><figcaption>《烟江孤舟》 · Shader 原画</figcaption></figure>
+<p>加上上周的 Figma，我们一共试了五款设计软件。下面是一个简单的对比。</p>
+<div class="comparison" tabindex="0" role="region" aria-label="五个平台的移植方法"><table><thead><tr>
+<th scope="col">平台</th>
+<th scope="col"><a href="#figma">Figma</a></th>
+<th scope="col"><a href="#ae">After Effects</a></th>
+<th scope="col"><a href="#framer">Framer</a></th>
+<th scope="col"><a href="#rive">Rive</a></th>
+<th scope="col"><a href="#blender">Blender</a></th>
+</tr></thead><tbody>
+<tr><th scope="row">用到的工具</th>
+<td>Figma MCP</td>
+<td>DynamicFX、JSX</td>
+<td>Framer 集成工具</td>
+<td>Rive CLI、Luau</td>
+<td>Blender Python API</td>
+</tr>
+<tr><th scope="row">移植方法</th>
+<td>用 WGSL 做填充</td>
+<td>插件运行 GLSL 450</td>
+<td>用 GLSL 写原生 Shader</td>
+<td>在 GPU Canvas 上运行 WGSL</td>
+<td>用脚本生成原生节点</td>
+</tr>
+<tr><th scope="row">接入位置</th>
+<td>图层填充</td>
+<td>图层效果</td>
+<td>网页画布</td>
+<td>画板</td>
+<td>材质节点组</td>
+</tr>
+</tbody></table></div>
+<div class="slide-heading"><h2 id="figma">Figma</h2></div>
+<p>上周我们用 <strong>Figma MCP</strong> 把 Codex 和 Figma 连了起来，把第三节课画圆的 GLSL 代码改写成 WGSL，做成 Shader Fill，再通过 MCP 上传到 Figma。</p>
+<p>这样选中一个矩形，就可以直接在填充里使用这个 Shader，调整圆的半径和颜色。</p>
+<div class="slide-heading"><h2 id="ae">After Effects</h2></div>
+<p>在 AE 里，我们先安装了 <a href="https://github.com/JUNKDOGE-JOE/dynamicfx"><strong>DynamicFX</strong></a> 插件，把画水墨画的代码改写成插件能运行的 GLSL 450。</p>
+<p>接下来运行一段 <a href="https://github.com/zhiyuang/shader-publish/blob/main/examples/ink-wash/ae/Test-InkWash.jsx">JSX 脚本</a>，新建合成和纯色图层，给图层加上 DynamicFX，再把 Shader 代码写进插件的 Source 表达式里。</p>
+<p>这样就能用 AE 的时间轴控制动画，还可以直接给墨的浓度打关键帧。</p>
+<div class="slide-heading"><h2 id="framer">Framer</h2></div>
+<p>我们通过 Framer 集成工具新建了一个叫 Shader Studio 的项目。Framer 自带的 Paint 需要一张图片作为输入，而《烟江孤舟》整幅画都是代码生成的。</p>
+<p>所以我们用了 Framer 原生的 <code>defineShader</code>，把在 AE 里验证过的绘制逻辑写成 Framer 的 Shader，放到首页。选中画面，就能在右侧面板调整参数。</p>
+<div class="slide-heading"><h2 id="rive">Rive</h2></div>
+<p>在 Rive 里，我们先安装了 <strong>Rive CLI</strong>，在本地建了一个 1080 × 1080 的 Rive 工程。</p>
+<p>画山水的代码改写成了 WGSL，放在 <code>river.wgsl</code> 里。再用一段 Luau 脚本，在画板上创建 GPU Canvas，每一帧把时间和参数传给 Shader，画完再把结果显示到画板上。</p>
+<p>如果想把工程推送到自己的账号，在 Rive Editor 里打开，还需要先在浏览器里完成登录授权。</p>
+<div class="slide-heading"><h2 id="blender">Blender</h2></div>
+<p>Blender 支持通过 OSL 编写自定义 Shader，但是目前在 Cycles 里，OSL 的 GPU 加速只支持 NVIDIA 的 OptiX，所以在我的 Mac 上只能使用 CPU 渲染。</p>
+<p>为了能够使用 Mac 的 GPU 进行渲染，我们选择了另外一种方式，通过 Python 将 Shader 里的计算逻辑转换成 Blender 原生的材质节点。</p>
+<div class="slide-heading"><h2 id="conclusion">结论</h2></div>
+<p>这次试完 5 款设计软件，我有三点发现。</p>
+<ol>
+<li><strong>After Effects 这套方案的不确定性最高。</strong> 这次我们靠第三方插件 DynamicFX 才把 Shader 跑起来。把工程发给别人，对方也得装这个插件。以后 AE 升级了，插件能不能继续用，还得看后续的维护。我觉得可能要等 Adobe 官方提供类似的插件，这套工作流才会更稳定。</li>
+<li><strong>Blender 的效果和原画差距最大。</strong> 为了用上 Mac 的 GPU，我们把原来用代码写的计算，换成了 Blender 的材质节点图（Shader Graph）。有些计算很难用现成的节点一一对应。我想这次没能完全复刻《烟江孤舟》，和中间多了这层转换有关系。</li>
+<li><strong>Figma、Framer 和 Rive 这类 Web 应用有天然的优势。</strong> 《烟江孤舟》最初就是在浏览器里用 GLSL 画的。到了 Framer，我们还能接着用 GLSL。在 Figma 和 Rive 里，虽然要改写成 WGSL，但山怎么画、雾怎么动，还是能用 Shader 代码直接表达。</li>
+</ol>
+<div class="slide-heading"><h2 id="shader-publish">shader-publish</h2></div>
+<p>我把这次用到的移植方法和脚本整理成了一个 AI Skill，叫 <a href="https://github.com/zhiyuang/shader-publish">shader-publish</a>。下次只要把 Shader 交给 AI，告诉它要用在哪款软件里、哪些参数想留着自己调，就可以让它帮忙完成移植。</p>
+<figure><a href="https://github.com/zhiyuang/shader-publish"><img loading="lazy" src="shader-publish.jpg" alt="shader-publish 支持 Figma、Framer、Rive、Blender 和 After Effects" width="2400" height="1080"></a></figure>
+<h3>安装</h3>
+<p>如果你用的是 Codex 或 Claude Code，在项目目录里打开终端，运行下面这条命令，按提示选择你用的编程助手。</p>
+<div class="sample sh"><button hidden type="button">复制安装命令</button><pre><code>npx skills add zhiyuang/shader-publish --skill shader-publish</code></pre></div>
+<h3>用《烟江孤舟》试一下</h3>
+<p>我把《烟江孤舟》的源代码也放进了 Skill 里，不用另外下载。装好 Skill，在编程助手里连接并授权 Figma MCP 以后，就可以试试下面这段提示词。</p>
+<div class="sample text"><button hidden type="button">复制提示词</button><pre><code>使用 shader-publish，将《烟江孤舟》移植到 Figma，
+保留水墨浓度、动画速度、太阳和小舟位置的调节能力，
+并通过 Figma MCP 直接上传到我的 Figma 账号。</code></pre></div>
+<p>换成你自己的作品时，把提示词里的《烟江孤舟》换成你的 Shader 文件路径，再写清楚要用在哪款软件里、想调哪些参数就可以了。</p>
+</article>
+</main>
+</body>
+</html>
