@@ -15,7 +15,7 @@
   <script defer src="{{{root}}}assets/scripts/course-analytics.js"></script>
   <script defer src="{{{root}}}assets/scripts/home-hero.js"></script>
 </head>
-<body>
+<body class="home">
   <header class="coursebar">
       <nav aria-label="{{navigation}}">
         <span class="brand">
@@ -34,24 +34,20 @@
   <main>
     <div class="folio">
       <div class="folio-copy">
-        <h1 class="folio-title" lang="en">Shader <span>for Designers</span></h1>
+        <h1 class="folio-title" lang="en">Shader<img src="{{{root}}}assets/books/solids.svg" alt=""> <span>for <span class="marked">Designers<svg aria-hidden="true" viewBox="0 0 350 20" preserveAspectRatio="none"><path d="M4 15Q125 -1 343 8Q220 6 15 17M23 17Q168 5 330 12"/></svg></span></span></h1>
         <p class="folio-description">{{description}}</p>
         <a class="folio-start" {{#en}}lang="en" {{/en}}href="{{{startPath}}}"><span class="folio-start-label">{{start}} <span aria-hidden="true">→</span></span></a>
       </div>
       <div class="folio-stage" role="img" aria-label="{{book}}">
-        <img class="folio-poster" src="{{{root}}}assets/books/course-cover.svg" alt="">
+        <img class="folio-poster" src="{{{root}}}assets/books/wireframe-cover.webp" alt="">
       </div>
     </div>
+    <div class="shelf-heading" aria-hidden="true"><span>{{shelf}}</span></div>
     <ol class="shelf" aria-label="{{shelf}}">
       {{#lessons}}
       <li><a class="entry" href="{{{href}}}">
         <span class="label">{{label}}</span><h2>{{title}}</h2>
-        <div class="book book-{{id}}" aria-hidden="true">
-          <span class="series">SHADER STUDIES <b>{{id}}</b></span>
-          <span class="cover-title">{{cover}}</span>
-          <img src="{{{root}}}assets/books/{{id}}.svg" width="240" height="175" alt="">
-          <span class="imprint">GAVIN &nbsp; / &nbsp; VOL. {{id}}</span>
-        </div>
+        <img class="book book-{{id}}" src="{{{root}}}assets/books/{{id}}.webp" width="600" height="900" alt="{{cover}}" aria-hidden="true">
         <p>{{summary}}</p>
       </a></li>
       {{/lessons}}

@@ -1,12 +1,18 @@
 import * as T from 'three';
-import jacket from '../../assets/books/course-cover.svg';
-import pixels from '../../assets/books/01.svg';
-import coordinates from '../../assets/books/02.svg';
-import distance from '../../assets/books/03.svg';
-import falloff from '../../assets/books/04.svg';
-import motion from '../../assets/books/05.svg';
 
-const artwork = [pixels, coordinates, distance, falloff, motion];
+// Local file previews need embedded images for WebGL. Hosted pages reuse the DOM images.
+declare const localArt: Record<string, string> | null;
+
+async function artwork(img: HTMLImageElement) {
+  if (localArt) {
+    const name = img.src.split('/').pop()!;
+    img = new Image();
+    img.src = localArt[name];
+  }
+  await img.decode();
+  return img;
+}
+
 const W = 1.22,
   H = 1.52;
 
@@ -32,39 +38,33 @@ function lines(
 }
 
 async function printSpread(entry: Element, index: number) {
-  const img = new Image();
-  img.src = artwork[index];
-  await img.decode();
-  const book = entry.querySelector('.book')!,
-    style = getComputedStyle(book);
+  const book = entry.querySelector<HTMLImageElement>('.book')!;
+  const img = await artwork(book);
   return [false, true].map((right) => {
     const canvas = document.createElement('canvas');
-    canvas.width = 640;
-    canvas.height = 800;
+    canvas.width = 720;
+    canvas.height = 900;
     const c = canvas.getContext('2d')!;
-    const ink = right ? style.color : '#272621';
-    c.fillStyle = right ? style.backgroundColor : '#fffaf0';
-    c.fillRect(0, 0, 640, 800);
-    c.fillStyle = ink;
-    c.font = '600 25px system-ui';
-    c.fillText(right ? 'SHADER STUDIES' : entry.querySelector('.label')!.textContent!, 50, 76);
-    c.fillRect(50, 100, 540, 2);
-    c.font = 'bold 60px Georgia, "Songti SC", serif';
-    lines(
-      c,
-      right ? book.querySelector('.cover-title')!.textContent! : entry.querySelector('h2')!.textContent!,
-      50,
-      199,
-      530,
-      76,
-    );
-    if (right) c.drawImage(img, 0, 260, 640, 467);
-    else {
+    if (right) {
+      // Extend the paper color on either side of the narrower 2:3 jacket.
+      c.fillStyle = getComputedStyle(book).backgroundColor;
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      c.drawImage(img, 60, 0, 600, 900);
+    } else {
+      c.scale(1.125, 1.125);
+      c.fillStyle = '#fffaf0';
+      c.fillRect(0, 0, 640, 800);
+      c.fillStyle = '#272621';
+      c.font = '600 25px system-ui';
+      c.fillText(entry.querySelector('.label')!.textContent!, 50, 76);
+      c.fillRect(50, 100, 540, 2);
+      c.font = 'bold 60px Georgia, "Songti SC", serif';
+      lines(c, entry.querySelector('h2')!.textContent!, 50, 199, 530, 76);
       c.font = '34px system-ui';
       lines(c, entry.querySelector('p')!.textContent!, 50, 500, 525, 49);
+      c.font = '20px monospace';
+      c.fillText(String(index * 2 + 1).padStart(2, '0'), 50, 754);
     }
-    c.font = '20px monospace';
-    c.fillText(String(index * 2 + (right ? 2 : 1)).padStart(2, '0'), right ? 555 : 50, 754);
     const tex = new T.CanvasTexture(canvas);
     tex.colorSpace = T.SRGBColorSpace;
     return tex;
@@ -73,9 +73,7 @@ async function printSpread(entry: Element, index: number) {
 
 export async function create(stage: HTMLElement, entries: Element[], lost: () => void) {
   const spreads = await Promise.all(entries.map(printSpread));
-  const coverArt = new Image();
-  coverArt.src = jacket;
-  await coverArt.decode();
+  const coverArt = await artwork(stage.querySelector<HTMLImageElement>('.folio-poster')!);
   const coverTexture = new T.Texture(coverArt);
   coverTexture.colorSpace = T.SRGBColorSpace;
   coverTexture.needsUpdate = true;
@@ -231,7 +229,8 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
     binding.position.z += 0.1 * coverHold;
     binding.position.x -= 0.045 * coverHold;
     binding.position.y = 0.065 * edgeBeat + 0.066 * coverHold;
-    light.position.set(-2 + 0.7 * coverHold, 2 + 1.4 * coverHold, 4);
+    // Keep the open book's shadow inside the illustrated page margins.
+    light.position.set(-0.75 - 0.55 * coverHold, 0.8 + 2.6 * coverHold, 4);
     floor.material.opacity = 0.15 * (1 - coverHold);
     softShadow.position.set(0.045, -0.18, -0.19);
     softShadow.material.opacity = 0.76 * coverHold;

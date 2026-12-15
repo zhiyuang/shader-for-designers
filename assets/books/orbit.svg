@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none" stroke="#262321" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <filter id="pencil" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".155" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+    </filter>
+  </defs>
+  <g filter="url(#pencil)">
+    <path d="M152 361C-84 449 103 263 287 192 656 50 588 200 384 291" stroke-dasharray="5 7" stroke-width="1.5"/>
+    <path d="M70 362q12-8 13-26 2 18 16 19-13 4-12 25-5-17-17-18Z" stroke-width="2.4" fill="#8cc8ed"/>
+    <path d="m105 91-14-20m23 12-2-26m-19 44L70 90" stroke-width="3.3"/>
+    <path d="M477 91q21-3 23-37 3 29 24 29-20 9-21 39-7-28-26-31Z" stroke-width="2.6" fill="#ff985e"/>
+    <path d="M527 113q9-3 11-16 1 14 11 14-10 2-12 16-1-13-10-14Z" stroke-width="1.9"/>
+    <path d="m466 367 13 12m-5-23 20 8m-26 12 5 13" stroke-width="2.5"/>
+  </g>
+</svg>

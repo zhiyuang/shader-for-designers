@@ -5,7 +5,8 @@ declare const CourseBook: typeof import('./book.ts');
   const stage = document.querySelector<HTMLElement>('.folio-stage');
   const entries = [...document.querySelectorAll('.shelf .entry')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const url = new URL('book-3d.min.js', (document.currentScript as HTMLScriptElement).src);
+  const bundleName = location.protocol === 'file:' ? '.book-3d.local.js' : 'book-3d.min.js';
+  const url = new URL(bundleName, (document.currentScript as HTMLScriptElement).src);
   let book: Awaited<ReturnType<typeof CourseBook.create>> | null = null;
   let bundle: Promise<void> | undefined;
   let generation = 0,

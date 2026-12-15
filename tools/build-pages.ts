@@ -1,5 +1,5 @@
 import { buildHome } from './build-home.ts';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 // Classic scripts keep local file previews working. The hero lazy-loads Three.js.
@@ -17,15 +17,23 @@ await build({
   banner: { js: '// Generated from src by npm run pages.' },
 });
 
-await build({
-  entryPoints: ['src/home/book.ts'],
-  outfile: outdir + '/book-3d.min.js',
-  globalName: 'CourseBook',
-  bundle: true,
-  format: 'iife',
-  minify: true,
-  loader: { '.svg': 'dataurl' },
-});
+// Only the local preview needs inline textures. Hidden files stay out of site-dist.
+const localArt = Object.fromEntries(
+  readdirSync('assets/books').filter(name => name.endsWith('.webp')).map(name => [
+    name, 'data:image/webp;base64,' + readFileSync('assets/books/' + name, 'base64'),
+  ]),
+);
+for (const local of [false, true]) {
+  await build({
+    entryPoints: ['src/home/book.ts'],
+    outfile: outdir + (local ? '/.book-3d.local.js' : '/book-3d.min.js'),
+    globalName: 'CourseBook',
+    bundle: true,
+    format: 'iife',
+    minify: true,
+    define: { localArt: local ? JSON.stringify(localArt) : 'null' },
+  });
+}
 
 copyFileSync('node_modules/three/LICENSE', outdir + '/three-LICENSE.txt');
 

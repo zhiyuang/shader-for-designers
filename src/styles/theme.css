@@ -19,19 +19,6 @@
   --color-nav-selected-bg: #eff1fc;
   --color-nav-selected: #273ba6;
 
-  /* Homepage */
-  --color-home-text: #20211e;
-  --color-home-label: #65675e;
-  --color-home-muted: #62645d;
-  --color-hero-bg: #e5e9df;
-  --color-hero-description: #50584e;
-  --color-hero-button-bg: #faf9f1;
-  --color-hero-button: #171815;
-  --color-hero-button-hover: rgb(69 72 120 / 75%);
-  --color-hero-poster-shadow: #292b5059;
-  --color-experiment-card-bg: #fffdf8;
-  --color-experiment-card-shadow: #2827240d;
-
   /* Bookshelf */
   --color-book-shadow: #28272428;
   --color-book-hover-shadow: #28272430;
@@ -137,4 +124,17 @@
   --color-editor-dark-title: #a3bcff;
   --color-editor-dark-comment: #9aa7a3;
   --color-editor-dark-error: #ffabb3;
+}
+
+/* Homepage notebook palette */
+.home {
+  --color-hero-poster-shadow: #292b5059;
+  --color-paper: #faf7f0;
+  --color-home-text: #191714;
+  --color-home-muted: #57544f;
+  --color-home-label: #69635b;
+  --color-pencil: #d7d0c4;
+  --color-tangerine: #ff9057;
+  --color-nav-divider: var(--color-pencil);
+  --color-hover: #f3eadd;
 }

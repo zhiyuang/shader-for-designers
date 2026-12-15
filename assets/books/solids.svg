@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 139 86" fill="none">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path stroke="#201512" stroke-width="1" d="M1 0v4"/>
+    </pattern>
+    <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="3" result="rough"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale="2.6"/>
+    </filter>
+  </defs>
+  <g filter="url(#pencil)" stroke="#211d1b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+    <path d="M14 73q33 4 59 0t45 2m-84 2 26 1m37-9 27 4" stroke-width="1.2"/>
+    <path fill="#70baf1" d="M8 42 38 28l24 12-5 28-29 7L6 61z"/>
+    <path fill="#b2dcf6" d="m8 42 30-14 24 12-31 12Z"/>
+    <path fill="url(#hatch)" d="m8 42 23 10-3 23L6 61Z"/>
+    <path fill="#ff8951" d="M47 57 73 6l19 53c-2 14-42 14-45-2Z"/>
+    <path d="M47 57Q48 49 69 49t23 10" stroke-dasharray="3 4" stroke-width="1.2"/>
+    <path fill="url(#hatch)" stroke="none" d="M73 6 47 57q4 11 17 10Z"/>
+    <circle fill="#ffdc54" cx="98" cy="54" r="22"/>
+    <path stroke="none" fill="url(#hatch)" d="M92 33c-13 10-9 38 20 38q-27 16-36-13-2-17 16-25Z"/>
+    <path d="M104 39q6 2 8 8" stroke="white" stroke-width="3"/>
+    <path d="m29 17-7-7m14 5-1-10m-13 18-8-2m107 3c6-1 8-6 9-12q0 10 7 12-8 0-10 10-1-9-6-10Z" />
+  </g>
+</svg>

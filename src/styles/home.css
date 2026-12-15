@@ -1,22 +1,65 @@
 @import url("./coursebar.css");
-.coursebar{position:static}
+@font-face {
+  font-family:"Bricolage Grotesque";
+  src:url("../fonts/bricolage-grotesque/latin.woff2") format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+}
 *{box-sizing:border-box}
 body{
-  margin:0;color:var(--color-home-text);font:16px/1.45 system-ui,sans-serif;
-  background-color:var(--color-background);
-  background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);
-  background-size:32px 32px;
+  margin:0;color:var(--color-home-text);font:16px/1.5 system-ui,sans-serif;
+  background:var(--color-paper) url("../books/paper.svg");
+  --display:"Bricolage Grotesque",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
 }
-main{width:min(calc(100% - 72px),1400px);margin:auto}
+main,.coursebar nav{width:min(88%,1216px);margin-inline:auto}
+.coursebar{position:static;background:none;color:inherit;border:0}
+.coursebar nav{padding:0;height:72px;border-bottom:1px solid var(--color-pencil)}
+.brand{font:700 17px/1.2 var(--display);letter-spacing:-.04em}
+.brand:lang(zh-CN){font:600 15px/1.25 system-ui,sans-serif;letter-spacing:0}
+.coursebar .playground-nav,.coursebar .language{font:500 13px/1.3 var(--mono)}
+.coursebar .github-link{margin-right:-7px}
 a{color:inherit;text-decoration:none}
-.intro{margin:clamp(34px,5vw,80px) 0 clamp(36px,5vw,72px);font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}
-h1,.intro p{margin:0;line-height:1.13;letter-spacing:-.035em;font-size:clamp(1.65rem,3.25vw,3.3rem)}
-.intro p{font-weight:400;margin-top:6px}.shelf{list-style:none;padding:0;margin:0 0 64px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,30px)}
-.entry{display:block}.label,.imprint,.series{font:600 .65rem/1.2 ui-monospace,monospace;letter-spacing:.09em}.label{color:var(--color-home-label)}
+
+.folio{display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(18px,2.3vw,40px) 0}
+.folio-title{
+  margin:0;font:700 min(6.55vw,91px)/.96 var(--display);
+  letter-spacing:-.012em;word-spacing:.015em;font-variation-settings:"opsz" 70;
+}
+.folio-title img{width:1.37em;margin-left:.23em;vertical-align:baseline;transform:rotate(-6deg)}
+.folio-title>span{display:block;white-space:nowrap}
+.marked{position:relative}
+.marked svg{position:absolute;left:1%;bottom:-.11em;width:103%;height:.19em;fill:none;stroke:var(--color-tangerine);stroke-linecap:round;stroke-width:4}
+.folio-description{margin:36px 0 0;max-width:min(43ch,92%);font-size:clamp(15px,1.22vw,18px);line-height:1.6;text-wrap:pretty}
+.folio-description:lang(zh-CN){max-width:min(24em,94%);line-height:1.8}
+.folio-start{
+  display:inline-flex;align-items:center;margin-top:24px;min-height:46px;padding:0 21px;
+  background:var(--color-tangerine);border:1.5px solid;border-radius:8px;
+  box-shadow:2px 3px 0;font-size:15px;font-weight:650;
+}
+.folio-start-label{display:flex;align-items:center;gap:22px}
+.folio-start-label span{font-size:21px;font-weight:450}
+.folio-start:is(:hover,:focus-visible){transform:translate(-1px,-1px);box-shadow:3px 4px 0}
+.folio-start:active{transform:translate(2px,3px);box-shadow:none}
+.folio-stage{
+  position:relative;display:grid;place-items:center;aspect-ratio:1.25;min-width:0;width:100%;
+  background:url("../books/orbit.svg") center/contain no-repeat;
+}
+.folio-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.folio-poster{
+  position:relative;width:49%;transform:translate(-2%,-4%);aspect-ratio:1.22/1.52;
+  border-radius:1px 7px 7px 1px;box-shadow:8px 20px 9px -3px var(--color-hero-poster-shadow)
+}
+.has-3d .folio-poster{visibility:hidden}
+
+.shelf-heading{display:flex;align-items:center;gap:18px;margin:0 0 24px;font:600 .82rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.shelf-heading:after{content:"";flex:1;border-top:1px solid var(--color-pencil)}
+.shelf-heading span{display:flex;align-items:center;gap:9px}
+.shelf-heading span:before{content:"";width:9px;height:9px;background:var(--color-tangerine);border:1px solid;border-radius:50%}
+.shelf{list-style:none;padding:0;margin:0 0 76px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,30px)}
+.entry{display:block}.label{font:600 .65rem/1.2 ui-monospace,monospace;letter-spacing:.09em}.label{color:var(--color-home-label)}
 h2{margin:4px 0 12px;font-size:clamp(.88rem,1.25vw,1.1rem);line-height:1.28;min-height:2.56em;letter-spacing:-.025em}
-.book{aspect-ratio:2/3;position:relative;overflow:hidden;container-type:inline-size;border-radius:2px 9px 9px 2px;box-shadow:3px 7px 10px var(--color-book-shadow),inset -1px 0 2px var(--color-book-edge);transition:transform .2s ease,box-shadow .2s ease}
-.book:after{content:"";position:absolute;inset:0 auto 0 0;width:10%;background:linear-gradient(90deg,var(--color-book-edge),transparent 30%,var(--color-book-crease) 47%,var(--color-book-highlight) 55%,transparent 72%)}
-.series,.cover-title,.imprint{position:absolute;left:13%;right:9%}.series{top:9%;display:flex;justify-content:space-between;padding-bottom:4%;border-bottom:1px solid currentColor;font-size:3.6cqw}.cover-title{top:22%;font:600 10.4cqw/1 Georgia,serif;letter-spacing:-.065em}.book img{position:absolute;top:37%;width:100%;height:48%;object-fit:contain}.imprint{bottom:7%;font-size:3.4cqw}
+.book{display:block;width:100%;height:auto;border-radius:2px;box-shadow:3px 7px 10px var(--color-book-shadow);transition:transform .2s ease,box-shadow .2s ease}
 .book-01{background:var(--color-book-01-bg);color:var(--color-book-01-text)}.book-02{background:var(--color-book-02-bg);color:var(--color-book-02-text)}.book-03{background:var(--color-book-03-bg);color:var(--color-book-03-text)}.book-04{background:var(--color-book-04-bg);color:var(--color-book-04-text)}.book-05{background:var(--color-book-05-bg);color:var(--color-book-05-text)}
 .entry p{color:var(--color-home-muted);font-size:.88rem;line-height:1.5;margin:14px 0 0}.entry:hover .book,.entry:focus-visible .book{transform:translateY(-4px);box-shadow:4px 10px 15px var(--color-book-hover-shadow)}
 a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
@@ -25,70 +68,35 @@ a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.book{transition:none}.entry:hover .book,.entry:focus-visible .book{transform:none}}
 
 
-/* The title and book share one illustrated tabletop. */
-.folio{
-  display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;
-  position:relative;isolation:isolate;overflow:hidden;border-radius:6px;
-  margin:clamp(14px,2vw,30px) 0 clamp(25px,3.5vw,50px);
-  background-color:var(--color-hero-bg);
-  background-image:url("../books/desk-palette.svg"),url("../books/desk-print-studies.svg");
-  background-repeat:no-repeat;
-  background-size:min(21%,265px) auto,cover;
-  background-position:right 1% bottom 8%,center;
-}
-.folio-copy{padding:4px 12px 4px clamp(22px,4vw,68px)}
-.folio-description{margin:16px 0 0;max-width:36ch;color:var(--color-hero-description);font-size:13px;line-height:1.6;text-wrap:pretty}
-.folio-title{
-  margin:0;color:var(--color-black);
-  font:400 clamp(48px,6.1vw,94px)/.98 "Times New Roman",Times,serif;letter-spacing:-.045em;
-}
-.folio-title span{display:block;margin-top:.04em;font-size:.86em}
-.folio-start{display:inline-flex;align-items:center;justify-content:center;gap:.8em;margin-top:16px;min-height:44px;padding:0 20px;border:1px solid currentColor;border-radius:999px;background:var(--color-hero-button-bg);color:var(--color-hero-button);font-size:14px;font-weight:550}
-.folio-start{position:relative;isolation:isolate;overflow:hidden}
-.folio-start::before{
-  content:"";position:absolute;inset:0;background-color:var(--color-hero-button-hover);
-  transform:scaleX(0);transform-origin:left;
-  transition-property:transform,background-color;
-  transition-duration:420ms;
-  transition-timing-function:ease-in-out;
-}
-.folio-start:is(:hover,:focus-visible)::before{
-  transform:scaleX(1);background-color:var(--color-black);
-}
-.folio-start-label{position:relative;display:inline-flex;align-items:center;gap:.8em;color:var(--color-white);mix-blend-mode:difference}
-@media(prefers-reduced-motion:reduce){.folio-start::before{transition:none}}
-@media(forced-colors:active){.folio-start-label{color:LinkText;mix-blend-mode:normal}.folio-start::before{display:none}}
-.folio-stage{position:relative;display:grid;place-items:center;height:clamp(310px,58vh,640px);min-width:0;
-  background:url("../books/desk-studies.svg") left 5% top 16% / min(33%,235px) auto no-repeat;
-}
-.folio-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-.folio-poster{position:relative;height:77%;transform:translate(-2%,-4%);aspect-ratio:1.22/1.52;display:block;border-radius:1px 7px 7px 1px;box-shadow:clamp(6px,1vw,14px) clamp(18px,4vh,40px) 5px -3px var(--color-hero-poster-shadow)}
-.has-3d .folio-poster{visibility:hidden}
+
 .experiment{
-  display:grid;grid-template-columns:clamp(190px,22vw,300px) minmax(0,1fr);
-  align-items:center;gap:clamp(24px,4vw,64px);margin-bottom:64px;
-  background:var(--color-experiment-card-bg);border-radius:6px;overflow:hidden;box-shadow:0 2px 10px var(--color-experiment-card-shadow);
+  display:grid;grid-template-columns:min(32%,320px) 1fr;align-items:center;gap:clamp(24px,5vw,80px);
+  margin-bottom:80px;padding-top:44px;border-top:1px solid var(--color-pencil)
 }
-.experiment img{display:block;width:100%;height:auto}
-.experiment>div{padding:24px 5% 24px 0}
-.experiment .label{font-size:.75rem}
-.experiment h2{margin:10px 0;min-height:0;font-size:clamp(1.18rem,2vw,1.8rem);line-height:1.4;text-wrap:balance}
-.experiment p{margin:0;color:var(--color-home-muted);font-size:.94rem;line-height:1.65}
-.read-link{display:inline-block;margin-top:20px;font-size:.88rem;font-weight:600}
-.experiment:is(:hover,:focus-visible) .read-link{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:600px){
-  .experiment{grid-template-columns:1fr;gap:0}
-  .experiment img{width:min(100%,320px);justify-self:center}
-  .experiment>div{padding:20px}
-}
-@media(max-width:760px){
-  .folio{background-size:23% auto,cover;background-position:right -5vw bottom -3vw,center}
+.experiment img{display:block;width:100%;height:auto;transform:rotate(-2deg);box-shadow:0 3px 10px var(--color-book-shadow)}
+.experiment h2{margin:12px 0;min-height:0;font:650 clamp(1.4rem,3vw,2.8rem)/1.12 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.experiment h2:lang(zh-CN){line-height:1.35;letter-spacing:-.02em}
+.experiment p{margin:0;max-width:60ch;color:var(--color-home-muted);line-height:1.65}
+.read-link{display:inline-block;margin-top:20px;font-weight:600;text-decoration:underline;text-decoration-color:var(--color-tangerine);text-decoration-thickness:3px;text-underline-offset:5px}
+.experiment:hover .read-link{text-decoration-color:currentColor}
+@media(max-width:820px){
+  main,.coursebar nav{width:calc(100% - 48px)}
+  .folio{padding:42px 0}
+  .folio-title{font-size:6.95vw}
+  .folio-description{font-size:14px;margin-top:22px}
+  .folio-start{margin-top:18px}
 }
 @media(max-width:680px){
-  .folio{grid-template-columns:minmax(0,1fr)}
-  .folio-copy{padding:20px 18px 0;text-align:center}
-  .folio-description{margin:8px auto 0}
-  .folio-title{font-size:clamp(33px,6.6vw,44px)}
-  .folio-title span{display:inline;margin:0;font-size:inherit}
-  .folio-stage{height:clamp(252px,75vw,376px);background-position:left top 12%;background-size:25% auto}
+  .coursebar nav{height:56px}
+  .brand span{display:none}
+  .folio{grid-template-columns:1fr;padding:36px 0 18px}
+  .folio-copy{text-align:center}
+  .folio-title{font-size:clamp(2rem,12.6vw,4.75rem)}
+  .folio-description,.folio-description:lang(zh-CN){margin:23px auto 0;max-width:min(100%,38ch)}
+  .folio-start{font-size:14px;min-height:42px;padding:0 17px}
+  .folio-stage{max-width:410px;justify-self:center;margin-top:12px}
+  .shelf-heading{margin-bottom:16px}
+  .experiment{grid-template-columns:1fr;padding-top:30px}
+  .experiment img{width:75%;max-width:270px;justify-self:center}
 }
+@media(max-width:560px){main,.coursebar nav{width:calc(100% - 36px)}}
