@@ -2,11 +2,11 @@
 
 给设计师的 Shader 课程 · 第 05 课
 
-[打开完整课件](slides/index.html)
+[打开完整课件](../../slides/05-animation-and-interaction/index.html)
 
 ## 最终效果
 
-[最终效果](slides/index.html#slide-1)
+[最终效果](../../slides/05-animation-and-interaction/index.html#slide-1)
 
 大家好，今天我们会尝试在 Shader 里加上动效和交互。上节课我们画了一个有渐变和羽化效果的圆，今天我们就尝试让它动起来。
 
@@ -14,7 +14,7 @@
 
 ## 时间与鼠标位置
 
-[时间与鼠标位置](slides/index.html#slide-2)
+[时间与鼠标位置](../../slides/05-animation-and-interaction/index.html#slide-2)
 
 首先我们都知道，动画是一帧一帧画出来的。假如一秒画 60 帧，那么两帧之间大约隔 16.7 毫秒。这里每亮一个刻度，就代表要画一张新的画面。这意味着我们需要在 Shader 里面知道当前时间，然后根据当前的时间做出对应的绘制。这样连接起来，就有了动效。
 
@@ -24,7 +24,7 @@
 
 ## uniform：一次绘制，共享一个值
 
-[uniform：一次绘制，共享一个值](slides/index.html#slide-3)
+[uniform：一次绘制，共享一个值](../../slides/05-animation-and-interaction/index.html#slide-3)
 
 这时候我们就要了解 `uniform` 这个概念。简单理解，它就是从程序传到 Shader 里面的数据。我们一般的程序运行在 CPU 上，而 Shader 代码运行在 GPU 上。这里其实有一个从 CPU 传数据到 GPU 的过程，不过这些都封装在图形接口里面，所以传递起来很简单。
 
@@ -34,7 +34,7 @@
 
 ## Shader 里使用 Uniform
 
-[Shader 里使用 Uniform](slides/index.html#slide-4)
+[Shader 里使用 Uniform](../../slides/05-animation-and-interaction/index.html#slide-4)
 
 接下来我们就看一下，如何在 Shader 里面使用 uniform。先回到上一节课的代码。我们把圆心固定在 `(0.5, 0.5)`，也就是画面正中间，半径固定在 0.42。接下来只改这两个地方，下面计算渐变和羽化的代码都可以沿用。
 
@@ -46,7 +46,7 @@
 
 ## sin() 与 cos() 的周期变化
 
-[sin() 与 cos() 的周期变化](slides/index.html#slide-5)
+[sin() 与 cos() 的周期变化](../../slides/05-animation-and-interaction/index.html#slide-5)
 
 正弦和余弦函数，我们在中学数学里应该都学过，这里稍微回顾一下。它们都是**以 2π 为周期的函数，波峰是 1，波谷是 −1**。在 Shader 里，我们也经常用它们来做周期性的变化。
 
@@ -54,7 +54,7 @@
 
 ## 小结
 
-[小结](slides/index.html#slide-6)
+[小结](../../slides/05-animation-and-interaction/index.html#slide-6)
 
 最后我们再来回顾一下今天的内容。我们通过 `uniform`，让程序把时间和鼠标坐标传给 Shader，然后在 Shader 里面用这些动态的数据去绘制画面，让画面有了动效和交互。我们也简单回顾了 `sin()` 和 `cos()`，以及它们在 Shader 里的作用。
 

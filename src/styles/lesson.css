@@ -7,7 +7,6 @@ h1,h2,p,pre{max-width:700px;margin-inline:auto}
 h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.18;letter-spacing:-.045em;margin-block:0 32px}
 p{font-size:1.09rem;line-height:1.95;margin-block:18px}
 figure{max-width:700px;margin:0 auto 20px}
-figure video{border-radius:8px}
 iframe{display:block;border:1px solid #d7d8df;border-radius:8px;background:#f6f4eb;width:100%;aspect-ratio:16/9;box-sizing:content-box;max-width:calc(100% - 2px)}
 a{color:#394c99;text-underline-offset:.23em}
 pre{background:#171d46;color:#ffea69;padding:18px;border-radius:7px;overflow:auto}

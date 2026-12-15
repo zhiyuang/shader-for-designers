@@ -2,11 +2,11 @@
 
 Shader for Designers · Lesson 04
 
-[Open full slide deck](slides/index.html)
+[Open full slide deck](../../../slides/04-radial-gradients-and-feathering/en/index.html)
 
 ## Radial gradients and feathering
 
-[Radial gradients and feathering](slides/index.html#slide-1)
+[Radial gradients and feathering](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-1)
 
 Hi everyone! Today we’ll draw a gradient and feather its edge in a shader. Let’s look at the effect first. We’ve taken the circle from the last lesson and added a golden gradient that spreads outward from the center. At the edge, the color gradually fades into the deep purple background.
 
@@ -14,7 +14,7 @@ Watch what happens when I narrow the feather width. The edge becomes sharp, but 
 
 ## The circle from Lesson 3
 
-[The circle from Lesson 3](slides/index.html#slide-2)
+[The circle from Lesson 3](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-2)
 
 Last time, we calculated the distance `d` from each pixel to the center and used `step` to compare it with `radius`. Below the radius, the result is 0. At or beyond the radius, it’s 1. When we mix the colors, those are our only two choices, which gives the circle its sharp edge.
 
@@ -22,7 +22,7 @@ Last time, we calculated the distance `d` from each pixel to the center and used
 
 ## Three ways to change a value
 
-[Three ways to change a value](slides/index.html#slide-3)
+[Three ways to change a value](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-3)
 
 Today we’ll look at two useful functions, `smoothstep` and `clamp`. On the left is the `step` function we just used. It returns 0 all the way up to the threshold. As soon as it reaches the threshold, it jumps to 1.
 
@@ -32,7 +32,7 @@ At the lower right is `clamp`. In this graph we’ve set the range to 0 through 
 
 ## Feathering an edge with smoothstep
 
-[Feathering an edge with smoothstep](slides/index.html#slide-4)
+[Feathering an edge with smoothstep](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-4)
 
 `smoothstep` takes three arguments. The first two tell it where the transition starts and ends. The third is the position we want to test. For our circle, that’s the distance `d` from the pixel to the center.
 
@@ -42,7 +42,7 @@ The formula in the small box on the right describes that curve. If you work with
 
 ## Drawing the soft edge
 
-[Drawing the soft edge](slides/index.html#slide-5)
+[Drawing the soft edge](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-5)
 
 Let’s return to the code and replace the `step` line with `smoothstep`. Our radius is 0.25. We start the transition at the radius minus 0.08, which is 0.17. It ends at the radius, 0.25.
 
@@ -52,7 +52,7 @@ Try changing 0.08 to 0.02 and running the shader. The edge looks much sharper. W
 
 ## Keeping a value in range with clamp
 
-[Keeping a value in range with clamp](slides/index.html#slide-6)
+[Keeping a value in range with clamp](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-6)
 
 Now let’s look at `clamp`. With `smoothstep`, the value we’re testing comes last. With `clamp`, it comes first. The expression `clamp(x, min, max)` keeps `x` between `min` and `max`.
 
@@ -60,7 +60,7 @@ Suppose the limits are 0 and 1. If `x` is 0.4, the output stays at 0.4. Put in 1
 
 ## Drawing a radial gradient with clamp
 
-[Drawing a radial gradient with clamp](slides/index.html#slide-7)
+[Drawing a radial gradient with clamp](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-7)
 
 We start with `d / radius`, the distance from the current point to the center divided by the radius. Then `clamp` keeps that ratio between 0 and 1. **The blend changes linearly with distance**.
 
@@ -70,7 +70,7 @@ At the edge, `d` divided by the radius is exactly 1, and the color is deep purpl
 
 ## Two radial gradients side by side
 
-[Two radial gradients side by side](slides/index.html#slide-8)
+[Two radial gradients side by side](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-8)
 
 Let’s compare `smoothstep` and `clamp`. Both circles have the same center, radius, and colors. Both take the distance divided by the radius as input. The left uses `smoothstep`, and the right uses `clamp`. This time, both transitions run all the way from the center to the edge so we can compare the curves directly.
 
@@ -80,7 +80,7 @@ The difference is easier to see near the center, where `smoothstep` holds on to 
 
 ## Combining the gradient and the feathered edge
 
-[Combining the gradient and the feathered edge](slides/index.html#slide-9)
+[Combining the gradient and the feathered edge](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-9)
 
 Now let’s use both functions on one circle. We’ll add a golden gradient that spreads outward from the center. Look at the two highlighted lines on the right. Each controls a different color blend.
 
@@ -92,7 +92,7 @@ We’ve arrived at the effect from the beginning of the lesson. Those sliders we
 
 ## Recap
 
-[Recap](slides/index.html#slide-10)
+[Recap](../../../slides/04-radial-gradients-and-feathering/en/index.html#slide-10)
 
 Today we used two functions you’ll see often in shaders. `clamp` keeps a value within a range, preserving the linear change between the limits. Think of `smoothstep` alongside the `step` function we learned earlier. It limits the output too, but gives us an S-shaped transition in between.
 

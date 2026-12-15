@@ -2,17 +2,17 @@
 
 给设计师的 Shader 课程 · 第 03 课
 
-[打开完整课件](slides/index.html)
+[打开完整课件](../../slides/03-draw-a-circle/index.html)
 
 ## Shader 画圆
 
-[Shader 画圆](slides/index.html#slide-0)
+[Shader 画圆](../../slides/03-draw-a-circle/index.html#slide-0)
 
 Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## 为什么要画圆
 
-[为什么要画圆](slides/index.html#slide-1)
+[为什么要画圆](../../slides/03-draw-a-circle/index.html#slide-1)
 
 **为什么要在 Shader 里画圆呢？**因为圆形是 Shader 里比较基础的图形。在圆形的基础上，可以衍生出很多不同的效果。
 
@@ -20,13 +20,13 @@ Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## 初始准备
 
-[初始准备](slides/index.html#slide-2)
+[初始准备](../../slides/03-draw-a-circle/index.html#slide-2)
 
 我们从初始代码开始。上节课讲到了归一化坐标，这里还是用 UV 来表示归一化坐标。现在屏幕上绘制的是 `plum` 这个颜色。我们在这个基础上画一个圆。
 
 ## 怎样画一个圆
 
-[怎样画一个圆](slides/index.html#slide-3)
+[怎样画一个圆](../../slides/03-draw-a-circle/index.html#slide-3)
 
 画圆时，首先要想的是圆心在哪里，半径是多少。所以，确定圆心和半径是第一步。
 
@@ -36,7 +36,7 @@ Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## 用 length() 计算距离
 
-[用 length() 计算距离](slides/index.html#slide-4)
+[用 length() 计算距离](../../slides/03-draw-a-circle/index.html#slide-4)
 
 我们先回到 Shader 里坐标的定义。每个位置的坐标都由 `x` 和 `y` 组成。如果你了解向量，**两个坐标相减，得到的就是两点之间的向量**。向量由长度和方向决定，这里也可以用两个分量来表示。但我们想要的距离是一个一维的数值。为了求向量的长度，Shader 提供了一个内置函数，叫 `length`。
 
@@ -44,7 +44,7 @@ Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## 计算像素到圆心的距离
 
-[计算像素到圆心的距离](slides/index.html#slide-5)
+[计算像素到圆心的距离](../../slides/03-draw-a-circle/index.html#slide-5)
 
 有了这个距离值，接下来就比较简单了。我们只需要判断屏幕上的点到圆心的距离。如果距离小于 0.25，就给它赋一个橙色。如果距离大于 0.25，就给它当前的背景色。
 
@@ -54,13 +54,13 @@ Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## 用 step 和 mix 画圆
 
-[用 step 和 mix 画圆](slides/index.html#slide-6)
+[用 step 和 mix 画圆](../../slides/03-draw-a-circle/index.html#slide-6)
 
 这里试试另一种方式，用 `step` 和 `mix` 两个内置函数来画圆。用 `step` 和 `mix`，代码会变得非常简单。只用这两行代码，就能实现刚才的效果。**那 `step` 和 `mix` 到底是做什么的？**实际上，`step` 和 `mix` 是 Shader 编程里非常常用的两个函数。
 
 ## 用 step 划分圆内外
 
-[用 step 划分圆内外](slides/index.html#slide-7)
+[用 step 划分圆内外](../../slides/03-draw-a-circle/index.html#slide-7)
 
 首先来看 `step` 函数。要传入两个值，一个是 edge，一个是 `x`。从左图可以看到，当 `x` 小于 edge 时，输出为 0。当 `x` 大于 edge 时，输出为 1。`step` 的效果和 `if else` 很像。满足条件时得到 `true`，不满足时得到 `false`。区别是 `step` 返回的是数值 0 或 1。
 
@@ -72,7 +72,7 @@ Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## 用 mix 给圆上色
 
-[用 mix 给圆上色](slides/index.html#slide-8)
+[用 mix 给圆上色](../../slides/03-draw-a-circle/index.html#slide-8)
 
 接下来看看 `mix` 的作用。`mix` 接受三个参数。第一个参数 `a` 是颜色值，`b` 也是颜色值。`t` 是 0 到 1 之间的数值。`mix` 根据 `t`，把 `a` 和 `b` 两种颜色混合起来。它的公式可以写成下面这样。用颜色 `a` 乘以权重 `(1 - t)`，再加上颜色 `b` 乘以权重 `t`。
 
@@ -88,7 +88,7 @@ Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## Playground
 
-[Playground](slides/index.html#slide-9)
+[Playground](../../slides/03-draw-a-circle/index.html#slide-9)
 
 再回到 Shader 代码，看看具体是怎样一步一步实现的。首先在 Shader 的开头定义两个常量，一个是圆心，位置是 `(0.5, 0.5)`，另一个是半径，取 0.25。然后算出当前片元到圆心的距离，这里用到的是 `length` 函数。
 
@@ -100,7 +100,7 @@ Hello，大家好！这节课我们尝试在 Shader 里画一个圆。
 
 ## 小结
 
-[小结](slides/index.html#slide-10)
+[小结](../../slides/03-draw-a-circle/index.html#slide-10)
 
 最后回顾一下这节课。我们学了 Shader 里的三个内置函数。第一个是 `length`，用来计算向量的长度。第二个是 `step`，用来按阈值过滤数值，或者说，做一个判断，输出的值是 0 或 1。第三个函数是 `mix`，根据 0 到 1 之间的数值，混合两种不同的颜色。
 

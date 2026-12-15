@@ -2,11 +2,11 @@
 
 给设计师的 Shader 课程 · 第 01 课
 
-[打开完整课件](slides/index.html)
+[打开完整课件](../../slides/01-what-is-a-shader/index.html)
 
 ## 给设计师的 shader 课程
 
-[给设计师的 shader 课程](slides/index.html#slide-course-title)
+[给设计师的 shader 课程](../../slides/01-what-is-a-shader/index.html#slide-course-title)
 
 Hello，大家好，这是我新开的一个系列，叫《给设计师的 Shader 课程》。**为什么会想到开这么一个系列课程呢？**是因为最近我发现，有越来越多的设计软件，像 Figma、Framer 这种网站构建的应用，都引入了 Shader 相关的一些功能。
 
@@ -14,7 +14,7 @@ Hello，大家好，这是我新开的一个系列，叫《给设计师的 Shade
 
 ## 从画面到 GPU 流水线
 
-[从画面到 GPU 流水线](slides/index.html#video-gpu-pipeline)
+[从画面到 GPU 流水线](../../slides/01-what-is-a-shader/index.html#video-gpu-pipeline)
 
 首先我们来看一下什么是 Shader。Shader 的中文名叫着色器。我们日常在屏幕上看到的内容，在机器上，从应用代码走到 GPU，最终绘制到我们的屏幕上。
 
@@ -24,7 +24,7 @@ Hello，大家好，这是我新开的一个系列，叫《给设计师的 Shade
 
 ## 软件应用
 
-[软件应用](slides/index.html#video-software)
+[软件应用](../../slides/01-what-is-a-shader/index.html#video-software)
 
 这些东西一直都存在在我们日常使用的设计软件中。比如 Figma，里面有很多 effects，在处理一些图片的时候都可以用到。Photoshop 中也有类似的效果。像 TouchDesigner 这种交互式的设计软件，背后也大量使用 Shader。
 
@@ -32,13 +32,13 @@ Hello，大家好，这是我新开的一个系列，叫《给设计师的 Shade
 
 ## 使用场景
 
-[使用场景](slides/index.html#video-use-cases)
+[使用场景](../../slides/01-what-is-a-shader/index.html#video-use-cases)
 
 **那 Shader 一般能做出什么样的效果？**比较常见的一种是墙纸，尤其是动态墙纸。另外一种是在网站首页，很多网站的首页会加上非常炫酷的特效。还有页面中的交互，现在很多网站会提供交互式的 2D、3D 效果。另外就是数字艺术，用 Shader 生成非常好看、非常具有艺术感的一些图像。
 
 ## 为什么需要这么一门课程
 
-[为什么需要这么一门课程](slides/index.html#slide-course-rationale)
+[为什么需要这么一门课程](../../slides/01-what-is-a-shader/index.html#slide-course-rationale)
 
 **我们为什么会在这个时间节点推出这样一门课程？为什么大家可以在这个时间节点更多地去学习相关的知识？**
 
@@ -48,7 +48,7 @@ Hello，大家好，这是我新开的一个系列，叫《给设计师的 Shade
 
 ## 四个 Shader 实操
 
-[四个 Shader 实操](slides/index.html#video-custom-shaders)
+[四个 Shader 实操](../../slides/01-what-is-a-shader/index.html#video-custom-shaders)
 
 接下来我们就看一下几个应用，它们推出的一些 Shader 相关的功能。首先是 Figma。可以看到，在 Figma 上现在有 custom shader 的功能。你可以通过 Agent，或者自己写 Shader 的代码，然后把它应用到设计中。
 
@@ -58,13 +58,13 @@ Hello，大家好，这是我新开的一个系列，叫《给设计师的 Shade
 
 ## 讲师介绍
 
-[讲师介绍](slides/index.html#slide-presenter)
+[讲师介绍](../../slides/01-what-is-a-shader/index.html#slide-presenter)
 
 我简单介绍一下我自己。我有多年大厂研发的经历，主要的技术栈偏前端和后端。我自己也一直在技术和设计之间，找一些平衡和衔接。
 
 ## 这门课会讲什么？
 
-[这门课会讲什么？](slides/index.html#slide-course-overview)
+[这门课会讲什么？](../../slides/01-what-is-a-shader/index.html#slide-course-overview)
 
 这门课我们主要从着色器开始。我们会用着色器编程，结合 vibe coding，做一些比较炫酷的效果，同时讲解背后的原理。也是为了让没有编程经验的设计师，能够在 vibe coding 的过程中有更多的启发，起到一个入门的作用。
 
@@ -72,13 +72,13 @@ Hello，大家好，这是我新开的一个系列，叫《给设计师的 Shade
 
 ## 跟着鼠标走的涟漪
 
-[跟着鼠标走的涟漪](slides/index.html#slide-ripple-demo)
+[跟着鼠标走的涟漪](../../slides/01-what-is-a-shader/index.html#slide-ripple-demo)
 
 这里我们看到一个水波，在页面中跟随鼠标移动，这个就是用 Shader 去做的。
 
 ## 这门课适合谁？
 
-[这门课适合谁？](slides/index.html#slide-course-audience)
+[这门课适合谁？](../../slides/01-what-is-a-shader/index.html#slide-course-audience)
 
 这门课主要适合的人群有两类。第一类是设计师。刚才提到，现在更多的设计软件有自定义 Shader 的功能，这可以帮助设计师做出更好的效果。
 

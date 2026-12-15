@@ -92,7 +92,7 @@ function escapeHtml(text: string) {
 }
 
 export function addSeo(html: string, path: string) {
-  if (/\/(slides|figures)\//.test(path)) {
+  if (path.includes('/slides/')) {
     // Legacy redirect pages may omit the opening head tag.
     return html.replace(/<head>|<html[^>]*>(?!\s*<head>)/i, '$&\n    <meta name="robots" content="noindex">');
   }

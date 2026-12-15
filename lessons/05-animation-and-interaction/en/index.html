@@ -46,8 +46,8 @@
             <p class="eyebrow">Shader for Designers · Lesson 05</p>
             <h1>Animation and Interaction</h1>
             <div class="deck-link">
-              <span class="author"><img src="../../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
-              <a href="slides/index.html">Open full slide deck</a>
+              <span class="author"><img src="../../../slides/01-what-is-a-shader/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
+              <a href="../../../slides/05-animation-and-interaction/en/index.html">Open full slide deck</a>
             </div>
           </div>
         </header>
@@ -68,7 +68,7 @@
           <h2 id="section-1"><span aria-hidden="true">01</span>The finished effect</h2>
         </div>
         <figure>
-          <iframe loading="lazy" title="The finished effect" src="slides/index.html?embed=1#slide-1"></iframe>
+          <iframe loading="lazy" title="The finished effect" src="../../../slides/05-animation-and-interaction/en/index.html?embed=1#slide-1"></iframe>
         </figure>
         <p>Hi everyone! Today we’ll add animation and interaction to a shader. Last time we drew a circle with a gradient and a feathered edge. Now let’s make it move.</p>
         <p>Look at the edge of the circle. It slowly grows and shrinks. When I move my mouse across the image, the circle follows. Two things are changing here. <strong>The center follows the mouse, and the radius changes with time</strong>. Let’s see how to make each one happen.</p>
@@ -76,7 +76,7 @@
           <h2 id="section-2"><span aria-hidden="true">02</span>Time and mouse position</h2>
         </div>
         <figure>
-          <iframe loading="lazy" title="Time and mouse position" src="slides/index.html?embed=1#slide-2"></iframe>
+          <iframe loading="lazy" title="Time and mouse position" src="../../../slides/05-animation-and-interaction/en/index.html?embed=1#slide-2"></iframe>
         </figure>
         <p>An animation is drawn one frame at a time. At 60 frames per second, about 16.7 milliseconds pass between frames. Each tick that lights up on the left represents a new frame. If the shader knows the current time, it can draw each frame a little differently. Play those frames in sequence and you get motion.</p>
         <p>Now look at the mouse input. The browser can track the pointer’s coordinates. As I move the mouse inside the square on the right, the numbers underneath change.</p>
@@ -85,7 +85,7 @@
           <h2 id="section-3"><span aria-hidden="true">03</span>Uniforms share one value across a draw</h2>
         </div>
         <figure class="click-reveal">
-          <iframe loading="lazy" title="Uniforms share one value across a draw" src="slides/index.html?embed=1#slide-3"></iframe>
+          <iframe loading="lazy" title="Uniforms share one value across a draw" src="../../../slides/05-animation-and-interaction/en/index.html?embed=1#slide-3"></iframe>
           <figcaption class="click-hint">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
@@ -101,7 +101,7 @@
           <h2 id="section-4"><span aria-hidden="true">04</span>Using uniforms in the shader</h2>
         </div>
         <figure class="click-reveal">
-          <iframe loading="lazy" title="Using uniforms in the shader" src="slides/index.html?embed=1#slide-4"></iframe>
+          <iframe loading="lazy" title="Using uniforms in the shader" src="../../../slides/05-animation-and-interaction/en/index.html?embed=1#slide-4"></iframe>
           <figcaption class="click-hint">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
@@ -118,7 +118,7 @@
           <h2 id="section-5"><span aria-hidden="true">05</span>How sin() and cos() repeat</h2>
         </div>
         <figure class="click-reveal">
-          <iframe loading="lazy" title="How sin() and cos() repeat" src="slides/index.html?embed=1#slide-5"></iframe>
+          <iframe loading="lazy" title="How sin() and cos() repeat" src="../../../slides/05-animation-and-interaction/en/index.html?embed=1#slide-5"></iframe>
           <figcaption class="click-hint">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
@@ -133,7 +133,7 @@
           <h2 id="section-6"><span aria-hidden="true">06</span>Recap</h2>
         </div>
         <figure>
-          <iframe loading="lazy" title="Recap" src="slides/index.html?embed=1#slide-6"></iframe>
+          <iframe loading="lazy" title="Recap" src="../../../slides/05-animation-and-interaction/en/index.html?embed=1#slide-6"></iframe>
         </figure>
         <p>Today we used uniforms to pass time and mouse coordinates from the program into the shader. By drawing with those changing values, we made the image move and respond to the pointer. We also revisited sine and cosine and how they’re used in shaders.</p>
         <p>That’s it for today. If you enjoyed the lesson, please like, favorite, and leave a coin!</p>

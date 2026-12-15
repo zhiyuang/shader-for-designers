@@ -2,11 +2,11 @@
 
 Shader for Designers · Lesson 05
 
-[Open full slide deck](slides/index.html)
+[Open full slide deck](../../../slides/05-animation-and-interaction/en/index.html)
 
 ## The finished effect
 
-[The finished effect](slides/index.html#slide-1)
+[The finished effect](../../../slides/05-animation-and-interaction/en/index.html#slide-1)
 
 Hi everyone! Today we’ll add animation and interaction to a shader. Last time we drew a circle with a gradient and a feathered edge. Now let’s make it move.
 
@@ -14,7 +14,7 @@ Look at the edge of the circle. It slowly grows and shrinks. When I move my mous
 
 ## Time and mouse position
 
-[Time and mouse position](slides/index.html#slide-2)
+[Time and mouse position](../../../slides/05-animation-and-interaction/en/index.html#slide-2)
 
 An animation is drawn one frame at a time. At 60 frames per second, about 16.7 milliseconds pass between frames. Each tick that lights up on the left represents a new frame. If the shader knows the current time, it can draw each frame a little differently. Play those frames in sequence and you get motion.
 
@@ -24,7 +24,7 @@ Our program already knows the time and the mouse position. **How do we get those
 
 ## Uniforms share one value across a draw
 
-[Uniforms share one value across a draw](slides/index.html#slide-3)
+[Uniforms share one value across a draw](../../../slides/05-animation-and-interaction/en/index.html#slide-3)
 
 A `uniform` is an input the program passes to the shader. Our application code runs on the CPU and the shader runs on the GPU. The graphics API handles the transfer between them.
 
@@ -34,7 +34,7 @@ Click the empty area of the slide to start the clock. Watch the time readings fo
 
 ## Using uniforms in the shader
 
-[Using uniforms in the shader](slides/index.html#slide-4)
+[Using uniforms in the shader](../../../slides/05-animation-and-interaction/en/index.html#slide-4)
 
 Let’s return to last lesson’s code. We fixed the center at `(0.5, 0.5)`, right in the middle of the image, and set the radius to 0.42. Those are the two things we’ll change. We can keep the gradient and feathering calculations as they are.
 
@@ -46,7 +46,7 @@ Run the shader and move the mouse over the preview. The center follows. When I s
 
 ## How sin() and cos() repeat
 
-[How sin() and cos() repeat](slides/index.html#slide-5)
+[How sin() and cos() repeat](../../../slides/05-animation-and-interaction/en/index.html#slide-5)
 
 You might remember sine and cosine from school. **Both repeat every 2π, with peaks at 1 and troughs at −1**. We often use them in shaders when we want something to change in a repeating pattern.
 
@@ -54,7 +54,7 @@ In our example, adding the sine term makes the radius move back and forth betwee
 
 ## Recap
 
-[Recap](slides/index.html#slide-6)
+[Recap](../../../slides/05-animation-and-interaction/en/index.html#slide-6)
 
 Today we used uniforms to pass time and mouse coordinates from the program into the shader. By drawing with those changing values, we made the image move and respond to the pointer. We also revisited sine and cosine and how they’re used in shaders.
 

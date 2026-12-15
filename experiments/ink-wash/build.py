@@ -103,7 +103,7 @@ def build(en):
       </div>
       <h1>{headline}</h1>
       <div class="byline">
-        <span class="author"><img src="{base}lessons/01-what-is-a-shader/slides/assets/presenter.png" width="24" height="24" alt="">{'Gavin' if en else '盖文'}</span>
+        <span class="author"><img src="{base}slides/01-what-is-a-shader/assets/presenter.png" width="24" height="24" alt="">{'Gavin' if en else '盖文'}</span>
         <time datetime="2026-12-14">2026.12.14</time>
         <span class="duration"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.5 2"/></svg>{'5 min read' if en else '8 min 阅读时间'}</span>
       </div>

@@ -13,6 +13,8 @@
 body { margin: 0; background: #0e1221; color: #e8ebf9; }
 button { font: inherit; }
 button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+.embedded { overflow: hidden; }
+.embedded .slide { height: 100dvh; }
 .viewer { width: min(100% - 2.5rem, 80rem, (100dvh - 6rem) * 16 / 9); margin: 1.2rem auto 2.5rem; }
 .stage { overflow: hidden; border-radius: .45rem; }
 .viewer:fullscreen { display: grid; place-items: center; background: #080a12; }

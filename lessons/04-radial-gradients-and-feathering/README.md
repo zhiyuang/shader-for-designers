@@ -2,11 +2,11 @@
 
 给设计师的 Shader 课程 · 第 04 课
 
-[打开完整课件](slides/dist/index.html)
+[打开完整课件](../../slides/04-radial-gradients-and-feathering/dist/index.html)
 
 ## 径向渐变与羽化
 
-[径向渐变与羽化](slides/dist/index.html#slide-1)
+[径向渐变与羽化](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-1)
 
 大家好，今天我们看一下如何在 Shader 里画出渐变和羽化的效果。我们先来看一下今天的这个效果。在上节课圆形的基础上，加上了从圆心向外的金色渐变，到了边缘，又逐渐过渡到背景的深紫色。
 
@@ -14,7 +14,7 @@
 
 ## 课程 03
 
-[课程 03](slides/dist/index.html#slide-2)
+[课程 03](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-2)
 
 上节课画圆的时候，我们先计算出每个像素到圆心的距离 `d`，然后用 `step` 函数和 `radius` 比较。如果小于 `radius` 就返回 0，到了或者超过 `radius` 就返回 1。因此在下一步混合颜色的时候，不是 0 就是 1，所以边缘是很清晰的。
 
@@ -22,7 +22,7 @@
 
 ## 渐变函数
 
-[渐变函数](slides/dist/index.html#slide-3)
+[渐变函数](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-3)
 
 今天我们主要看两个非常有用的函数，`smoothstep` 和 `clamp`。左边是刚才用到的 `step` 函数，它走到阈值之前都是返回 0，一碰到阈值就返回 1。
 
@@ -32,7 +32,7 @@
 
 ## 用 smoothstep 羽化圆的边缘
 
-[用 smoothstep 羽化圆的边缘](slides/dist/index.html#slide-4)
+[用 smoothstep 羽化圆的边缘](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-4)
 
 `smoothstep` 函数接收三个参数。前两个参数决定过渡从哪里开始、到哪里结束，第三个参数是我们要检查的位置。我们在画圆的时候，传进来的就是像素到圆心的距离 `d`。
 
@@ -42,7 +42,7 @@
 
 ## 用 smoothstep 画出羽化效果
 
-[用 smoothstep 画出羽化效果](slides/dist/index.html#slide-5)
+[用 smoothstep 画出羽化效果](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-5)
 
 现在我们回到代码，把 `step` 这一行替换成 `smoothstep`。我们设置圆的半径是 0.25，这里把过渡起点设成半径减去 0.08，也就是 0.17，终点还是圆的半径 0.25。
 
@@ -52,7 +52,7 @@
 
 ## 用 clamp 限定取值范围
 
-[用 clamp 限定取值范围](slides/dist/index.html#slide-6)
+[用 clamp 限定取值范围](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-6)
 
 接下来我们看一下 `clamp` 函数。刚才 `smoothstep` 的输入值放在最后，`clamp` 的输入值是放在最前面。`clamp(x, min, max)` 的意思就是把 `x` 限制在 `min` 和 `max` 这两个数值之间。
 
@@ -60,7 +60,7 @@
 
 ## 用 clamp 画出径向渐变
 
-[用 clamp 画出径向渐变](slides/dist/index.html#slide-7)
+[用 clamp 画出径向渐变](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-7)
 
 这里我们先用 `d / radius`，就是把当前这个点到圆心的距离比上半径，然后 `clamp` 把它限制到 0 到 1 之间。这样**整个渐变就是线性的**。
 
@@ -70,7 +70,7 @@
 
 ## 径向渐变：smoothstep 与 clamp
 
-[径向渐变：smoothstep 与 clamp](slides/dist/index.html#slide-8)
+[径向渐变：smoothstep 与 clamp](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-8)
 
 现在我们来并排对比一下 `smoothstep` 和 `clamp` 的效果。两边的圆心、半径和颜色都设置成一样的，输入也都是距离比上半径。左边用 `smoothstep`，右边用 `clamp`。而且这一次，左边也是从圆心到边缘都参与过渡。这样两边就控制了变量，我们可以对比这两个函数的区别。
 
@@ -80,7 +80,7 @@
 
 ## 最终效果：径向渐变与羽化
 
-[最终效果：径向渐变与羽化](slides/dist/index.html#slide-9)
+[最终效果：径向渐变与羽化](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-9)
 
 有了这两个效果以后，最后我们尝试把这两个函数用在同一个圆上。我们在原来的基础上，再加上一个从圆心向外的金色渐变。看右边高亮的两行代码，它们各控制一次不同的颜色混合。
 
@@ -92,7 +92,7 @@
 
 ## 小结
 
-[小结](slides/dist/index.html#slide-10)
+[小结](../../slides/04-radial-gradients-and-feathering/dist/index.html#slide-10)
 
 最后我们回顾一下。今天学到的是在 Shader 里面非常常用的两个函数，`smoothstep` 和 `clamp`。`clamp` 更多是线性的变化，把一个数值控制在一个区间之内。而 `smoothstep` 对应之前我们学的 `step` 函数，它在控制输出范围的同时，中间有一个 S 形的过渡。
 

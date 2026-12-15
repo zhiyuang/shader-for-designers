@@ -2,23 +2,23 @@
 
 给设计师的 Shader 课程 · 第 02 课
 
-[打开完整课件](slides/dist/index.html)
+[打开完整课件](../../slides/02-coordinates-and-color/dist/index.html)
 
 ## 坐标和颜色
 
-[坐标和颜色](slides/dist/index.html#cover)
+[坐标和颜色](../../slides/02-coordinates-and-color/dist/index.html#cover)
 
 Hello，大家好，欢迎来到《给设计师的 Shader 课程》第二节。今天我们会讲一下坐标和颜色。
 
 ## 本节课效果
 
-[本节课效果](slides/dist/index.html#slide-1)
+[本节课效果](../../slides/02-coordinates-and-color/dist/index.html#slide-1)
 
 首先我们可以看一下这节课会实现的效果。左边是一个初始屏幕，这节课我们会在这个屏幕上绘制出一个渐变的颜色。
 
 ## 着色器
 
-[着色器](slides/dist/index.html#slide-2)
+[着色器](../../slides/02-coordinates-and-color/dist/index.html#slide-2)
 
 看过上节课视频的同学应该记得，我们在介绍图形渲染管线的时候，提到过两种着色器，分别是片元着色器和顶点着色器。这里就可以看到一个非常简单的例子。**经过这两个着色器绘制出来的图形是什么样的？**可以看到，屏幕上渲染出了一整片红色。
 
@@ -26,7 +26,7 @@ Hello，大家好，欢迎来到《给设计师的 Shader 课程》第二节。�
 
 ## 着色器代码
 
-[着色器代码](slides/dist/index.html#slide-3)
+[着色器代码](../../slides/02-coordinates-and-color/dist/index.html#slide-3)
 
 接下来我们看一下，片元着色器里这部分代码具体是怎么运行的。首先可以看到，它有一个主函数，叫作 `main`。有编程经验的同学会知道，很多程序都有一个入口函数，Shader 里也是一样的。看到 `main`，就知道这里是片元着色器代码的入口。
 
@@ -40,7 +40,7 @@ Hello，大家好，欢迎来到《给设计师的 Shader 课程》第二节。�
 
 ## 坐标
 
-[坐标](slides/dist/index.html#slide-4)
+[坐标](../../slides/02-coordinates-and-color/dist/index.html#slide-4)
 
 在屏幕上绘制完颜色以后，接下来看一下，在片元着色器的视角里，坐标是怎么表示的。屏幕的左下角是坐标原点，横向是横坐标，纵向是纵坐标。沿着底边走到右下角，就是（宽度，0）；右上角是（宽度，高度）；左上角是（0，高度）。
 
@@ -58,7 +58,7 @@ Hello，大家好，欢迎来到《给设计师的 Shader 课程》第二节。�
 
 ## 小结与答疑
 
-[小结与答疑](slides/dist/index.html#slide-5)
+[小结与答疑](../../slides/02-coordinates-and-color/dist/index.html#slide-5)
 
 最后我们回顾一下这节课留下来的两个问题。第一个，**片元和像素到底是什么关系？** 从位置上看，片元和它对应的像素都在画布上的同一格。**那为什么在这里叫片元着色器，而不直接叫像素着色器呢？**
 

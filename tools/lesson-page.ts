@@ -1,5 +1,3 @@
-import { slideExtractor } from './slide-extract.ts';
-
 type Lesson = {
   folder: string;
   directory: string;
@@ -28,7 +26,8 @@ function inline(value: string) {
 
 function embed(id: string, deck: string, assets: string, en: boolean) {
   return (label: string, slide: string) => {
-    const frame = `<iframe loading="lazy" title="${label}" src="${deck}?embed=1#${slide}"></iframe>`;
+    const fullscreen = slide.startsWith('video-') ? ' allowfullscreen' : '';
+    const frame = `<iframe loading="lazy"${fullscreen} title="${label}" src="${deck}?embed=1#${slide}"></iframe>`;
     if (!reveals[id]?.some(n => slide === `slide-${n}`)) return `<figure>\n  ${frame}\n</figure>`;
     return `<figure class="click-reveal">
   ${frame}
@@ -53,10 +52,15 @@ export function renderPage(current: Lesson, course: Lesson[], en: boolean) {
   const lessons = en ? '../../' : '../';
   const assets = lessons + '../assets/';
   const lesson = en ? '../' : '';
-  const deckLink = blocks.find(block => /^\[[^\]]+\]\(slides\/(?:dist\/)?index\.html\)$/.test(block));
+  const slides = lessons + '../slides/';
+  const deckDir = slides + current.folder + (en ? '/en/' : '/');
+  const deckLink = blocks.find(block => {
+    const path = block.match(/^\[[^\]]+\]\(([^)]+)\)$/)?.[1];
+    return path === deckDir + 'index.html' || path === deckDir + 'dist/index.html';
+  });
   if (!deckLink) throw new Error(`Missing deck link in ${directory}/README.md`);
   const deck = deckLink.split('](')[1].slice(0, -1);
-  const figure = first ? slideExtractor(directory, en) : embed(id, deck, assets, en);
+  const figure = embed(id, deck, assets, en);
   const sections: string[] = [];
   const parts: string[] = [];
   for (const block of blocks) {
@@ -83,9 +87,9 @@ export function renderPage(current: Lesson, course: Lesson[], en: boolean) {
   const courseTitle = en ? 'Shader for Designers' : '给设计师的 Shader 课程';
   const contents = en ? 'Contents' : '本课目录';
   const cover = first && !en
-    ? '<img src="slides/assets/course-cover.webp" width="1920" height="1080" alt=""><div>给设计师的<br><b>shader</b> 课程</div>'
+    ? `<img src="${deckDir}assets/course-cover.webp" width="1920" height="1080" alt=""><div>给设计师的<br><b>shader</b> 课程</div>`
     : `<img src="cover.png" width="${first ? 960 : 1920}" height="${first ? 540 : 1080}" alt="">`;
-  const presenter = (first ? lesson : lessons + '01-what-is-a-shader/') + 'slides/assets/presenter.png';
+  const presenter = slides + '01-what-is-a-shader/assets/presenter.png';
   const links = course.map(item => {
     const active = item === current ? ' aria-current="page"' : '';
     const href = lessons + item.folder + (en ? '/en/' : '/index.html');

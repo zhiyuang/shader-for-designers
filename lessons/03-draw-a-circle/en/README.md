@@ -2,17 +2,17 @@
 
 Shader for Designers · Lesson 03
 
-[Open full slide deck](slides/index.html)
+[Open full slide deck](../../../slides/03-draw-a-circle/en/index.html)
 
 ## Drawing a circle
 
-[Drawing a circle](slides/index.html#slide-0)
+[Drawing a circle](../../../slides/03-draw-a-circle/en/index.html#slide-0)
 
 Hi everyone! In this lesson, let’s draw a circle in a shader.
 
 ## Why draw a circle?
 
-[Why draw a circle?](slides/index.html#slide-1)
+[Why draw a circle?](../../../slides/03-draw-a-circle/en/index.html#slide-1)
 
 **Why start with a circle?** It’s one of the basic shapes we can draw in a shader, and we can build quite a few effects from it.
 
@@ -20,13 +20,13 @@ Drawing one also gives us a chance to try a few functions and techniques we’ll
 
 ## Getting started
 
-[Getting started](slides/index.html#slide-2)
+[Getting started](../../../slides/03-draw-a-circle/en/index.html#slide-2)
 
 Let’s start with the code we already have. Last time we looked at normalized coordinates. We’ll keep using `uv` for those coordinates. Right now the whole screen is filled with the color we called `plum`. We’ll draw our circle on top of that.
 
 ## Defining the circle
 
-[Defining the circle](slides/index.html#slide-3)
+[Defining the circle](../../../slides/03-draw-a-circle/en/index.html#slide-3)
 
 **Where should the center be, and how big should the radius be?** Those are the first two things we need to decide.
 
@@ -36,7 +36,7 @@ Let’s put the center in the middle of the screen, at `(0.5, 0.5)`, and set the
 
 ## Measuring distance with length()
 
-[Measuring distance with length()](slides/index.html#slide-4)
+[Measuring distance with length()](../../../slides/03-draw-a-circle/en/index.html#slide-4)
 
 Think back to the coordinates we use in a shader. Each position has an x and a y. If you **subtract the coordinates of one point from those of another, you get a vector between the points**. A vector has a length and a direction, and here we describe it with two components. For our distance, we want a single number. The shader gives us a built-in function called `length()` to calculate it.
 
@@ -44,7 +44,7 @@ Pass a vector to `length()` and it gives you that vector’s length. For our cir
 
 ## From the pixel to the center
 
-[From the pixel to the center](slides/index.html#slide-5)
+[From the pixel to the center](../../../slides/03-draw-a-circle/en/index.html#slide-5)
 
 Once we have the distance, the next step is simple. For each point on the screen, we check how far it is from the center. If it’s less than 0.25 away, we give it an orange color. Otherwise, we use the background color.
 
@@ -54,13 +54,13 @@ We can write that directly as an `if` statement. **If the distance is less than 
 
 ## Drawing a circle with step() and mix()
 
-[Drawing a circle with step() and mix()](slides/index.html#slide-6)
+[Drawing a circle with step() and mix()](../../../slides/03-draw-a-circle/en/index.html#slide-6)
 
 This time we’ll use two built-in functions, `step()` and `mix()`. Look at the two highlighted lines. That’s all it takes to get the effect we just made. **What are those functions doing?** They come up a lot in shader programming, so let’s look at each one.
 
 ## Inside or outside with step()
 
-[Inside or outside with step()](slides/index.html#slide-7)
+[Inside or outside with step()](../../../slides/03-draw-a-circle/en/index.html#slide-7)
 
 First up is `step(edge, x)`. It takes two values, `edge` and `x`. Look at the graph on the left. When `x` is below `edge`, the output is 0. When `x` reaches or passes `edge`, the output is 1. You can think of it like the condition in an `if` statement. A condition gives us true or false, while `step()` gives us the number 0 or 1.
 
@@ -72,7 +72,7 @@ Look at the mask on the left. For every fragment inside the circle, `mask` is 0.
 
 ## Coloring the circle with mix()
 
-[Coloring the circle with mix()](slides/index.html#slide-8)
+[Coloring the circle with mix()](../../../slides/03-draw-a-circle/en/index.html#slide-8)
 
 Let’s look at `mix(a, b, t)`. It takes three inputs. Here `a` and `b` are colors, and we let `t` range from 0 to 1. The function blends the two colors according to `t`. In the formula on the slide, we multiply color `a` by its weight, `1 - t`, then add color `b` multiplied by its weight, `t`.
 
@@ -88,7 +88,7 @@ The first color we pass to `mix()` is coral and the second is plum. Inside the c
 
 ## Playground
 
-[Playground](slides/index.html#slide-9)
+[Playground](../../../slides/03-draw-a-circle/en/index.html#slide-9)
 
 Let’s go back through the shader from the top. First we set the center to `(0.5, 0.5)` and the radius to 0.25. Then we use `length()` to calculate the distance from the current fragment to the center.
 
@@ -100,7 +100,7 @@ Move the center up a little and the circle moves up with it. We can move it to t
 
 ## Recap
 
-[Recap](slides/index.html#slide-10)
+[Recap](../../../slides/03-draw-a-circle/en/index.html#slide-10)
 
 We used three built-in functions today. `length()` measures a vector’s length. `step()` compares a value with a threshold and returns 0 or 1. And `mix()` blends two colors according to a value between 0 and 1.
 

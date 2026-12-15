@@ -2,23 +2,23 @@
 
 Shader for Designers · Lesson 02
 
-[Open full slide deck](slides/index.html)
+[Open full slide deck](../../../slides/02-coordinates-and-color/en/index.html)
 
 ## Coordinates and Color
 
-[Coordinates and Color](slides/index.html#cover)
+[Coordinates and Color](../../../slides/02-coordinates-and-color/en/index.html#cover)
 
 Hello everyone, and welcome to the second lesson of Shader for Designers. Today we’ll look at coordinates and color.
 
 ## The finished effect
 
-[The finished effect](slides/index.html#slide-1)
+[The finished effect](../../../slides/02-coordinates-and-color/en/index.html#slide-1)
 
 First, let’s see what we’ll make. On the left is the screen we start with. By the end of the lesson, we’ll have drawn a color gradient across it.
 
 ## Shaders
 
-[Shaders](slides/index.html#slide-2)
+[Shaders](../../../slides/02-coordinates-and-color/en/index.html#slide-2)
 
 If you watched the last lesson, you might remember two stages of the rendering pipeline, the fragment shader and the vertex shader. Here’s a very simple example of each. **What do they draw together?** Try running the shader. The whole screen turns red.
 
@@ -26,7 +26,7 @@ In these lessons, we’ll spend most of our time in the fragment shader. I’d s
 
 ## Reading the shader code
 
-[Reading the shader code](slides/index.html#slide-3)
+[Reading the shader code](../../../slides/02-coordinates-and-color/en/index.html#slide-3)
 
 Let’s see how this fragment shader runs. First there’s a function called `main`. If you’ve done some programming, you’ll know that many programs have an entry point. A shader works the same way. When you see `main`, you’ve found where the fragment shader starts.
 
@@ -40,7 +40,7 @@ When the function assigns red to one fragment, one spot on the screen turns red.
 
 ## Coordinates
 
-[Coordinates](slides/index.html#slide-4)
+[Coordinates](../../../slides/02-coordinates-and-color/en/index.html#slide-4)
 
 Now that we can draw a color, let’s look at the screen from the fragment shader’s point of view. The origin is at the bottom left. The x-axis runs horizontally and the y-axis vertically. Follow the bottom edge to the right and you reach `(width, 0)`. The top right is `(width, height)`, and the top left is `(0, height)`.
 
@@ -58,7 +58,7 @@ That’s the effect we set out to make. In just four lines of fragment shader co
 
 ## Recap and questions
 
-[Recap and questions](slides/index.html#slide-5)
+[Recap and questions](../../../slides/02-coordinates-and-color/en/index.html#slide-5)
 
 Let’s come back to two questions. First, **how are fragments and pixels related?** A fragment and its corresponding pixel occupy the same cell on the canvas. **So why do we call this a fragment shader instead of a pixel shader?**
 

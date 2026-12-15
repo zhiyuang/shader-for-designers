@@ -8,7 +8,13 @@ import { addSeo, origin, sitemap } from './seo.ts';
 const paths = new Set<string>();
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'site-dist';
-const publicPath = (path: string) => path.replace(/^\/((?:lessons|experiments)\/[^/]+)\/en\//, '/en/$1/');
+// The source decks live in slides/, but existing bookmarks and embeds use lesson URLs.
+function publicPath(path: string) {
+  return path
+    .replace(/^\/slides\/(\d\d-[^/]+)\/en\//, '/en/lessons/$1/slides/')
+    .replace(/^\/slides\/(\d\d-[^/]+)\//, '/lessons/$1/slides/')
+    .replace(/^\/((?:lessons|experiments)\/[^/]+)\/en\//, '/en/$1/');
+}
 
 function publishHtml(file: string) {
   const base = new URL(file, origin);
@@ -36,7 +42,7 @@ function publishDirectory(directory: string) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = directory + '/' + entry.name;
     if (entry.name.startsWith('.') || entry.name === 'node_modules' || path === 'assets/brand/concepts') continue;
-    if (path.endsWith('/slides/src/index.html')) continue;
+    if (path.startsWith('slides/') && path.endsWith('/src/index.html')) continue;
     if (entry.isDirectory()) publishDirectory(path);
     else if (entry.isFile() && /\.(html|css|js|svg|png|jpe?g|webp|gif|ico|woff2?|vtt|frag|txt)$/i.test(path)) publish(path);
   }
@@ -44,7 +50,7 @@ function publishDirectory(directory: string) {
 
 rmSync(output, { recursive: true, force: true });
 publish('index.html');
-for (const directory of ['assets', 'en', 'lessons', 'experiments']) publishDirectory(directory);
+for (const directory of ['assets', 'en', 'lessons', 'slides', 'experiments']) publishDirectory(directory);
 
 writeFileSync(output + '/sitemap.xml', sitemap(paths));
 writeFileSync(output + '/robots.txt', `User-agent: *

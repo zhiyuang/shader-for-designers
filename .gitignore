@@ -14,7 +14,7 @@ __pycache__/
 # Local logo explorations
 /assets/brand/concepts/
 
-# The lesson pages load slides/dist/ directly, so keep those bundles.
+# The lesson pages load slides/NN-slug/dist/ directly, so keep those bundles.
 
 # Generated browser scripts, Three.js license, and shared styles
 /assets/scripts/

@@ -46,8 +46,8 @@
             <p class="eyebrow">给设计师的 Shader 课程 · 第 05 课</p>
             <h1>动效和交互</h1>
             <div class="deck-link">
-              <span class="author"><img src="../01-what-is-a-shader/slides/assets/presenter.png" width="18" height="18" alt="">盖文</span>
-              <a href="slides/index.html">打开完整课件</a>
+              <span class="author"><img src="../../slides/01-what-is-a-shader/assets/presenter.png" width="18" height="18" alt="">盖文</span>
+              <a href="../../slides/05-animation-and-interaction/index.html">打开完整课件</a>
             </div>
           </div>
         </header>
@@ -68,7 +68,7 @@
           <h2 id="section-1"><span aria-hidden="true">01</span>最终效果</h2>
         </div>
         <figure>
-          <iframe loading="lazy" title="最终效果" src="slides/index.html?embed=1#slide-1"></iframe>
+          <iframe loading="lazy" title="最终效果" src="../../slides/05-animation-and-interaction/index.html?embed=1#slide-1"></iframe>
         </figure>
         <p>大家好，今天我们会尝试在 Shader 里加上动效和交互。上节课我们画了一个有渐变和羽化效果的圆，今天我们就尝试让它动起来。</p>
         <p>这是我们今天要实现的效果。圆形的边缘在慢慢变大和缩小，并且我的鼠标在画面里移到哪里，这个圆就跟到哪里。这里其实有两个变化，一个是<strong>圆心的位置跟着鼠标移动，另一个是圆的半径随着时间变化</strong>。那我们就来看一下，如何实现这两种效果。</p>
@@ -76,7 +76,7 @@
           <h2 id="section-2"><span aria-hidden="true">02</span>时间与鼠标位置</h2>
         </div>
         <figure>
-          <iframe loading="lazy" title="时间与鼠标位置" src="slides/index.html?embed=1#slide-2"></iframe>
+          <iframe loading="lazy" title="时间与鼠标位置" src="../../slides/05-animation-and-interaction/index.html?embed=1#slide-2"></iframe>
         </figure>
         <p>首先我们都知道，动画是一帧一帧画出来的。假如一秒画 60 帧，那么两帧之间大约隔 16.7 毫秒。这里每亮一个刻度，就代表要画一张新的画面。这意味着我们需要在 Shader 里面知道当前时间，然后根据当前的时间做出对应的绘制。这样连接起来，就有了动效。</p>
         <p>我们再来看一下鼠标位置的输入。在浏览器里面，我们可以监听到当前鼠标的位置坐标。比如右边这张图，我在这里移动鼠标，下面的坐标就会跟着变化。</p>
@@ -85,7 +85,7 @@
           <h2 id="section-3"><span aria-hidden="true">03</span>uniform：一次绘制，共享一个值</h2>
         </div>
         <figure class="click-reveal">
-          <iframe loading="lazy" title="uniform：一次绘制，共享一个值" src="slides/index.html?embed=1#slide-3"></iframe>
+          <iframe loading="lazy" title="uniform：一次绘制，共享一个值" src="../../slides/05-animation-and-interaction/index.html?embed=1#slide-3"></iframe>
           <figcaption class="click-hint">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
@@ -101,7 +101,7 @@
           <h2 id="section-4"><span aria-hidden="true">04</span>Shader 里使用 Uniform</h2>
         </div>
         <figure class="click-reveal">
-          <iframe loading="lazy" title="Shader 里使用 Uniform" src="slides/index.html?embed=1#slide-4"></iframe>
+          <iframe loading="lazy" title="Shader 里使用 Uniform" src="../../slides/05-animation-and-interaction/index.html?embed=1#slide-4"></iframe>
           <figcaption class="click-hint">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
@@ -118,7 +118,7 @@
           <h2 id="section-5"><span aria-hidden="true">05</span>sin() 与 cos() 的周期变化</h2>
         </div>
         <figure class="click-reveal">
-          <iframe loading="lazy" title="sin() 与 cos() 的周期变化" src="slides/index.html?embed=1#slide-5"></iframe>
+          <iframe loading="lazy" title="sin() 与 cos() 的周期变化" src="../../slides/05-animation-and-interaction/index.html?embed=1#slide-5"></iframe>
           <figcaption class="click-hint">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
@@ -133,7 +133,7 @@
           <h2 id="section-6"><span aria-hidden="true">06</span>小结</h2>
         </div>
         <figure>
-          <iframe loading="lazy" title="小结" src="slides/index.html?embed=1#slide-6"></iframe>
+          <iframe loading="lazy" title="小结" src="../../slides/05-animation-and-interaction/index.html?embed=1#slide-6"></iframe>
         </figure>
         <p>最后我们再来回顾一下今天的内容。我们通过 <code>uniform</code>，让程序把时间和鼠标坐标传给 Shader，然后在 Shader 里面用这些动态的数据去绘制画面，让画面有了动效和交互。我们也简单回顾了 <code>sin()</code> 和 <code>cos()</code>，以及它们在 Shader 里的作用。</p>
         <p>以上就是今天的课程内容，喜欢的话记得一键三连！</p>
