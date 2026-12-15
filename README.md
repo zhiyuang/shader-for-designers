@@ -42,7 +42,9 @@ Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](ht
 
 - **Lesson articles and slides** live in `lessons/NN-slug/`, with the English edition in its `en/` directory. Edit the relevant `README.md`, then run `npm run lessons` from the repository root with Node.js 22.16 or later. Pass lesson numbers to rebuild only those lessons in both languages, e.g. `npm run lessons -- 01 03`. Rebuild all lessons after adding or renaming one to refresh navigation. Run `npm ci` before `npm run typecheck`. See the [authoring guide](AGENTS.md) for slide order, narration, and deck builds.
 - **Playground examples** live in [presets.js](lessons/playground/presets.js). Each preset keeps its GLSL and bilingual labels together.
-- **Browser scripts** live in [src](src/), including the [Three.js book](src/home/book.ts). After editing TypeScript or book SVGs, run `npm run pages` to regenerate the scripts and copy the Three.js license into `assets/scripts/`. Git ignores this directory. The full build includes this step.
+- **Homepages** share [one template](src/home/template.html). Edit [Chinese copy](src/home/zh.json) or [English copy](src/home/en.json), then run `npm run pages` to generate both homepages.
+- **A River in Mist** has [Chinese](experiments/ink-wash/README.md) and [English](experiments/ink-wash/en/README.md) articles. After editing either Markdown file, run `python3 experiments/ink-wash/build.py` and commit both updated articles.
+- **Browser scripts and shared styles** live in [src](src/), including the [Three.js book](src/home/book.ts) and [shared CSS](src/styles/). After editing TypeScript, CSS, or book SVGs, run `npm run pages`. It writes scripts and the Three.js license to `assets/scripts/` and minified CSS to `assets/styles/`. Git ignores both directories. The full build includes this step.
 - **Deployment** runs `npm run build` on Vercel and serves `site-dist/`. English lessons and the playground use the `/en/lessons/` prefix. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
 
 ---
@@ -87,5 +89,7 @@ python3 -m http.server 8000
 
 - **文章和课件**放在 `lessons/NN-slug/` 下，英文版位于对应课程的 `en/` 子目录。修改相应语言的 `README.md` 后，使用 Node.js 22.16 或更高版本在仓库根目录运行 `npm run lessons`。运行 `npm run lessons -- 01 03` 可单独生成第 1、3 课的中英文页面。新增课程或修改标题后，请重新生成所有课程以更新导航。运行 `npm run typecheck` 前先执行 `npm ci`。幻灯片顺序、讲解文字和课件构建约定见[编写指南](AGENTS.md)。
 - **Playground 示例**集中在 [presets.js](lessons/playground/presets.js)，每个示例的 GLSL 代码和中英文标签放在一起。
-- **浏览器脚本**放在 [src](src/)，包括 [Three.js 翻书动画](src/home/book.ts)。修改 TypeScript 或书页 SVG 后，运行 `npm run pages` 重新生成脚本并将 Three.js 许可证复制到 `assets/scripts/`。Git 会忽略该目录。完整构建也会执行这一步。
+- **课程首页**共用[同一份模板](src/home/template.html)。修改[中文文案](src/home/zh.json)或[英文文案](src/home/en.json)后，运行 `npm run pages` 生成两个首页。
+- **《烟江孤舟》**有[中文](experiments/ink-wash/README.md)和[英文](experiments/ink-wash/en/README.md)两版文章。编辑 Markdown 后，运行 `python3 experiments/ink-wash/build.py` 并提交更新后的文章。
+- **浏览器脚本和共享样式**放在 [src](src/)，包括 [Three.js 翻书动画](src/home/book.ts) 和[共享 CSS](src/styles/)。修改 TypeScript、CSS 或书页 SVG 后，运行 `npm run pages`。脚本和 Three.js 许可证会写入 `assets/scripts/`，压缩后的 CSS 会写入 `assets/styles/`。Git 会忽略这两个目录。完整构建也会执行这一步。
 - **网站部署**使用 Vercel，运行 `npm run build` 生成静态目录 `site-dist/`。英文课程和在线编辑器的网址以 `/en/lessons/` 开头。中文入口是 `index.html`，英文入口是 `en/index.html`。

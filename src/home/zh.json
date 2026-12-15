@@ -1,0 +1,45 @@
+{
+  "course": "给设计师的 Shader 课程",
+  "navigation": "课程导航",
+  "homepage": "课程首页",
+  "playground": "动手试一试",
+  "switchLabel": "Switch to English",
+  "switchText": "EN",
+  "github": "在 GitHub 上查看课程源码",
+  "description": "从像素和坐标开始，学习用 Shader 绘制形状和渐变，让画面随鼠标移动。",
+  "start": "开始学习",
+  "book": "课程翻书动画",
+  "shelf": "课程列表",
+  "experimentAlt": "烟江孤舟",
+  "experimentLabel": "创意技术实验",
+  "experimentTitle": "我用代码画了一幅水墨画，然后把它放进了五款设计软件",
+  "experimentSummary": "同一段 Shader，到了 Figma、Framer、Rive、AE 和 Blender 里，还能调哪些参数？",
+  "read": "阅读文章",
+  "lessons": {
+    "01": {
+      "label": "第 01 课",
+      "title": "什么是 Shader？",
+      "summary": "从顶点到像素，看看屏幕上的图像是怎么画出来的。"
+    },
+    "02": {
+      "label": "第 02 课",
+      "title": "坐标和颜色",
+      "summary": "把像素的位置变成颜色，画出第一张渐变。"
+    },
+    "03": {
+      "label": "第 03 课",
+      "title": "Shader 画圆",
+      "summary": "用到圆心的距离，决定每个像素的颜色。"
+    },
+    "04": {
+      "label": "第 04 课",
+      "title": "径向渐变与羽化",
+      "summary": "从圆心向外混合颜色，让边缘柔和地消失。"
+    },
+    "05": {
+      "label": "第 05 课",
+      "title": "动效和交互",
+      "summary": "让圆跟随指针移动，再用时间改变它的半径。"
+    }
+  }
+}

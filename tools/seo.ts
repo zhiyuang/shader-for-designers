@@ -6,6 +6,10 @@ type Page = { zh: Metadata; en?: Metadata };
 
 const pages: Record<string, Page> = {
   '/experiments/ink-wash/': {
+    en: {
+      title: 'I painted an ink landscape with code and brought it into five design apps',
+      description: 'See how Gavin brought a live WebGL ink wash painting into Figma, After Effects, Framer, Rive, and Blender, and which controls stayed editable in each app.',
+    },
     zh: {
       title: '我用代码画了一幅水墨画，然后把它放进了五款设计软件',
       description: '盖文把 WebGL 水墨画《烟江孤舟》移植到 Figma、After Effects、Framer、Rive 和 Blender，分享通过 Figma MCP 上传动态填充等五种接入方式。',

@@ -11,16 +11,19 @@ This project adapts the numbered lessons from `../shader-tutorial/courseNN/` int
 
 ## Page and interactions
 
-- In English and Chinese lesson narration, wrap literal shader identifiers, types, function calls, and short expressions in Markdown backticks. For example, write “Call `length(uv)`” or “调用 `length(uv)`”. Keep ordinary terms such as “distance” and “距离” in the reading font. Render backticks as `<code>` and reuse the shared `article > p code` style in `assets/styles/lesson.css` for both languages.
+- In English and Chinese lesson narration, wrap literal shader identifiers, types, function calls, and short expressions in Markdown backticks. For example, write “Call `length(uv)`” or “调用 `length(uv)`”. Keep ordinary terms such as “distance” and “距离” in the reading font. Render backticks as `<code>` and reuse the shared `article > p code` style in `src/styles/lesson.css` for both languages.
 - In both article languages, use Markdown **strong emphasis** (e.g. `**the distance to the center**`) for a few phrases that explain a core idea or connect a parameter to a visible result. Select corresponding ideas in each language using the author’s existing wording. Keep emphasis sparse and use the shared article style. Highlight each direct question in the narration, including its question mark, with the same strong emphasis. Leave literal code in backticks.
 - Keep English Markdown, pages, covers, and editable slide HTML together at `lessons/NN-slug/en/` and Chinese articles at `lessons/NN-slug/`. Keep section anchors aligned across languages.
 
 - Use the shared sticky course bar on both languages. Lesson links keep the selected language, and the language switch preserves the section. Use Gavin for the English byline and 盖文 for Chinese.
-- Reuse `assets/styles/lesson.css`. Keep the original cover, lesson number and title, small avatar and author name 盖文, one 打开完整课件 link in the header, and a collapsible 本课目录. Keep slide numbers, headings, and responsive slide dimensions consistent with the other articles. Omit per-section deck links from the rendered page.
+- Reuse `src/styles/lesson.css`. Keep the original cover, lesson number and title, small avatar and author name 盖文, one 打开完整课件 link in the header, and a collapsible 本课目录. Keep slide numbers, headings, and responsive slide dimensions consistent with the other articles. Omit per-section deck links from the rendered page.
 - Open each embed on its assigned slide and keep it there so the narration stays paired with the visual. Preserve the original within-slide reveals, pointer tracking, sliders, code editing, and shader execution wherever the deck provides them. The complete deck must still navigate normally.
 - Show the shared animated cursor hint beside slides where clicking the background reveals another step. Use the still cursor for reduced motion. Static slides, automatic animation, and slides operated only through a slider or button do not need a background-click hint.
 
 ## Build and check
+
+- Edit homepage markup in `src/home/template.html` and text in `src/home/zh.json` and `src/home/en.json`. Run `npm run pages` to regenerate both ignored homepage files.
+- Run `npm run pages` before the first preview and after changing browser scripts or shared CSS. Edit shared styles in `src/styles/`. The build generates `assets/styles/` and `assets/scripts/`.
 
 - Edit the article in `lessons/NN-slug/README.md`. Run `npm run lessons -- NN` to rebuild both languages with `tools/build-lessons.ts`. Run `npm run lessons` after adding a lesson or changing a title to refresh all navigation. When changing a compiled deck, edit its source and rebuild the bundled HTML too. For a new lesson, add the article, Markdown, and full-deck links to the root README.
 - Use 霞鹜文楷 (LXGW WenKai) for Chinese reading text and the shared Source Serif 4 subset for English narration. Regenerate the lesson’s WOFF subset after changing the wording, following the [font bundle instructions](assets/fonts/lxgw-wenkai/README.md). Keep the full font outside the project.

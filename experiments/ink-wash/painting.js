@@ -1,5 +1,6 @@
 (() => {
-  const poster = document.querySelector('img[src="original.webp"]');
+  const en = document.documentElement.lang === 'en';
+  const poster = document.querySelector('#webgl .single img');
   const caption = poster.closest("figure").querySelector("figcaption");
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
@@ -43,7 +44,7 @@
   function sync() {
     cancelAnimationFrame(frame);
     last = null;
-    button.textContent = paused ? "播放" : "暂停";
+    button.textContent = paused ? (en ? "Play" : "播放") : (en ? "Pause" : "暂停");
     if (visible && !paused && !document.hidden) frame = requestAnimationFrame(tick);
   }
   button.onclick = () => { paused = !paused; sync(); };

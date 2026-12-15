@@ -16,8 +16,13 @@ __pycache__/
 
 # The lesson pages load slides/dist/ directly, so keep those bundles.
 
-# Generated browser scripts and Three.js license
+# Generated browser scripts, Three.js license, and shared styles
 /assets/scripts/
+/assets/styles/
+
+# Generated homepages
+/index.html
+/en/index.html
 
 # Static Vercel build
 /site-dist/

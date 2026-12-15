@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{course}}</title>
+  {{^en}}
+  <script src="{{{root}}}assets/scripts/course-language.js"></script>
+  {{/en}}
+  <link rel="icon" href="{{{root}}}assets/brand/favicon.svg">
+  <link rel="stylesheet" href="{{{root}}}assets/styles/home.css">
+  {{#en}}
+  <script defer src="{{{root}}}assets/scripts/course-language.js"></script>
+  {{/en}}
+  <script defer src="{{{root}}}assets/scripts/course-analytics.js"></script>
+  <script defer src="{{{root}}}assets/scripts/home-hero.js"></script>
+</head>
+<body>
+  <header class="coursebar">
+      <nav aria-label="{{navigation}}">
+        <span class="brand">
+          <a class="home-icon" href="index.html" aria-label="{{homepage}}"><img width="26" height="26" src="{{{root}}}assets/brand/course-mark.png" alt=""></a>
+          <span>{{course}}</span>
+        </span>
+        <a class="playground-nav" target="_blank" rel="noopener" href="{{{playgroundPath}}}"{{#en}} lang="en"{{/en}}>{{playground}}</a>
+        <span class="rule"></span>
+        <a class="language" href="{{{switchPath}}}" hreflang="{{otherLang}}" aria-label="{{switchLabel}}">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="{{otherLang}}">{{switchText}}</span>
+        </a>
+        <a class="github-link" target="_blank" rel="noopener" href="https://github.com/zhiyuang/shader-for-designers" aria-label="{{github}}" title="{{github}}"><img src="{{{root}}}assets/brand/github.svg" width="18" height="18" alt=""></a>
+      </nav>
+    </header>
+  <main>
+    <div class="folio">
+      <div class="folio-copy">
+        <h1 class="folio-title" lang="en">Shader <span>for Designers</span></h1>
+        <p class="folio-description">{{description}}</p>
+        <a class="folio-start" {{#en}}lang="en" {{/en}}href="{{{startPath}}}"><span class="folio-start-label">{{start}} <span aria-hidden="true">→</span></span></a>
+      </div>
+      <div class="folio-stage" role="img" aria-label="{{book}}">
+        <img class="folio-poster" src="{{{root}}}assets/books/course-cover.svg" alt="">
+      </div>
+    </div>
+    <ol class="shelf" aria-label="{{shelf}}">
+      {{#lessons}}
+      <li><a class="entry" href="{{{href}}}">
+        <span class="label">{{label}}</span><h2>{{title}}</h2>
+        <div class="book book-{{id}}" aria-hidden="true">
+          <span class="series">SHADER STUDIES <b>{{id}}</b></span>
+          <span class="cover-title">{{cover}}</span>
+          <img src="{{{root}}}assets/books/{{id}}.svg" width="240" height="175" alt="">
+          <span class="imprint">GAVIN &nbsp; / &nbsp; VOL. {{id}}</span>
+        </div>
+        <p>{{summary}}</p>
+      </a></li>
+      {{/lessons}}
+    </ol>
+    <a class="experiment" href="{{{experimentPath}}}">
+      <img src="{{{root}}}experiments/ink-wash/original.webp" width="960" height="960" loading="lazy" alt="{{experimentAlt}}">
+      <div>
+        <span class="label">{{experimentLabel}}</span>
+        <h2>{{experimentTitle}}</h2>
+        <p>{{experimentSummary}}</p>
+        <span class="read-link">{{read}} <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </main>
+</body>
+</html>

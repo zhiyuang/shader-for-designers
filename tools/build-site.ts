@@ -8,7 +8,7 @@ import { addSeo, origin, sitemap } from './seo.ts';
 const paths = new Set<string>();
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'site-dist';
-const publicPath = (path: string) => path.replace(/^\/lessons\/([^/]+)\/en\//, '/en/lessons/$1/');
+const publicPath = (path: string) => path.replace(/^\/((?:lessons|experiments)\/[^/]+)\/en\//, '/en/$1/');
 
 function publishHtml(file: string) {
   const base = new URL(file, origin);

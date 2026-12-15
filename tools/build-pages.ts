@@ -1,3 +1,4 @@
+import { buildHome } from './build-home.ts';
 import { copyFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
@@ -27,3 +28,13 @@ await build({
 });
 
 copyFileSync('node_modules/three/LICENSE', outdir + '/three-LICENSE.txt');
+
+// Preserve shared @imports and resolve font and artwork URLs from assets/styles/.
+await build({
+  entryPoints: ['src/styles/*.css'],
+  outdir: 'assets/styles',
+  bundle: false,
+  minify: true,
+});
+
+buildHome();

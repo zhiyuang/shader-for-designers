@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>I painted an ink landscape with code and brought it into five design apps</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../../../assets/scripts/course-language.js"></script>
+  <script defer src="../../../lessons/playground/presets.js"></script>
+  <script defer src="../painting.js"></script>
+  <script defer src="../copy.js"></script>
+</head>
+<body>
+<header class="coursebar">
+  <nav aria-label="Course navigation">
+    <span class="brand"><a class="home-icon" href="../../../en/index.html" aria-label="Course homepage"><img width="26" height="26" src="../../../assets/brand/course-mark.png" alt=""></a><span>Shader for Designers</span></span>
+    <a class="playground-nav" target="_blank" rel="noopener" href="../../../lessons/playground/en/index.html?experiment=ink-wash">Edit the shader</a>
+    <span class="rule"></span>
+    <a class="language" href="../index.html" hreflang="zh-CN">中文</a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="lesson-head">
+    <div class="identity">
+      <div class="experiment-line">
+        <p class="eyebrow">Creative experiment</p>
+        <nav class="platforms" aria-label="Jump to an app">
+          <a href="#figma" title="Figma"><img src="../icons/figma.svg" alt="Figma"></a>
+          <a href="#framer" title="Framer"><img src="../icons/framer.svg" alt="Framer"></a>
+          <a href="#rive" title="Rive"><img src="../icons/rive.svg" alt="Rive"></a>
+          <a href="#ae" title="After Effects"><img src="../icons/adobeaftereffects.svg" alt="After Effects"></a>
+          <a href="#blender" title="Blender"><img src="../icons/blender.svg" alt="Blender"></a>
+        </nav>
+      </div>
+      <h1>I painted an <span class="brush">ink landscape</span> with code and brought it into <span class="brush">five design apps</span></h1>
+      <div class="byline">
+        <span class="author"><img src="../../../lessons/01-what-is-a-shader/slides/assets/presenter.png" width="24" height="24" alt="">Gavin</span>
+        <time datetime="2026-12-14">2026.12.14</time>
+        <span class="duration"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.5 2"/></svg>5 min read</span>
+      </div>
+    </div>
+  </header>
+  <p>Hi, I’m Gavin. I wanted to try an experiment. <strong>Could I take the same shader into five design apps and use it in the work designers already do every day?</strong></p>
+<p>I had two things in mind.</p>
+<ol>
+<li>I wanted to see where shaders could fit into a designer’s existing workflow. I didn’t want designers to have to set up a separate workflow just to use them. Figma and Paper Design have both been adding support for shaders, so I was curious to see how far I could take that idea.</li>
+<li>I wanted to see if I could carry a shader from one design tool to another as a standalone asset, the way I would an SVG, and still have parameters I could adjust in each app.</li>
+</ol>
+<p>I used vibe coding in the course <a href="../../../lessons/playground/en/index.html?experiment=ink-wash">Playground</a> to make an ink wash painting called A River in Mist. The painting below is a GLSL shader running in real time in WebGL 2.</p>
+<figure id="webgl"><div class="single"><img src="../original.webp" alt="A River in Mist" width="960" height="960"></div><figcaption>A River in Mist · Original shader</figcaption></figure>
+<p>Here’s how we brought A River in Mist into each of the five apps.</p>
+<div class="comparison" tabindex="0" role="region" aria-label="How the painting was ported to five apps"><table><thead><tr>
+<th scope="col">App</th>
+<th scope="col"><a href="#figma">Figma</a></th>
+<th scope="col"><a href="#ae">After Effects</a></th>
+<th scope="col"><a href="#framer">Framer</a></th>
+<th scope="col"><a href="#rive">Rive</a></th>
+<th scope="col"><a href="#blender">Blender</a></th>
+</tr></thead><tbody>
+<tr><th scope="row">Tools</th>
+<td>Figma MCP</td>
+<td>DynamicFX and JSX</td>
+<td>Framer integration</td>
+<td>Rive CLI and Luau</td>
+<td>Blender Python API</td>
+</tr>
+<tr><th scope="row">Method</th>
+<td>WGSL shader fill</td>
+<td>GLSL 450 in a plugin</td>
+<td>Native GLSL shader</td>
+<td>WGSL on a GPU Canvas</td>
+<td>Scripted creation of native nodes</td>
+</tr>
+<tr><th scope="row">Location</th>
+<td>Layer fill</td>
+<td>Layer effect</td>
+<td>Web page canvas</td>
+<td>Artboard</td>
+<td>Material node group</td>
+</tr>
+</tbody></table></div>
+<div class="slide-heading"><h2 id="figma">Figma</h2></div>
+<p>First we rewrote the GLSL for A River in Mist in WGSL. We used TypeScript to pass the time and the adjustable parameters to the shader on each frame. Then we used <strong>Figma MCP</strong> to upload it to my account as a Shader Fill.</p>
+<p>Back in Figma, I selected a rectangle and chose “烟江孤舟 · Ink Wash” from the fills. The painting started moving. I could adjust seven sliders right there. Three controlled the ink density, animation speed, and how fast the mist drifted. The other four let me move the sun and the boat independently along the x and y axes.</p>
+<div class="slide-heading"><h2 id="ae">After Effects</h2></div>
+<p>In After Effects, we installed the <a href="https://github.com/JUNKDOGE-JOE/dynamicfx"><strong>DynamicFX</strong></a> plugin and rewrote the painting in GLSL 450 so the plugin could run it.</p>
+<p>Then we ran a <a href="https://github.com/zhiyuang/shader-publish/blob/main/examples/ink-wash/ae/Test-InkWash.jsx">JSX script</a> to create a composition and a solid layer, apply DynamicFX to the layer, and put the shader code into the plugin’s Source expression.</p>
+<p>That let me control the animation from the After Effects timeline. I could even set keyframes for the ink density.</p>
+<div class="slide-heading"><h2 id="framer">Framer</h2></div>
+<p>We used the Framer integration to create a project called Shader Studio. Framer’s built-in Paint needs an image as input. In A River in Mist, the code draws the entire scene from scratch.</p>
+<p>So we used Framer’s own <code>defineShader</code> function. We took the drawing logic we’d already tested in After Effects, turned it into a Framer shader, and put it on the homepage. When I selected the painting, I could adjust its parameters in the panel on the right.</p>
+<div class="slide-heading"><h2 id="rive">Rive</h2></div>
+<p>We installed the <strong>Rive CLI</strong> and created a 1080 × 1080 Rive project locally.</p>
+<p>We rewrote the landscape shader in WGSL and saved it in <code>river.wgsl</code>. A Luau script created a GPU Canvas on the artboard. On each frame, the script passed the time and parameters to the shader, then displayed the result on the artboard.</p>
+<p>To push the project to your account and open it in the Rive Editor, you’ll also need to sign in and authorize the CLI in your browser.</p>
+<div class="slide-heading"><h2 id="blender">Blender</h2></div>
+<p>Blender lets you write custom shaders in OSL. When I tried this in Cycles, GPU acceleration for OSL was only available through NVIDIA OptiX. On my Mac, that left me with CPU rendering.</p>
+<p>I wanted to use my Mac’s GPU, so we took another approach. We used Python to turn the calculations in the shader into native Blender material nodes.</p>
+<div class="slide-heading"><h2 id="conclusion">What I learned</h2></div>
+<p>Three things stood out after trying all five apps.</p>
+<ol>
+<li><strong>I’m least sure about the After Effects workflow.</strong> We needed a third-party plugin, DynamicFX, to run the shader. Anyone I send the project to needs to install it too. Whether it keeps working after an After Effects update depends on how the plugin is maintained. I think I’d feel more confident relying on this workflow if Adobe offered a similar plugin of its own.</li>
+<li><strong>The Blender version looked the least like the original.</strong> To use my Mac’s GPU, we translated the calculations in the code into a graph of material nodes. Some of those calculations were hard to match to the available nodes. I suspect that extra translation step explains why we couldn’t quite reproduce A River in Mist.</li>
+<li><strong>Web apps like Figma, Framer, and Rive had a head start.</strong> I originally drew A River in Mist in the browser using GLSL. In Framer, we could keep using GLSL. Figma and Rive needed WGSL, but we could still describe how to draw the mountains and move the mist directly in shader code.</li>
+</ol>
+<div class="slide-heading"><h2 id="shader-publish">shader-publish</h2></div>
+<p>I put the methods and scripts from this experiment into an AI skill called <a href="https://github.com/zhiyuang/shader-publish">shader-publish</a>. Now I can give my coding assistant a shader, tell it which app I want to use and which parameters I want to adjust, and ask it to handle the port.</p>
+<figure><a href="https://github.com/zhiyuang/shader-publish"><img loading="lazy" src="../shader-publish.jpg" alt="shader-publish supports Figma, Framer, Rive, Blender, and After Effects" width="2400" height="1080"></a></figure>
+<h3>Install the skill</h3>
+<p>If you use Codex or Claude Code, open a terminal in your project directory, run the following command, and select your coding assistant when prompted.</p>
+<div class="sample sh"><button hidden type="button">Copy command</button><pre><code>npx skills add zhiyuang/shader-publish --skill shader-publish</code></pre></div>
+<h3>Try it with A River in Mist</h3>
+<p>I included the source code for A River in Mist in the skill, so there’s nothing else to download. Once you’ve installed the skill and connected and authorized Figma MCP in your coding assistant, try this prompt.</p>
+<div class="sample text"><button hidden type="button">Copy prompt</button><pre><code>Use shader-publish to port A River in Mist (ink-wash) to Figma.
+Keep the ink density, animation speed, and positions of the sun and boat adjustable.
+Upload it directly to my Figma account using Figma MCP.</code></pre></div>
+<p>To try this with your own work, replace A River in Mist in the prompt with the path to your shader file. Specify the app you want to use and which parameters you’d like to adjust.</p>
+</article>
+</main>
+</body>
+</html>

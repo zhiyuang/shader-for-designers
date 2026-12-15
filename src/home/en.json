@@ -1,0 +1,45 @@
+{
+  "course": "Shader for Designers",
+  "navigation": "Course navigation",
+  "homepage": "Course homepage",
+  "playground": "Playground",
+  "switchLabel": "切换到中文",
+  "switchText": "中文",
+  "github": "View course source on GitHub",
+  "description": "Start with pixels and coordinates. Draw shapes and gradients, then make them respond to your cursor.",
+  "start": "Start journey",
+  "book": "Animated course book",
+  "shelf": "Lessons",
+  "experimentAlt": "A River in Mist",
+  "experimentLabel": "Creative experiment",
+  "experimentTitle": "I painted an ink landscape with code and brought it into five design apps",
+  "experimentSummary": "Which shader controls still work in Figma, Framer, Rive, After Effects, and Blender?",
+  "read": "Read the article",
+  "lessons": {
+    "01": {
+      "label": "Lesson 01",
+      "title": "What Is a Shader?",
+      "summary": "Follow a shape through the GPU, from vertices to pixels."
+    },
+    "02": {
+      "label": "Lesson 02",
+      "title": "Coordinates and Color",
+      "summary": "Turn pixel coordinates into color to draw your first gradient."
+    },
+    "03": {
+      "label": "Lesson 03",
+      "title": "Drawing a Circle",
+      "summary": "Draw a circle by measuring the distance to its center."
+    },
+    "04": {
+      "label": "Lesson 04",
+      "title": "Radial Gradients and Feathering",
+      "summary": "Blend colors from the center outward and soften the edge."
+    },
+    "05": {
+      "label": "Lesson 05",
+      "title": "Animation and Interaction",
+      "summary": "Make a circle follow the pointer and pulse with time."
+    }
+  }
+}
