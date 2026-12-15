@@ -1,0 +1,192 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #111416; }
+body { display: grid; min-height: 100dvh; place-items: center; }
+main {
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  display: grid;
+  cursor: pointer;
+  align-items: center;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[hidden] { display: none !important; }
+#cover { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+#cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  --line: max(1px, .16cqw);
+  background-image: linear-gradient(#c6d5c854 var(--line), transparent var(--line)),
+    linear-gradient(90deg, #c6d5c854 var(--line), transparent var(--line));
+  background-size: 4cqw 4cqw;
+  mask-image: linear-gradient(90deg, transparent 40%, black 68%);
+}
+header { margin-left: 6cqw; }
+header p {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  margin: 0 0 3.2cqw;
+  transform: translateY(-1cqw);
+  color: #e1e5dc;
+  font: 600 4.9cqw/1.12 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.episode {
+  padding-right: 1.6cqw;
+  border-right: 1px solid #747d72;
+  color: #c4eb7d;
+  font: 600 5.6cqw/1 ui-monospace, monospace;
+}
+h1 {
+  margin: 0 0 0 -.5cqw;
+  color: #f7f5eb;
+  white-space: nowrap;
+  font: 700 8.7cqw/1 "Kaiti SC", KaiTi, STKaiti, serif;
+}
+h1 span {
+  display: block;
+  margin: 1.2cqw 0 0 .5cqw;
+  font: italic 4.4cqw/1.1 Georgia, serif;
+  letter-spacing: -.04em;
+  color: #c4eb7d;
+}
+body { user-select: none; }
+#cover svg, #result svg { width: 42cqw; justify-self: center; background: #f7e0a6; }
+#cover svg {
+  width: 46cqw;
+  --fade: transparent, #0002 3%, #0008 7%, #000e 11%, black 14% 86%,
+          #000e 89%, #0008 93%, #0002 97%, transparent;
+  mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
+  mask-composite: intersect;
+}
+@media (aspect-ratio: 4/3) {
+  main { aspect-ratio: 4 / 3; }
+  h1 { font-size: 10.4cqw; }
+}
+#fullscreen {
+  position: fixed;
+  right: 12px;
+  top: 12px;
+}
+button {
+  background: #1d2126;
+  color: #c3cbd4;
+  border: 1px solid #55606c;
+  border-radius: 4px;
+  padding: .45em .9em;
+  cursor: pointer;
+}
+.slide-nav { display: flex; gap: 8px; position: fixed; left: 12px; bottom: 12px; }
+#counter { position: fixed; right: 12px; bottom: 12px; color: #c3cbd4; font: 14px/1.5 ui-monospace, monospace; }
+#result { color: #eef1f4; font-family: system-ui, sans-serif; text-align: center; }
+main h2 { position: absolute; top: 1.5cqw; left: 5cqw; margin: 0; font: 400 3.25cqw/1.25 "Kaiti SC", KaiTi, serif; }
+#result figure { margin: 2.5cqw 0 0; }
+#result :is(canvas, svg) { display: block; width: 40cqw; height: 40cqw; margin: auto; outline: 2px solid #c3cbd4; }
+#result figcaption { margin-top: 1.15cqw; font-size: 1.8cqw; color: #c3cbd4; }
+.code-slide, .function-slide { display: grid; grid-template-columns: 1fr 1fr; align-items: center; color: #eef1f4; font-family: system-ui, sans-serif; }
+.code-slide figure, .function-slide figure { width: 40cqw; margin: 0 auto; position: relative; }
+.code-slide canvas, .function-slide svg { display: block; width: 100%; aspect-ratio: 1; height: auto; border: 2px solid #c3cbd4; background: #2b1438; }
+.code-slide figcaption, .function-slide figcaption { position: absolute; width: 100%; margin-top: 1.15cqw; text-align: center; color: #c3cbd4; font-size: 1.9cqw; }
+.code-panel { width: 46cqw; }
+.code-panel h3 { margin: 0; color: #c3cbd4; font: 400 1.4cqw system-ui, sans-serif; }
+.code-panel pre { position: relative; overflow: hidden; margin: .7cqw 0; padding: 1.1cqw; border: 1px solid #55606c; border-radius: .5cqw; background: #1d2126; font: 1.28cqw/1.45 ui-monospace, monospace; height: 35.8cqw; }
+.code-panel code { position: relative; font: inherit; }
+.code-panel textarea { position: absolute; inset: 0; width: 100%; height: 100%; padding: inherit; border: 0; margin: 0; resize: none; background: transparent; color: transparent; caret-color: #eef1f4; font: inherit; white-space: pre; cursor: text; user-select: text; -webkit-user-select: text; }
+.code-panel textarea:focus { outline: none; }
+.code-panel textarea::selection { background: #84d6df55; }
+.hljs-type, .hljs-keyword { color: #cdabff; }
+.hljs-built_in { color: #84d6df; }
+.hljs-number { color: #ffb093; }
+.code-panel output { display: block; max-height: 4cqw; overflow: auto; white-space: pre-wrap; font: 1cqw monospace; color: #ffbf81; }
+
+#repeat .code-panel pre { height: 27cqw; }
+#repeat figcaption { font-size: 1.75cqw; }
+.grid figure::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(to right, #c3cbd480 1px, transparent 1px),
+              linear-gradient(to top, #c3cbd480 1px, transparent 1px);
+  background-size: calc(100% / 3) calc(100% / 3);
+}
+.cue::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(1.1cqw + var(--row) * 1lh - var(--scroll-y, 0px));
+  height: calc(var(--rows, 1) * 1lh);
+  background: #84d6df26;
+  border-left: 3px solid #84d6df;
+}
+.fraction-demo { font-size: 1.5cqw; }
+.fraction-demo p { margin: 1cqw 0 .55cqw; }
+.fraction-demo table { width: 100%; border-collapse: collapse; text-align: center; font: 1.35cqw/1.65 ui-monospace, monospace; }
+.fraction-demo th { text-align: left; font-weight: 400; }
+.fraction-demo tr:first-child { color: #c3cbd4; border-bottom: 1px solid #55606c; }
+.fraction-demo tr:last-child { color: #84d6df; }
+.fraction-demo td:nth-child(even) { background: #84d6df12; }
+
+#cells .code-panel pre { height: 32.2cqw; }
+#cells figcaption { font-size: 1.65cqw; }
+.cell-labels { display: none; }
+.grid .cell-labels {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  color: #84d6df;
+  font: 1.35cqw/1.8 ui-monospace, monospace;
+  text-align: center;
+}
+.cell-note { margin-top: .9cqw; font-size: 1.45cqw; line-height: 1.65; min-height: 3.3em; }
+.cell-note p { margin: 0; }
+.cell-note p + p { color: #84d6df; }
+
+.function-slide.interactive svg { cursor: ew-resize; touch-action: none; }
+.function-controls { width: 44cqw; font: 1.85cqw/1.55 system-ui, sans-serif; }
+.function-controls p { margin: 0; }
+.function-controls output { display: block; margin: 1.5cqw 0 .6cqw; color: #84d6df; font: 2.6cqw/1.5 ui-monospace, monospace; }
+.function-controls input { display: block; width: 100%; margin: 0; accent-color: #c4eb7d; cursor: ew-resize; }
+.ticks { display: flex; justify-content: space-between; font: 1.3cqw/1.8 ui-monospace, monospace; color: #c3cbd4; }
+.row-sample { display: flex; position: relative; margin: .8cqw 0 1.5cqw; background: #2b1438; border: 1px solid #c3cbd4; }
+.row-sample i { flex: 1; aspect-ratio: 1; background: radial-gradient(circle closest-side, #ff7d59 49.5%, transparent 50.5%); }
+.row-sample i + i { border-left: 1px solid #c3cbd480; }
+.row-sample b { position: absolute; inset-block: 0; width: 2px; transform: translateX(-50%); background: #84d6df; }
+
+.signature { width: 44cqw; }
+.signature h3 { margin: 0; color: #c4eb7d; font: 700 2.7cqw ui-monospace, monospace; }
+.signature p { margin: 1.1cqw 0; font: 1.85cqw/1.6 system-ui, sans-serif; }
+.signature .equation {
+  width: fit-content;
+  margin-block: .65cqw 1.2cqw;
+  padding: .45cqw .7cqw;
+  background: #202624;
+  border: 1px solid #39433d;
+  border-radius: .45cqw;
+  color: #c3cbd4;
+  font: 1.45cqw/1.5 ui-monospace, monospace;
+}
+.function-slide:not(.interactive) :is(.guides, .sample) { display: none; }
+#floor .row-sample i { text-align: center; font: 1.55cqw/2 ui-monospace, monospace; }
+#floor .row-sample i.active { background-color: #84d6df26; outline: 2px solid #84d6df; outline-offset: -2px; color: #84d6df; }
+.interval { min-height: 3.1em; }
+
+#waves figcaption { font-size: 1.65cqw; }
+#waves pre { height: 34cqw; font-size: 1.16cqw; line-height: 1.28; }
+#waves .cell-note { font-size: 1.4cqw; }
+
+.embedded :is(.slide-nav, #counter, #fullscreen) { display: none; }
+.embedded main:has(:is(#result, #recap):not([hidden])) { cursor: auto; }
+html:lang(en) header p { font-size: 3.5cqw; }
+html:lang(en) h1 { font: 650 5.4cqw/1.05 system-ui, sans-serif; letter-spacing: -.045em; }
+html:lang(en) main h2 { font: 600 2.9cqw/1.25 system-ui, sans-serif; }
+html:lang(en) section:not(#result) figcaption { font-size: 1.48cqw; }
+html:lang(en) .cell-note { font-size: 1.33cqw; }
+.code-panel { padding-top: 3.5cqw; }
+.code-panel button { font-size: 1.55cqw; }

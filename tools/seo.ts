@@ -5,7 +5,7 @@ type Metadata = { title: string; description: string };
 type Page = { zh: Metadata; en?: Metadata };
 
 const pages: Record<string, Page> = {
-  '/experiments/ink-wash/': {
+  '/experiments/01/': {
     en: {
       title: 'I painted an ink landscape with code and brought it into five design apps',
       description: 'See how Gavin brought a live WebGL ink wash painting into Figma, After Effects, Framer, Rive, and Blender, and which controls stayed editable in each app.',
@@ -25,7 +25,7 @@ const pages: Record<string, Page> = {
       description: 'Learn GLSL from scratch with Gavin. Explore interactive shader tutorials, edit code in your browser, and turn pixels into gradients, shapes, and animations.',
     },
   },
-  '/lessons/01-what-is-a-shader/': {
+  '/lessons/01/': {
     zh: {
       title: '什么是 Shader？着色器的工作原理',
       description: '从顶点到像素，看看 GPU 如何用着色器画出图像。了解设计软件中常见的 Shader 效果，再试试跟随鼠标的水波纹。',
@@ -35,7 +35,7 @@ const pages: Record<string, Page> = {
       description: 'See how shaders work on the GPU as a shape goes from vertices to pixels. Explore shaders in design tools and try a ripple that follows your pointer.',
     },
   },
-  '/lessons/02-coordinates-and-color/': {
+  '/lessons/02/': {
     zh: {
       title: 'GLSL 坐标系与颜色渐变',
       description: '用 GLSL 制作第一个颜色渐变。把像素坐标归一化到 0 到 1 之间，再将横纵坐标映射到不同的颜色通道，观察渐变如何变化。',
@@ -45,7 +45,7 @@ const pages: Record<string, Page> = {
       description: 'Create a color gradient in a GLSL fragment shader. Normalize pixel coordinates to a range from 0 to 1, then map the x and y values to color channels.',
     },
   },
-  '/lessons/03-draw-a-circle/': {
+  '/lessons/03/': {
     zh: {
       title: '如何用 GLSL 画圆',
       description: '用 GLSL 的 length() 计算像素到圆心的距离，用 step() 判断像素在圆内还是圆外，再用 mix() 给圆和背景上色。',
@@ -55,7 +55,7 @@ const pages: Record<string, Page> = {
       description: 'Draw a circle in GLSL. Use length() to measure distance from the center, step() to find the edge, and mix() to color the circle and background.',
     },
   },
-  '/lessons/04-radial-gradients-and-feathering/': {
+  '/lessons/04/': {
     zh: {
       title: 'GLSL 径向渐变与边缘羽化',
       description: '用 GLSL 给圆加上径向渐变。用 clamp() 控制渐变范围，用 smoothstep() 羽化边缘，再把两种效果组合起来。',
@@ -65,7 +65,7 @@ const pages: Record<string, Page> = {
       description: 'Draw a radial gradient in GLSL with clamp(), then use smoothstep() to feather the edge of a circle. See how the two effects work together.',
     },
   },
-  '/lessons/05-animation-and-interaction/': {
+  '/lessons/05/': {
     zh: {
       title: 'GLSL 动画与鼠标交互',
       description: '用 uniform 把时间和鼠标位置传给着色器，让圆跟随鼠标移动。观察 sin() 和 cos() 的周期变化，再让圆有节奏地缩放。',
@@ -75,7 +75,17 @@ const pages: Record<string, Page> = {
       description: 'Animate a circle in GLSL with time and mouse uniforms. Explore how sin() and cos() repeat, then make the circle pulse and follow your cursor.',
     },
   },
-  '/lessons/playground/': {
+  '/lessons/06/': {
+    zh: {
+      title: '用 GLSL 绘制波浪点阵',
+      description: '用 fract() 重复绘制圆形，用 floor() 获取格子坐标，再用 sin() 和时间控制圆点的半径，做出沿对角线移动的波浪。',
+    },
+    en: {
+      title: 'Animated Dot Patterns in GLSL',
+      description: 'Tile a circle with fract(), identify each cell with floor(), and animate the radii with sin() to send a wave across a grid of dots.',
+    },
+  },
+  '/playground/': {
     zh: {
       title: '在线 GLSL 着色器编辑器 · Shader Playground',
       description: '在浏览器里编写和运行 GLSL 片元着色器。从课程示例或网格渐变实验开始，在右侧修改代码，在左侧查看运行结果。',
@@ -104,7 +114,7 @@ export function addSeo(html: string, path: string) {
 
   const home = origin + (lang === 'en' ? '/en/' : '/');
   const url = origin + path;
-  const playground = key === '/lessons/playground/';
+  const playground = key === '/playground/';
   const lesson = key !== '/' && !playground;
   const name = key.startsWith('/experiments/') ? pageTitle : lesson ? html.match(/<h1>([^<]+)<\/h1>/)?.[1] : playground ? 'Shader Playground' : course[lang];
   if (!name) throw new Error('Missing lesson heading for ' + path);

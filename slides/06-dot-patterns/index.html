@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波浪点阵 · 给设计师的 Shader 课程 06</title>
+  <link rel="stylesheet" href="./src/cover.css">
+  <script defer src="../shared/shader-program.js"></script>
+  <script defer src="./runtime/presentation.js"></script>
+</head>
+<body>
+  <main>
+    <section id="cover" aria-label="第六集封面">
+      <header>
+        <p><span class="episode">06</span><span>给设计师的<br>Shader 课程</span></p>
+        <h1>波浪点阵<span lang="en">Dot Patterns</span></h1>
+      </header>
+      <svg viewBox="0 0 15 15" role="img" aria-label="奶油色背景上，大小渐变的靛蓝色圆点形成斜向波浪"></svg>
+    </section>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">最终效果</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="由 15 行、15 列靛蓝色圆点组成的波浪点阵"></canvas>
+        <figcaption>圆点的位置不变，大小依次变化，波浪就向右上方移动。</figcaption>
+      </figure>
+    </section>
+    <section id="recap" class="code-slide" hidden aria-labelledby="recap-title">
+      <h2 id="recap-title">回顾第三课：画一个圆</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="深紫色背景上的珊瑚色圆形"></canvas>
+        <figcaption>到圆心的距离小于半径，就涂上珊瑚色。</figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="circle-source">片元着色器</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="circle-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">运行 Shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+    <section id="repeat" class="code-slide" hidden aria-labelledby="repeat-title">
+      <h2 id="repeat-title">用 fract() 把一个圆变成 3 × 3 点阵</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="从一个圆到九个圆的着色器预览"></canvas>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="repeat-source">片元着色器</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="repeat-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">运行 Shader</button>
+        <output role="status"></output>
+        <div class="fraction-demo">
+          <p>fract(x) 取小数部分，遇到整数就回到 0。</p>
+          <table aria-label="输入与小数部分">
+            <tr><th scope="row">x</th><td>0.5</td><td>1.0</td><td>1.5</td><td>2.0</td><td>2.5</td></tr>
+            <tr><th scope="row">fract(x)</th><td>0.5</td><td>0.0</td><td>0.5</td><td>0.0</td><td>0.5</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="fraction" class="function-slide" hidden aria-labelledby="fraction-title">
+      <h2 id="fraction-title">用 fract() 取小数部分</h2>
+      <figure>
+        <svg viewBox="0 0 420 420" role="img" aria-label="横轴为 x，纵轴为 fract(x)。每到整数，函数值从接近 1 回到 0。">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M48 342H398l-9 -5m9 5l-9 5 M48 342V60l-5 9m5 -9l5 9"/>
+            <path stroke-dasharray="4 6" opacity=".55" d="M48 102H372V342 M48 222H372 M156 102V342 M264 102V342"/>
+          </g>
+          <g fill="#eef1f4" font-size="16" font-family="ui-monospace, monospace" text-anchor="middle">
+            <text x="76" y="42">fract(x)</text><text x="398" y="367">x</text>
+            <text x="26" y="107">1</text><text x="24" y="227">0.5</text>
+            <text x="48" y="367">0</text><text x="156" y="367">1</text>
+            <text x="264" y="367">2</text><text x="372" y="367">3</text>
+          </g>
+          <g stroke="#c4eb7d" stroke-width="3.5" fill="#2b1438">
+            <path d="M48 342L156 102 M156 342L264 102 M264 342L372 102"/>
+            <circle cx="156" cy="102" r="5"/><circle cx="264" cy="102" r="5"/><circle cx="372" cy="102" r="5"/>
+            <g fill="#c4eb7d" stroke="none">
+              <circle cx="48" cy="342" r="5"/><circle cx="156" cy="342" r="5"/>
+              <circle cx="264" cy="342" r="5"/><circle cx="372" cy="342" r="5"/>
+            </g>
+          </g>
+          <path class="guides" fill="none" stroke="#84d6df" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle class="sample" r="7" fill="#ff7d59" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <figcaption>每到一个整数，函数值就回到 0。</figcaption>
+      </figure>
+      <div class="signature">
+        <h3>fract(x)</h3>
+        <p class="equation">y = x − floor(x)</p>
+        <p>输入一个数 x，减去向下取整的结果，就得到它的小数部分。返回值大于等于 0，小于 1。</p>
+        <p>输入二维坐标时，横、纵坐标分别取小数部分。</p>
+      </div>
+      <div class="function-controls" hidden>
+        <p>拖动滑块，观察横坐标在每一格里如何变化。</p>
+        <output for="fraction-x"></output>
+        <input id="fraction-x" aria-label="横坐标 x" type="range" min="0" max="3" step="0.01" value="1.5">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+        <div class="row-sample" aria-label="点阵中的一行，竖线标出当前横坐标">
+          <i></i><i></i><i></i><b></b>
+        </div>
+        <p>横坐标为 0.5、1.5、2.5 时，小数部分都是 0.5，正好对应三个圆心。</p>
+      </div>
+    </section>
+    <section id="cells" class="code-slide" hidden aria-labelledby="cells-title">
+      <h2 id="cells-title">用 floor() 获取格子坐标，改变圆的大小</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="以左下角为原点的九宫格圆形预览"></canvas>
+        <div class="cell-labels" aria-hidden="true"></div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="cells-source">片元着色器</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="cells-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">运行 Shader</button>
+        <output role="status"></output>
+        <div class="cell-note" aria-live="polite">
+          <p></p>
+          <p></p>
+        </div>
+      </div>
+    </section>
+    <section id="floor" class="function-slide" hidden aria-labelledby="floor-title">
+      <h2 id="floor-title">用 floor() 向下取整</h2>
+      <figure>
+        <svg viewBox="0 0 420 420" role="img" aria-label="横轴为 x，纵轴为 floor(x)。每到下一个整数，函数值增加 1。">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M48 342H398l-9 -5m9 5l-9 5 M48 342V60l-5 9m5 -9l5 9"/>
+            <path stroke-dasharray="4 6" opacity=".55" d="M48 102H372V342 M48 182H372 M48 262H372 M156 102V342 M264 102V342"/>
+          </g>
+          <g fill="#eef1f4" font-size="16" font-family="ui-monospace, monospace" text-anchor="middle">
+            <text x="76" y="42">floor(x)</text><text x="398" y="367">x</text>
+            <text x="26" y="107">3</text><text x="26" y="187">2</text><text x="26" y="267">1</text>
+            <text x="48" y="367">0</text><text x="156" y="367">1</text>
+            <text x="264" y="367">2</text><text x="372" y="367">3</text>
+          </g>
+          <g stroke="#c4eb7d" stroke-width="3.5" fill="#2b1438">
+            <path d="M48 342H156 M156 262H264 M264 182H372"/>
+            <circle cx="156" cy="342" r="5"/><circle cx="264" cy="262" r="5"/><circle cx="372" cy="182" r="5"/>
+            <g fill="#c4eb7d" stroke="none">
+              <circle cx="48" cy="342" r="5"/><circle cx="156" cy="262" r="5"/>
+              <circle cx="264" cy="182" r="5"/><circle cx="372" cy="102" r="5"/>
+            </g>
+          </g>
+          <path class="guides" fill="none" stroke="#84d6df" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle class="sample" r="7" fill="#ff7d59" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <figcaption>每跨过一个整数，阶梯就上升一级。</figcaption>
+      </figure>
+      <div class="signature">
+        <h3>floor(x)</h3>
+        <p class="equation">y ≤ x &lt; y + 1，y 为整数</p>
+        <p>输入一个数 x，返回不大于它的最大整数。比如 1.8 向下取整得到 1，−0.2 向下取整得到 −1。</p>
+        <p>输入二维坐标时，横、纵坐标分别向下取整。</p>
+      </div>
+      <div class="function-controls" hidden>
+        <p>拖动滑块，观察横坐标和列号的关系。</p>
+        <output for="floor-x"></output>
+        <input id="floor-x" aria-label="横坐标 x" type="range" min="0" max="3" step="0.01" value="1.5">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+        <div class="row-sample" aria-label="点阵中的一行，竖线标出当前横坐标">
+          <i>0</i><i>1</i><i>2</i><b></b>
+        </div>
+        <p class="interval"></p>
+      </div>
+    </section>
+    <section id="waves" class="code-slide" hidden aria-labelledby="waves-title">
+      <h2 id="waves-title">用格子坐标和 sin() 让圆点形成波浪</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="由格子坐标控制半径的波浪点阵"></canvas>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="waves-source">片元着色器</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="waves-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">运行 Shader</button>
+        <output role="status"></output>
+        <div class="cell-note" aria-live="polite">
+          <p></p>
+          <p></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="幻灯片导航">
+    <button id="previous" hidden>← 上一页</button>
+    <button id="next">下一页 →</button>
+  </nav>
+  <span id="counter" hidden></span>
+  <button id="fullscreen" hidden>全屏</button>
+</body>
+</html>

@@ -40,6 +40,11 @@
       "label": "Lesson 05",
       "title": "Animation and Interaction",
       "summary": "Make a circle follow the pointer and pulse with time."
+    },
+    "06": {
+      "label": "Lesson 06",
+      "title": "Dot Patterns",
+      "summary": "Repeat a circle in a grid and vary the radii to create a traveling wave."
     }
   }
 }

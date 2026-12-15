@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dot Patterns · Shader for Designers 06</title>
+  <link rel="stylesheet" href="../src/cover.css">
+  <script defer src="../../shared/shader-program.js"></script>
+  <script defer src="../runtime/presentation.js"></script>
+</head>
+<body>
+  <main>
+    <section id="cover" aria-label="Lesson 6 cover">
+      <header>
+        <p><span class="episode">06</span><span>Shader for<br>Designers</span></p>
+        <h1>Dot Patterns</h1>
+      </header>
+      <svg viewBox="0 0 15 15" role="img" aria-label="Indigo dots of varying sizes form diagonal waves on cream"></svg>
+    </section>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">The finished effect</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="A wave of indigo dots on a 15 × 15 grid"></canvas>
+        <figcaption>The dots stay in place. As their sizes change in sequence, the wave travels up and to the right.</figcaption>
+      </figure>
+    </section>
+    <section id="recap" class="code-slide" hidden aria-labelledby="recap-title">
+      <h2 id="recap-title">Lesson 3 review: Draw a circle</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="Coral circle on dark purple"></canvas>
+        <figcaption>Color pixels inside the radius coral.</figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="circle-source">Fragment shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="circle-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+    <section id="repeat" class="code-slide" hidden aria-labelledby="repeat-title">
+      <h2 id="repeat-title">Use fract() to turn one circle into a 3 × 3 grid</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="Shader preview from one circle to nine"></canvas>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="repeat-source">Fragment shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="repeat-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+        <div class="fraction-demo">
+          <p>fract(x) resets to 0 at each integer.</p>
+          <table aria-label="Inputs and fractional parts">
+            <tr><th scope="row">x</th><td>0.5</td><td>1.0</td><td>1.5</td><td>2.0</td><td>2.5</td></tr>
+            <tr><th scope="row">fract(x)</th><td>0.5</td><td>0.0</td><td>0.5</td><td>0.0</td><td>0.5</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="fraction" class="function-slide" hidden aria-labelledby="fraction-title">
+      <h2 id="fraction-title">Use fract() to get the fractional part</h2>
+      <figure>
+        <svg viewBox="0 0 420 420" role="img" aria-label="Graph of fract(x) against x, dropping to zero at each integer">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M48 342H398l-9 -5m9 5l-9 5 M48 342V60l-5 9m5 -9l5 9"/>
+            <path stroke-dasharray="4 6" opacity=".55" d="M48 102H372V342 M48 222H372 M156 102V342 M264 102V342"/>
+          </g>
+          <g fill="#eef1f4" font-size="16" font-family="ui-monospace, monospace" text-anchor="middle">
+            <text x="76" y="42">fract(x)</text><text x="398" y="367">x</text>
+            <text x="26" y="107">1</text><text x="24" y="227">0.5</text>
+            <text x="48" y="367">0</text><text x="156" y="367">1</text>
+            <text x="264" y="367">2</text><text x="372" y="367">3</text>
+          </g>
+          <g stroke="#c4eb7d" stroke-width="3.5" fill="#2b1438">
+            <path d="M48 342L156 102 M156 342L264 102 M264 342L372 102"/>
+            <circle cx="156" cy="102" r="5"/><circle cx="264" cy="102" r="5"/><circle cx="372" cy="102" r="5"/>
+            <g fill="#c4eb7d" stroke="none">
+              <circle cx="48" cy="342" r="5"/><circle cx="156" cy="342" r="5"/>
+              <circle cx="264" cy="342" r="5"/><circle cx="372" cy="342" r="5"/>
+            </g>
+          </g>
+          <path class="guides" fill="none" stroke="#84d6df" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle class="sample" r="7" fill="#ff7d59" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <figcaption>The value resets to 0 at each integer.</figcaption>
+      </figure>
+      <div class="signature">
+        <h3>fract(x)</h3>
+        <p class="equation">y = x − floor(x)</p>
+        <p>Subtract the rounded-down value from x to get its fractional part. The result is at least 0 and less than 1.</p>
+        <p>For a 2D coordinate, take the fractional part of each component.</p>
+      </div>
+      <div class="function-controls" hidden>
+        <p>Drag the slider to see how x changes within each cell.</p>
+        <output for="fraction-x"></output>
+        <input id="fraction-x" aria-label="Horizontal coordinate x" type="range" min="0" max="3" step="0.01" value="1.5">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+        <div class="row-sample" aria-label="A vertical line marks x in a row of cells">
+          <i></i><i></i><i></i><b></b>
+        </div>
+        <p>At 0.5, 1.5 and 2.5, the fractional part is 0.5. These are the centers of the three circles.</p>
+      </div>
+    </section>
+    <section id="cells" class="code-slide" hidden aria-labelledby="cells-title">
+      <h2 id="cells-title">Use floor() to find each cell and vary the radius</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="Nine circles with the origin at the bottom left"></canvas>
+        <div class="cell-labels" aria-hidden="true"></div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="cells-source">Fragment shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="cells-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+        <div class="cell-note" aria-live="polite">
+          <p></p>
+          <p></p>
+        </div>
+      </div>
+    </section>
+    <section id="floor" class="function-slide" hidden aria-labelledby="floor-title">
+      <h2 id="floor-title">Use floor() to round down</h2>
+      <figure>
+        <svg viewBox="0 0 420 420" role="img" aria-label="Graph of floor(x) against x, increasing by one at each integer">
+          <g fill="none" stroke="#a7a2af" stroke-width="1.5">
+            <path d="M48 342H398l-9 -5m9 5l-9 5 M48 342V60l-5 9m5 -9l5 9"/>
+            <path stroke-dasharray="4 6" opacity=".55" d="M48 102H372V342 M48 182H372 M48 262H372 M156 102V342 M264 102V342"/>
+          </g>
+          <g fill="#eef1f4" font-size="16" font-family="ui-monospace, monospace" text-anchor="middle">
+            <text x="76" y="42">floor(x)</text><text x="398" y="367">x</text>
+            <text x="26" y="107">3</text><text x="26" y="187">2</text><text x="26" y="267">1</text>
+            <text x="48" y="367">0</text><text x="156" y="367">1</text>
+            <text x="264" y="367">2</text><text x="372" y="367">3</text>
+          </g>
+          <g stroke="#c4eb7d" stroke-width="3.5" fill="#2b1438">
+            <path d="M48 342H156 M156 262H264 M264 182H372"/>
+            <circle cx="156" cy="342" r="5"/><circle cx="264" cy="262" r="5"/><circle cx="372" cy="182" r="5"/>
+            <g fill="#c4eb7d" stroke="none">
+              <circle cx="48" cy="342" r="5"/><circle cx="156" cy="262" r="5"/>
+              <circle cx="264" cy="182" r="5"/><circle cx="372" cy="102" r="5"/>
+            </g>
+          </g>
+          <path class="guides" fill="none" stroke="#84d6df" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle class="sample" r="7" fill="#ff7d59" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <figcaption>Each integer takes us up one step.</figcaption>
+      </figure>
+      <div class="signature">
+        <h3>floor(x)</h3>
+        <p class="equation">y ≤ x &lt; y + 1, where y is an integer</p>
+        <p>Return the largest integer less than or equal to x. For example, 1.8 rounds down to 1 and −0.2 rounds down to −1.</p>
+        <p>For a 2D coordinate, round down each component.</p>
+      </div>
+      <div class="function-controls" hidden>
+        <p>Drag the slider to see which column contains x.</p>
+        <output for="floor-x"></output>
+        <input id="floor-x" aria-label="Horizontal coordinate x" type="range" min="0" max="3" step="0.01" value="1.5">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+        <div class="row-sample" aria-label="A vertical line marks x in a row of cells">
+          <i>0</i><i>1</i><i>2</i><b></b>
+        </div>
+        <p class="interval"></p>
+      </div>
+    </section>
+    <section id="waves" class="code-slide" hidden aria-labelledby="waves-title">
+      <h2 id="waves-title">Make a wave with cell coordinates and sin()</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="A wave of dots with radii based on cell coordinates"></canvas>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="waves-source">Fragment shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="waves-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+        <div class="cell-note" aria-live="polite">
+          <p></p>
+          <p></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="Slide navigation">
+    <button id="previous" hidden>← Previous</button>
+    <button id="next">Next →</button>
+  </nav>
+  <span id="counter" hidden></span>
+  <button id="fullscreen" hidden>Fullscreen</button>
+</body>
+</html>

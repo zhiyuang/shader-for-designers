@@ -1,6 +1,6 @@
 declare const CourseBook: typeof import('./book.ts');
 
-// The book loops silently; the five shelf entries provide lesson navigation.
+// The book loops silently; the shelf entries provide lesson navigation.
 (() => {
   const stage = document.querySelector<HTMLElement>('.folio-stage');
   const entries = [...document.querySelectorAll('.shelf .entry')];

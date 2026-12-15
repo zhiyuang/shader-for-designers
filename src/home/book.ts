@@ -103,7 +103,7 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
   const boards: { i: number; hinge: T.Group; offset: number }[] = [];
   const stock = new T.MeshStandardMaterial({ color: paper, roughness: 1 });
   let depth = 0;
-  // Five spreads use two covers and four double-sided leaves. The first
+  // Adjacent spreads share a double-sided leaf. The first
   // left-hand page and last right-hand page are printed on the inside covers.
   for (let i = -1; i <= last; i++) {
     const cover = i === -1 || i === last;
@@ -176,7 +176,7 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
     running = false,
     elapsed = 0,
     previous: number | null = null;
-  // Hold the cover, open, leaf through all five spreads, then close for the loop.
+  // Hold the cover, open, leaf through all spreads, then close for the loop.
   const hold = 1450,
     opening = 620,
     closing = 540,

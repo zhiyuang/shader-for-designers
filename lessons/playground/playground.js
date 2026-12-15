@@ -82,8 +82,8 @@ function labels() {
   el("choices").replaceChildren(...groups);
   el("read").hidden = Boolean(preset.experiment);
   if (preset.experiment) el("read").removeAttribute("href");
-  else if (location.pathname.startsWith("/en/lessons/") || (!en && location.protocol !== "file:")) {
-    el("read").href = "../" + preset.folder + "/";
+  else if (/^\/(?:en\/)?playground\//.test(location.pathname)) {
+    el("read").href = "../lessons/" + preset.folder.slice(0,2) + "/";
   } else {
     el("read").href = en ? "../../" + preset.folder + "/en/index.html" : "../" + preset.folder + "/index.html";
   }

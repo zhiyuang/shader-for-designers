@@ -30,6 +30,12 @@ const presets = [
     "source": "#version 300 es\nprecision highp float;\n\nuniform vec2 uResolution;\nuniform vec2 uMouse;\nuniform float uTime;\nout vec4 outColor;\n\nvoid main() {\n  vec2 center = uMouse;\n  vec2 offset = gl_FragCoord.xy - center * uResolution;\n  float d = length(offset / uResolution.y);\n  float radius = 0.42 + 0.05 * sin(uTime);\n  float feather = 0.15;\n\n  vec3 gold = vec3(1.0, 0.90, 0.62);\n  vec3 coral = vec3(1.0, 0.46, 0.34);\n  vec3 plum = vec3(0.17, 0.08, 0.22);\n\n  float t = clamp(d / radius, 0.0, 1.0);\n  vec3 disk = mix(gold, coral, t);\n\n  float edge = smoothstep(radius - feather, radius, d);\n  outColor = vec4(mix(disk, plum, edge), 1.0);\n}"
   },
   {
+    "folder": "06-dot-patterns",
+    "zh": "波浪点阵",
+    "en": "Dot Patterns",
+    "source": "#version 300 es\nprecision highp float;\n\nuniform vec2 uResolution;\nout vec4 outColor;\nuniform float uTime;\n\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / uResolution;\n  float count = 15.0;\n  vec2 grid = uv * count;\n  vec2 id = floor(grid);\n  vec2 cell = fract(grid);\n\n  float phase = id.x * 0.70 + id.y * 0.42;\n  float wave = sin(phase - 6.2831853 * uTime / 4.0);\n  float radius = 0.22 + 0.13 * wave;\n  float d = length(cell - 0.5);\n  float px = 0.5 * count / uResolution.y;\n  float mask = smoothstep(radius - px, radius + px, d);\n  vec3 paper = vec3(0.97, 0.88, 0.65);\n  vec3 dark = vec3(0.16, 0.15, 0.48);\n  vec3 light = vec3(0.31, 0.28, 0.69);\n  vec3 ink = mix(dark, light, radius / 0.35);\n  outColor = vec4(mix(ink, paper, mask), 1.0);\n}"
+  },
+  {
     experiment: "mesh-gradient",
     en: "Mesh Gradient",
     zh: "网格渐变",

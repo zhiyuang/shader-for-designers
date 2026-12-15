@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>波浪点阵 · Shader for Designers</title>
+    <link rel="icon" href="../../assets/brand/reader.svg">
+    <link rel="stylesheet" href="article.css">
+    <script defer src="../../assets/scripts/course-language.js"></script>
+    <script defer src="../../assets/scripts/course-analytics.js"></script>
+    <script defer src="../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="课程导航">
+        <span class="brand">
+          <a class="home-icon" href="../../index.html" aria-label="课程首页"><img width="26" height="26" src="../../assets/brand/reader.svg" alt=""></a>
+          <span>给设计师的 Shader 课程</span>
+        </span>
+        <a class="playground-nav" target="_blank" rel="noopener" href="../playground/index.html?lesson=06">动手试一试</a>
+        <details class="picker">
+          <summary>第 06 课<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../01-what-is-a-shader/index.html"><small>01</small>什么是 Shader？</a>
+            <a href="../02-coordinates-and-color/index.html"><small>02</small>坐标和颜色</a>
+            <a href="../03-draw-a-circle/index.html"><small>03</small>Shader 画圆</a>
+            <a href="../04-radial-gradients-and-feathering/index.html"><small>04</small>径向渐变与羽化</a>
+            <a href="../05-animation-and-interaction/index.html"><small>05</small>动效和交互</a>
+            <a href="../06-dot-patterns/index.html" aria-current="page"><small>06</small>波浪点阵</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="en/" hreflang="en" aria-label="Switch to English">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="en">EN</span>
+        </a>
+        <a class="github-link" target="_blank" rel="noopener" href="https://github.com/zhiyuang/shader-for-designers" aria-label="在 GitHub 上查看课程源码" title="在 GitHub 上查看课程源码"><img src="../../assets/brand/github.svg" width="18" height="18" alt=""></a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">给设计师的 Shader 课程 · 第 06 课</p>
+            <h1>波浪点阵</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../../slides/01-what-is-a-shader/assets/presenter.png" width="18" height="18" alt="">盖文</span>
+              <a href="../../slides/06-dot-patterns/index.html">打开完整课件</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>本课目录 <span>7 个小节</span></summary>
+          <nav aria-label="本课目录">
+            <ol>
+              <li><a href="#section-1"><span>01</span>最终效果</a></li>
+              <li><a href="#section-2"><span>02</span>回顾第三课：画一个圆</a></li>
+              <li><a href="#section-3"><span>03</span>用 fract() 把一个圆变成 3 × 3 点阵</a></li>
+              <li><a href="#section-4"><span>04</span>用 fract() 取小数部分</a></li>
+              <li><a href="#section-5"><span>05</span>用 floor() 获取格子坐标，改变圆的大小</a></li>
+              <li><a href="#section-6"><span>06</span>用 floor() 向下取整</a></li>
+              <li><a href="#section-7"><span>07</span>用格子坐标和 sin() 让圆点形成波浪</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>最终效果</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="最终效果" src="../../slides/06-dot-patterns/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>大家好，上节课我们用 <code>sin()</code> 让一个圆慢慢变大、变小。今天我们多画一些圆，一共画 225 个，看看会有什么效果。</p>
+        <p><strong>大家看一下，这些圆点在往哪个方向移动？</strong> 看起来好像有一排一排的波浪在往右上方走。你可以盯着其中一个圆点看一会儿，它的圆心其实一直在原来的位置。只是<strong>每个圆点变大、变小的时间错开了一点</strong>，连起来看，就有了波浪的感觉。</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>回顾第三课：画一个圆</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="回顾第三课：画一个圆" src="../../slides/06-dot-patterns/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>我们先回到第三课画的这个圆。用 <code>gl_FragCoord.xy</code> 除以 <code>uResolution</code>，得到 <code>uv</code>。横纵坐标都是从 0 到 1，所以画面正中间的坐标就是 <code>(0.5, 0.5)</code>。我们把圆心放在这里，半径设为 <code>0.25</code>。</p>
+        <p>接下来，用 <code>length(uv - center)</code> 算出当前像素到圆心的距离。如果这个距离小于半径，我们就把它涂成珊瑚色，其他地方涂成深紫色。</p>
+        <p><strong>那用这几行代码，怎么画出九个圆呢？</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>用 fract() 把一个圆变成 3 × 3 点阵</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 fract() 把一个圆变成 3 × 3 点阵" src="../../slides/06-dot-patterns/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>我们点一下课件的空白处。这里只加了一行代码，<code>uv = uv * 3.0;</code>。现在横纵坐标都从 0 到 3 了。圆心还是 <code>(0.5, 0.5)</code>，所以这个圆就跑到了左下角的格子里。</p>
+        <p>再点一下，加上 <code>uv = fract(uv);</code>，九个圆就都出来了。我们看最下面这一排，三个圆心的横坐标分别是 <code>0.5</code>、<code>1.5</code> 和 <code>2.5</code>。如果只看小数部分，它们就都是 <code>0.5</code>。</p>
+        <p>纵坐标也是一样。这样一来，<strong>每个格子都有了自己的一套坐标</strong>，每一格正中间的坐标都是 <code>(0.5, 0.5)</code>。所以刚才画一个圆的代码，在每个格子里都能画出一个圆。</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>用 fract() 取小数部分</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 fract() 取小数部分" src="../../slides/06-dot-patterns/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>我们单独来看一下 <code>fract()</code> 这个函数。输入一个数，用这个数减去它向下取整的结果，就得到了小数部分。比如 <code>fract(1.8)</code>，就是用 <code>1.8</code> 减去 <code>1.0</code>，得到 <code>0.8</code>。</p>
+        <p>点一下，调出滑块。我们慢慢地从 <code>0.99</code> 拖到 <code>1.00</code>。<strong>到 1 的时候，函数值变成多少了？</strong> 一下子又回到了 0。继续往右拖，到 2 的时候，又回到了 0。</p>
+        <p>所以左边这条线看起来就像锯齿一样。对应到刚才的点阵，每进入一个新的格子，横坐标就从这个格子的左边重新开始算。如果传进去的是一个 <code>vec2</code>，<code>fract()</code> 就会对横纵坐标分别取小数部分。</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>用 floor() 获取格子坐标，改变圆的大小</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 floor() 获取格子坐标，改变圆的大小" src="../../slides/06-dot-patterns/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>现在九个圆的大小都一样。<strong>如果我只想把其中一个圆变大，怎么知道它在哪一格呢？</strong></p>
+        <p>刚才我们取了小数部分，这次在取小数之前，先用 <code>floor(uv)</code> 把整数部分保留下来。比如一个点的坐标是 <code>(2.4, 1.7)</code>，用 <code>floor(uv)</code> 得到 <code>(2, 1)</code>，用 <code>fract(uv)</code> 得到 <code>(0.4, 0.7)</code>。前一个告诉我们<strong>这是哪一格</strong>，后一个告诉我们<strong>这个点在格子里的什么位置</strong>。</p>
+        <p>点一下，我们先用列号 <code>id.x</code> 来控制半径。从左往右，半径分别是 <code>0.10</code>、<code>0.14</code> 和 <code>0.18</code>。你会发现，同一列的圆还是一样大。</p>
+        <p>再点一下。因为每行有三个格子，所以用行号乘以 3，再加上列号，也就是 <code>n = id.x + 3.0 * id.y</code>，就可以给这九个格子从 0 到 8 编个号。比如刚才的 <code>(2, 1)</code>，编号就是 5，半径就是 <code>0.10 + 0.04 * 5.0</code>，也就是 <code>0.30</code>。</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>用 floor() 向下取整</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 floor() 向下取整" src="../../slides/06-dot-patterns/index.html?embed=1#slide-6"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>我们再来看一下，为什么在同一个格子里，列号一直不变。<code>floor()</code> 返回的是小于等于输入值的最大整数。比如 <code>floor(1.8)</code> 得到的是 <code>1.0</code>。如果输入的是负数，也要往下取，所以 <code>floor(-0.2)</code> 得到的是 <code>-1.0</code>。</p>
+        <p>点一下，把滑块从 <code>1.00</code> 拖到 <code>1.99</code>。你看，竖线一直在往右走，亮着的却始终是第 1 列。到了 <code>2.00</code>，下一列才亮起来。对应到左边的图上，就是往上走了一级台阶。</p>
+        <p>大家可以回想一下刚才那条锯齿线。<code>fract()</code> 回到 0 的那一刻，正好就是 <code>floor()</code> 往上走一级的时候。</p>
+        <div class="slide-heading">
+          <h2 id="section-7"><span aria-hidden="true">07</span>用格子坐标和 sin() 让圆点形成波浪</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用格子坐标和 sin() 让圆点形成波浪" src="../../slides/06-dot-patterns/index.html?embed=1#slide-7"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>最后我们把每边的格子数从 3 改成 15，先画出 15 行、15 列大小一样的圆，半径都设成 <code>0.22</code>。这里用 <code>id</code> 表示格子的坐标，用 <code>cell</code> 表示格子里的位置。</p>
+        <p>点一下。我们把列号乘以 <code>0.70</code>，再传给 <code>sin()</code>。相当于每往右走一格，就沿着同一条正弦曲线往前走 0.70 弧度。用 <code>radius = 0.22 + 0.13 * wave</code> 来算半径，半径就会在 <code>0.09</code> 和 <code>0.35</code> 之间变化。</p>
+        <p>再点一下。我们把 <code>id.y * 0.42</code> 也加到相位里。这样每往上一行，起点就沿着正弦曲线往前挪了一点。你看，每一行里最大的圆都比下一行往左偏了一点，竖条纹就变成了斜条纹。</p>
+        <p><strong>那怎么让这些斜条纹动起来呢？</strong> 最后再点一下。在 <code>sin()</code> 里面，我们从相位里减去 <code>6.2831853 * uTime / 4.0</code>。每过 4 秒，相位刚好减少一整圈，画面就回到了起点。</p>
+        <p>大家可以试一下，把这里的减号改成加号，点击「运行 Shader」，波浪就反过来走了。再盯着其中一个圆点看，它的圆心还是在原来的位置。</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">继续学习</h2>
+          <div><a href="../05-animation-and-interaction/index.html"><small>第 05 课</small>动效和交互</a><a href="../04-radial-gradients-and-feathering/index.html"><small>第 04 课</small>径向渐变与羽化</a></div>
+          <a class="playground-link" href="../playground/index.html?lesson=06">在 Playground 中试试本课的 Shader &rarr;</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

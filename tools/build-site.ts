@@ -8,12 +8,20 @@ import { addSeo, origin, sitemap } from './seo.ts';
 const paths = new Set<string>();
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'site-dist';
-// The source decks live in slides/, but existing bookmarks and embeds use lesson URLs.
+// Keep descriptive source folders and stable, numbered public URLs.
+const experimentIds: Record<string, string> = { 'ink-wash': '01' };
 function publicPath(path: string) {
   return path
     .replace(/^\/slides\/(\d\d-[^/]+)\/en\//, '/en/lessons/$1/slides/')
     .replace(/^\/slides\/(\d\d-[^/]+)\//, '/lessons/$1/slides/')
-    .replace(/^\/((?:lessons|experiments)\/[^/]+)\/en\//, '/en/$1/');
+    .replace(/^\/((?:lessons|experiments)\/[^/]+)\/en\//, '/en/$1/')
+    .replace(/^\/(en\/)?lessons\/playground\//, '/$1playground/')
+    .replace(/^\/(en\/)?lessons\/(\d\d)-[^/]+\//, '/$1lessons/$2/')
+    .replace(/^\/(en\/)?experiments\/([^/]+)\//, (_, lang = '', folder) => {
+      const id = experimentIds[folder];
+      if (!id) throw new Error('Missing experiment number for ' + folder);
+      return '/' + lang + 'experiments/' + id + '/';
+    });
 }
 
 function publishHtml(file: string) {
