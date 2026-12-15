@@ -1,14 +1,20 @@
 {
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.16" },
+  "engines": {
+    "node": ">=22.16"
+  },
   "scripts": {
     "lessons": "node --experimental-strip-types tools/build-lessons.ts",
-    "build": "npm run lessons && node --experimental-strip-types tools/build-site.ts",
-    "typecheck": "tsc --noEmit"
+    "pages": "node --experimental-strip-types tools/build-pages.ts",
+    "build": "npm run pages && npm run lessons && node --experimental-strip-types tools/build-site.ts",
+    "typecheck": "tsc --noEmit --skipLibCheck false"
   },
   "devDependencies": {
     "@types/node": "22.15.21",
+    "@types/three": "0.182.0",
+    "esbuild": "0.27.3",
+    "three": "0.182.0",
     "typescript": "5.9.3"
   }
 }

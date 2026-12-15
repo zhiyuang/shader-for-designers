@@ -28,19 +28,21 @@ Open the playground from a lesson to load its example. Edit the GLSL in the code
 
 ## Run locally
 
-The finished site is checked in as static HTML, CSS, and JavaScript. From the repository root, start a local server with Python 3.
+Use Node.js 22.16 or later and Python 3. From the repository root, install dependencies, build the site, and start the local server.
 
 ```sh
+npm ci
+npm run build
 python3 -m http.server 8000
 ```
 
-Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](http://localhost:8000/en/). No package installation or API keys are needed to preview the site. Lesson 1 streams its four video clips from Cloudflare R2 at `media.shaders.work`, so playback needs an internet connection. Posters and English captions are served with the site.
+Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](http://localhost:8000/en/). No API keys are needed. Lesson 1 streams its four video clips from Cloudflare R2 at `media.shaders.work`, so playback needs an internet connection. Posters and English captions are served with the site.
 
 ## Edit the course
 
 - **Lesson articles and slides** live in `lessons/NN-slug/`, with the English edition in its `en/` directory. Edit the relevant `README.md`, then run `npm run lessons` from the repository root with Node.js 22.16 or later. Pass lesson numbers to rebuild only those lessons in both languages, e.g. `npm run lessons -- 01 03`. Rebuild all lessons after adding or renaming one to refresh navigation. Run `npm ci` before `npm run typecheck`. See the [authoring guide](AGENTS.md) for slide order, narration, and deck builds.
 - **Playground examples** live in [presets.js](lessons/playground/presets.js). Each preset keeps its GLSL and bilingual labels together.
-- **The animated homepage book** is built with Three.js. Its [source and build instructions](tools/home-book/README.md) are separate from the compiled script used by the site.
+- **Browser scripts** live in [src](src/), including the [Three.js book](src/home/book.ts). After editing TypeScript or book SVGs, run `npm run pages` to regenerate the scripts and copy the Three.js license into `assets/scripts/`. Git ignores this directory. The full build includes this step.
 - **Deployment** runs `npm run build` on Vercel and serves `site-dist/`. English lessons and the playground use the `/en/lessons/` prefix. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
 
 ---
@@ -71,9 +73,11 @@ Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](ht
 
 ### 本地预览
 
-仓库已包含可直接运行的 HTML、CSS 和 JavaScript。在仓库根目录用 Python 3 启动本地服务器即可，无需安装项目依赖或配置 API 密钥。
+使用 Node.js 22.16 或更高版本和 Python 3，在仓库根目录安装依赖、构建网站并启动本地服务器。无需配置 API 密钥。
 
 ```sh
+npm ci
+npm run build
 python3 -m http.server 8000
 ```
 
@@ -83,5 +87,5 @@ python3 -m http.server 8000
 
 - **文章和课件**放在 `lessons/NN-slug/` 下，英文版位于对应课程的 `en/` 子目录。修改相应语言的 `README.md` 后，使用 Node.js 22.16 或更高版本在仓库根目录运行 `npm run lessons`。运行 `npm run lessons -- 01 03` 可单独生成第 1、3 课的中英文页面。新增课程或修改标题后，请重新生成所有课程以更新导航。运行 `npm run typecheck` 前先执行 `npm ci`。幻灯片顺序、讲解文字和课件构建约定见[编写指南](AGENTS.md)。
 - **Playground 示例**集中在 [presets.js](lessons/playground/presets.js)，每个示例的 GLSL 代码和中英文标签放在一起。
-- **首页的翻书动画**使用 Three.js 制作。[源码和构建说明](tools/home-book/README.md)与网页实际加载的编译后脚本分开存放。
+- **浏览器脚本**放在 [src](src/)，包括 [Three.js 翻书动画](src/home/book.ts)。修改 TypeScript 或书页 SVG 后，运行 `npm run pages` 重新生成脚本并将 Three.js 许可证复制到 `assets/scripts/`。Git 会忽略该目录。完整构建也会执行这一步。
 - **网站部署**使用 Vercel，运行 `npm run build` 生成静态目录 `site-dist/`。英文课程和在线编辑器的网址以 `/en/lessons/` 开头。中文入口是 `index.html`，英文入口是 `en/index.html`。

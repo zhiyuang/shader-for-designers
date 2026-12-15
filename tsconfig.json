@@ -6,7 +6,8 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "strict": true,
+    "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["tools/*.ts"]
+  "include": ["tools/*.ts", "src/**/*.ts"]
 }

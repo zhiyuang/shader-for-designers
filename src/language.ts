@@ -2,8 +2,9 @@
   if (window.self !== window.top || location.protocol === 'file:') return;
 
   const key = 'course.language';
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a.language[hreflang]');
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a.language[hreflang]');
     if (!link || event.defaultPrevented) return;
     try {
       localStorage.setItem(key, link.hreflang);
