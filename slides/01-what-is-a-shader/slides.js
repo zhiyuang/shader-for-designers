@@ -1,8 +1,11 @@
+// Matching element IDs make browsers scroll the article as lazy iframes load.
+// Treat the fragment as a deck key only, in both embedded and full views.
 const slides = [...document.querySelectorAll(".slide")];
+const slideHashes = slides.map(slide => `#${slide.dataset.slideId}`);
 
 if (new URLSearchParams(location.search).has("embed")) {
   // Keep only the assigned slide before course-demos.js initializes its WebGL canvases.
-  const slide = slides.find(item => item.id === location.hash.slice(1)) ?? slides[0];
+  const slide = slides[slideHashes.indexOf(location.hash)] ?? slides[0];
   document.documentElement.classList.add("embedded");
   document.body.replaceChildren(slide);
   slide.hidden = false;
@@ -44,13 +47,13 @@ function startDeck() {
   }
 
   function showFromHash() {
-    const index = slides.findIndex(slide => `#${slide.id}` === location.hash);
+    const index = slideHashes.indexOf(location.hash);
     showSlide(index < 0 ? 0 : index);
   }
 
   function goTo(index) {
     if (index < 0 || index >= slides.length || index === active) return;
-    history.replaceState(null, "", `#${slides[index].id}`);
+    history.replaceState(null, "", slideHashes[index]);
     showSlide(index);
   }
 
@@ -112,7 +115,7 @@ function startDeck() {
     if (!link) return;
     event.preventDefault();
     videoMenu.open = false;
-    goTo(slides.findIndex(slide => `#${slide.id}` === link.hash));
+    goTo(slideHashes.indexOf(link.hash));
   });
 
   window.addEventListener("hashchange", showFromHash);
