@@ -106,6 +106,21 @@ main h2 { position: absolute; top: 1.5cqw; left: 5cqw; margin: 0; font: 400 3.25
 
 #repeat .code-panel pre { height: 27cqw; }
 #repeat figcaption { font-size: 1.75cqw; }
+#repeat.grid figcaption { margin-top: 3.4cqw; }
+.grid-axes { display: none; }
+#repeat.grid .grid-axes {
+  display: block;
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  color: #c3cbd4;
+  font: 1.65cqw/1 ui-monospace, monospace;
+}
+.grid-axes > div { position: absolute; display: flex; justify-content: space-between; }
+.axis-x { top: calc(100% + .85cqw); width: 100%; }
+.axis-y { right: calc(100% + .85cqw); height: 100%; flex-direction: column-reverse; }
+.axis-x span { width: 0; text-indent: -.5ch; }
+.axis-y span { height: 0; line-height: 0; }
 .grid figure::before {
   content: "";
   position: absolute;
