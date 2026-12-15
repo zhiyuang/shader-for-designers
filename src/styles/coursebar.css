@@ -1,4 +1,6 @@
-.coursebar{position:sticky;top:0;z-index:5;background:#fffefa;border-bottom:1px solid #deded4;color:#292b32}
+@import url("./theme.css");
+
+.coursebar{position:sticky;top:0;z-index:5;background:var(--color-surface);border-bottom:1px solid var(--color-border);color:var(--color-heading)}
 .coursebar nav{width:100%;padding-inline:32px;height:48px;display:flex;gap:12px;align-items:center;font:500 14px/1.4 system-ui,sans-serif}
 .brand,.language,.picker summary,.options a{display:flex;align-items:center}
 .brand{min-width:0;gap:9px;margin-right:auto;font-weight:650}
@@ -9,12 +11,12 @@
 .picker summary::-webkit-details-marker{display:none}
 .picker i{width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
 .picker[open] i{transform:translateY(2px) rotate(225deg)}
-.rule{height:16px;border-left:1px solid #d7d7cd}
-.picker summary:hover,.language:hover,.playground-nav:hover,.picker[open] summary,.options a:hover{background:#f1f1eb}
-.options{position:absolute;right:0;top:calc(100% + 6px);width:max-content;max-width:calc(100vw - 100px);padding:5px;border:1px solid #deded4;border-radius:10px;background:#fffefa;box-shadow:0 6px 20px #25252c14}
+.rule{height:16px;border-left:1px solid var(--color-nav-divider)}
+.picker summary:hover,.language:hover,.playground-nav:hover,.picker[open] summary,.options a:hover{background:var(--color-hover)}
+.options{position:absolute;right:0;top:calc(100% + 6px);width:max-content;max-width:calc(100vw - 100px);padding:5px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);box-shadow:0 6px 20px var(--color-nav-shadow)}
 .options a{gap:10px;padding:9px;color:inherit;text-decoration:none;border-radius:5px}
-.options small{color:#666b73;font-variant-numeric:tabular-nums}
-.options [aria-current]{background:#eff1fc;color:#273ba6}
+.options small{color:var(--color-nav-number);font-variant-numeric:tabular-nums}
+.options [aria-current]{background:var(--color-nav-selected-bg);color:var(--color-nav-selected)}
 .options [aria-current]::after{content:"\2713";margin-left:auto}
 @media(max-width:520px){.coursebar nav{gap:4px;padding-inline:16px;font-size:13px}.brand{gap:6px}.brand img{width:22px;height:22px}}
 
@@ -25,4 +27,4 @@
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13l9-9M6 4h6v6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .coursebar .github-link{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:7px;border-radius:6px}
-.coursebar .github-link:is(:hover,:focus-visible){background:#f1f1eb}
+.coursebar .github-link:is(:hover,:focus-visible){background:var(--color-hover)}

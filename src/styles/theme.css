@@ -1,0 +1,140 @@
+:root {
+  /* Shared surfaces and text */
+  --color-background: #f6f5ef;
+  --color-grid: #27281f08;
+  --color-surface: #fffefa;
+  --color-border: #deded4;
+  --color-text: #20243b;
+  --color-heading: #292b32;
+  --color-accent: #3546a5;
+  --color-link: #394c99;
+  --color-hover: #f1f1eb;
+  --color-white: #fff;
+  --color-black: #000;
+
+  /* Course navigation */
+  --color-nav-divider: #d7d7cd;
+  --color-nav-shadow: #25252c14;
+  --color-nav-number: #666b73;
+  --color-nav-selected-bg: #eff1fc;
+  --color-nav-selected: #273ba6;
+
+  /* Homepage */
+  --color-home-text: #20211e;
+  --color-home-label: #65675e;
+  --color-home-muted: #62645d;
+  --color-hero-bg: #e5e9df;
+  --color-hero-description: #50584e;
+  --color-hero-button-bg: #faf9f1;
+  --color-hero-button: #171815;
+  --color-hero-button-hover: rgb(69 72 120 / 75%);
+  --color-hero-poster-shadow: #292b5059;
+  --color-experiment-card-bg: #fffdf8;
+  --color-experiment-card-shadow: #2827240d;
+
+  /* Bookshelf */
+  --color-book-shadow: #28272428;
+  --color-book-hover-shadow: #28272430;
+  --color-book-edge: #0003;
+  --color-book-crease: #0002;
+  --color-book-highlight: #fff3;
+  --color-book-01-bg: #353568;
+  --color-book-01-text: #fbf9d9;
+  --color-book-02-bg: #ffd664;
+  --color-book-02-text: #34231d;
+  --color-book-03-bg: #f0b5a3;
+  --color-book-03-text: #35223d;
+  --color-book-04-bg: #52366b;
+  --color-book-04-text: #fff1db;
+  --color-book-05-bg: #1a655a;
+  --color-book-05-text: #eeffd7;
+
+  /* Lesson articles */
+  --color-lesson-bg: #fbfaf6;
+  --color-lesson-eyebrow: #49538d;
+  --color-slide-border: #d7d8df;
+  --color-slide-bg: #f6f4eb;
+  --color-code-block-bg: #171d46;
+  --color-code-block-text: #ffea69;
+  --color-highlight: #f6e7ae;
+  --color-inline-code: #41368a;
+  --color-inline-code-bg: #efedf8;
+  --color-lesson-header-border: #e4e3da;
+  --color-lesson-cover-bg: #11101a;
+  --color-lesson-meta: #65655e;
+  --color-lesson-title: #24251f;
+  --color-lesson-author: #53564e;
+  --color-deck-link: #4d5368;
+  --color-deck-divider: #cfcec5;
+  --color-contents-border: #ddded5;
+  --color-contents-count: #64665d;
+  --color-contents-number: #6b6b5a;
+  --color-section-border: #dfdfd6;
+  --color-section-number: #66695c;
+  --color-click-hint: #62576d;
+  --color-related-title: #232637;
+  --color-related-label: #65665c;
+  --color-related-hover: #f5f5ef;
+
+  /* Ink wash article */
+  --color-experiment-label: #965032;
+  --color-experiment-divider: #d6d6cb;
+  --color-experiment-hover: #efeee7;
+  --color-experiment-title: #202d2c;
+  --color-experiment-meta: #676d68;
+  --color-experiment-author: #344541;
+  --color-experiment-caption: #68685f;
+  --color-experiment-button-border: #d8d7cc;
+
+  /* Playground */
+  --color-playground-text: #202328;
+  --color-playground-muted: #58616b;
+  --color-playground-accent: #3546b3;
+  --color-playground-line: #dadde4;
+  --color-playground-button-border: #c9c9c1;
+  --color-playground-panel-border: #d9d9cf;
+  --color-playground-error: #a32134;
+  --color-playground-focus: #7682ff;
+  --color-picker-label: #65665f;
+  --color-picker-badge: #5a6075;
+  --color-picker-badge-bg: #f0f0eb;
+  --color-picker-shadow: #20243b1a;
+  --color-picker-selected: #293ca1;
+  --color-picker-selected-bg: #eef0fc;
+  --color-picker-selected-badge: #dfe4fb;
+  --color-picker-border: #c8cdd7;
+  --color-picker-number-bg: #e7eafb;
+  --color-picker-number: #354392;
+  --color-picker-hover: #f4f5fa;
+  --color-picker-active-bg: #eff1ff;
+  --color-run-hover: #273589;
+  --color-density-slider: #aab6ff;
+  --color-pause-border: #626a7b;
+
+  /* Editor, light */
+  --color-editor-text: #242736;
+  --color-editor-selection: #788bd55c;
+  --color-editor-keyword: #7133a0;
+  --color-editor-builtin: #00656e;
+  --color-editor-number: #984614;
+  --color-editor-title: #294fa4;
+  --color-editor-comment: #5f6b63;
+  --color-editor-error: #9e2626;
+
+  /* Dark workspace and editor */
+  --color-workspace-bg: #1c2029;
+  --color-workspace-text: #ecedf2;
+  --color-workspace-line: #383e4b;
+  --color-workspace-muted: #b5bdc9;
+  --color-workspace-accent: #5162c5;
+  --color-editor-dark-bg: #171a21;
+  --color-editor-dark-text: #e1e4eb;
+  --color-editor-dark-caret: #f3f4f8;
+  --color-editor-dark-selection: #778fec55;
+  --color-editor-dark-keyword: #caa6fa;
+  --color-editor-dark-builtin: #86d8d2;
+  --color-editor-dark-number: #f2b586;
+  --color-editor-dark-title: #a3bcff;
+  --color-editor-dark-comment: #9aa7a3;
+  --color-editor-dark-error: #ffabb3;
+}
