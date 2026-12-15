@@ -111,7 +111,7 @@ export function renderPage(current: Lesson, course: Lesson[], en: boolean) {
   const topbar = `<header class="coursebar">
   <nav aria-label="${en ? 'Course navigation' : '课程导航'}">
     <span class="brand">
-      <a class="home-icon" href="${lessons}../${en ? 'en/' : ''}index.html" aria-label="${en ? 'Course homepage' : '课程首页'}"><img width="26" height="26" src="${assets}brand/course-mark.png" alt=""></a>
+      <a class="home-icon" href="${lessons}../${en ? 'en/' : ''}index.html" aria-label="${en ? 'Course homepage' : '课程首页'}"><img width="26" height="26" src="${assets}brand/reader.svg" alt=""></a>
       <span>${courseTitle}</span>
     </span>
     <a class="playground-nav" target="_blank" rel="noopener" href="${playground}"${en && !first ? ' lang="en"' : ''}>${en ? 'Playground' : '动手试一试'}</a>
@@ -157,7 +157,7 @@ ${indent(sections.join('\n'), 6)}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>${escape(title)} · ${first ? courseTitle : 'Shader for Designers'}</title>
-    <link rel="icon" href="${assets}brand/favicon.svg">
+    <link rel="icon" href="${assets}brand/reader.svg">
     <link rel="stylesheet" href="${lesson}article.css">
     <script defer src="${assets}scripts/course-language.js"></script>
     <script defer src="${assets}scripts/course-analytics.js"></script>

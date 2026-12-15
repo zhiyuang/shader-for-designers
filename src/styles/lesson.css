@@ -26,7 +26,7 @@ article > p code {
   box-decoration-break: clone;
   overflow-wrap: anywhere;
 }
-@media(max-width:520px){main{width:calc(100% - 32px)}p{font-size:1rem}figcaption{font-size:.75rem}}
+@media(max-width:520px){.brand>span{display:none}main{width:calc(100% - 32px)}p{font-size:1rem}figcaption{font-size:.75rem}}
 
 /* Course cover, lesson heading and in-page navigation */
 body{background-color:var(--color-background);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:32px 32px}
