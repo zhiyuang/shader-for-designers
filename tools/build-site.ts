@@ -50,6 +50,7 @@ function publishDirectory(directory: string) {
 
 rmSync(output, { recursive: true, force: true });
 publish('index.html');
+publish('assets/styles/fonts/MiSans-LICENSE.pdf');
 for (const directory of ['assets', 'en', 'lessons', 'slides', 'experiments']) publishDirectory(directory);
 
 writeFileSync(output + '/sitemap.xml', sitemap(paths));

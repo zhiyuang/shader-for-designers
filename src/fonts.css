@@ -1,0 +1,36 @@
+/*! This site uses MiSans VF by Xiaomi Inc. See fonts/MiSans-LICENSE.pdf. */
+@import "@luzixu/mi-sans/wght.css";
+
+/* MiSans VF uses 330 for Regular and 520 for Semibold. Match the Latin
+   weights in mixed Chinese text without affecting the English edition. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 520;
+  font-variation-settings: "wght" 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  --font-text: "Plus Jakarta Sans", "MiSans VF", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "MiSans VF", monospace;
+  --weight-text: 400;
+  --weight-label: 600;
+  --weight-heading: 700;
+}
+:root:lang(zh) {
+  --weight-text: 330;
+  --weight-label: 450;
+  --weight-heading: 520;
+}

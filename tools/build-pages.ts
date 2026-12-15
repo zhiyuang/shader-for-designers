@@ -37,6 +37,20 @@ for (const local of [false, true]) {
 
 copyFileSync('node_modules/three/LICENSE', outdir + '/three-LICENSE.txt');
 
+// Keep the original MiSans unicode ranges so browsers fetch only matching slices.
+await build({
+  entryPoints: ['src/fonts.css'],
+  outdir: 'assets/styles',
+  assetNames: 'fonts/[name]-[hash]',
+  bundle: true,
+  minify: true,
+  loader: { '.woff2': 'file' },
+});
+for (const family of ['plus-jakarta-sans', 'jetbrains-mono']) {
+  copyFileSync(`node_modules/@fontsource-variable/${family}/LICENSE`, `assets/styles/fonts/${family}-LICENSE.txt`);
+}
+copyFileSync('node_modules/@luzixu/mi-sans/LICENSE.pdf', 'assets/styles/fonts/MiSans-LICENSE.pdf');
+
 // Preserve shared @imports and resolve font and artwork URLs from assets/styles/.
 await build({
   entryPoints: ['src/styles/*.css'],

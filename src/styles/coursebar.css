@@ -1,9 +1,10 @@
+@import url("./fonts.css");
 @import url("./theme.css");
 
 .coursebar{position:sticky;top:0;z-index:5;background:var(--color-surface);border-bottom:1px solid var(--color-border);color:var(--color-heading)}
-.coursebar nav{width:100%;padding-inline:32px;height:48px;display:flex;gap:12px;align-items:center;font:500 14px/1.4 system-ui,sans-serif}
+.coursebar nav{width:100%;padding-inline:32px;height:48px;display:flex;gap:12px;align-items:center;font:var(--weight-label) 14px/1.4 var(--font-text)}
 .brand,.language,.picker summary,.options a{display:flex;align-items:center}
-.brand{min-width:0;gap:9px;margin-right:auto;font-weight:650}
+.brand{min-width:0;gap:9px;margin-right:auto;font-weight:var(--weight-heading)}
 .brand img{image-rendering:pixelated;flex:none}
 .brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .picker{position:relative}
@@ -28,3 +29,5 @@
 }
 .coursebar .github-link{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:7px;border-radius:6px}
 .coursebar .github-link:is(:hover,:focus-visible){background:var(--color-hover)}
+
+@media(max-width:365px){.coursebar nav{padding-inline:8px;gap:1px}.coursebar .playground-nav,.picker summary,.coursebar .language{padding-inline:5px}}

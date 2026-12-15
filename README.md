@@ -38,6 +38,8 @@ python3 -m http.server 8000
 
 Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](http://localhost:8000/en/). No API keys are needed. Lesson 1 streams its four video clips from Cloudflare R2 at `media.shaders.work`, so playback needs an internet connection. Posters and English captions are served with the site.
 
+The site uses Plus Jakarta Sans, Xiaomi [MiSans VF](https://hyperos.mi.com/font/zh/) and JetBrains Mono. The page build bundles the fonts and their licenses in `assets/styles/fonts/`. MiSans loads by Unicode range.
+
 ## Edit the course
 
 - **Lesson articles** live in `lessons/NN-slug/` and **slide decks** in `slides/NN-slug/`. Each has an `en/` directory for English. Edit the relevant `README.md`, then run `npm run lessons` from the repository root with Node.js 22.16 or later. Pass lesson numbers to rebuild only those lessons in both languages, e.g. `npm run lessons -- 01 03`. Rebuild all lessons after adding or renaming one to refresh navigation. Run `npm ci` before `npm run typecheck`. See the [authoring guide](AGENTS.md) for slide order, narration, and deck builds.

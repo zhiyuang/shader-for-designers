@@ -1,6 +1,11 @@
 @import url("../../assets/styles/lesson.css");
 
 @font-face{
+  font-family:"Source Serif 4";
+  src:url("../../assets/fonts/source-serif-4/regular-latin.woff2") format("woff2");
+  font-display:swap;
+}
+@font-face{
   font-family:"LXGW WenKai";
   src:url("../../assets/fonts/lxgw-wenkai/ink-wash.woff") format("woff");
   font-display:swap;
@@ -70,8 +75,8 @@ article h3{font-size:1.15rem;margin-top:32px}
 .sample button:hover{background:var(--color-inline-code-bg)}
 @media(max-width:620px){.sample button{float:none;margin:0 0 10px}.sample pre{font-size:.94rem}}
 
-html:lang(en) article > ol,html:lang(en) td,html:lang(en) .sample.text code{font-family:"Source Serif 4",Georgia,serif}
-html:lang(en) article > ol{font-size:1.125rem;line-height:1.65}
+html:lang(en) article > p,html:lang(en) article > ol,html:lang(en) td,html:lang(en) .sample.text code{font-family:"Source Serif 4",Georgia,serif}
+html:lang(en) article > p,html:lang(en) article > ol{font-size:1.125rem;line-height:1.65}
 html:lang(en) .identity h1{text-wrap:balance;line-height:1.18}
 html:lang(en) .eyebrow{letter-spacing:.04em}
 @media(max-width:420px){
