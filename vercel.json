@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/lessons/:lesson/slides/dist/",
+      "destination": "/lessons/:lesson/slides/",
+      "permanent": true
+    },
+    {
       "source": "/lessons/:lesson/en/",
       "destination": "/en/lessons/:lesson/",
       "permanent": true

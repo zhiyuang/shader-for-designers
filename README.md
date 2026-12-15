@@ -48,7 +48,7 @@ The site uses Plus Jakarta Sans, Xiaomi [MiSans VF](https://hyperos.mi.com/font/
 - **Homepages** share [one template](src/home/template.html). Edit [Chinese copy](src/home/zh.json) or [English copy](src/home/en.json), then run `npm run pages` to generate both homepages.
 - **A River in Mist** has [Chinese](experiments/ink-wash/README.md) and [English](experiments/ink-wash/en/README.md) articles. After editing either Markdown file, run `python3 experiments/ink-wash/build.py` and commit both updated articles.
 - **Browser scripts and shared styles** live in [src](src/), including the [Three.js book](src/home/book.ts) and [shared CSS](src/styles/). After editing TypeScript, CSS, or book SVGs, run `npm run pages`. It writes scripts and the Three.js license to `assets/scripts/` and minified CSS to `assets/styles/`. Git ignores both directories. The full build includes this step.
-- **Deployment** runs `npm run build` on Vercel and serves `site-dist/`. Public paths are `/lessons/06/`, `/experiments/01/` and `/playground/`. English pages add the `/en/` prefix. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
+- **Deployment** runs `npm run build` on Vercel and serves `site-dist/`. Public paths include `/lessons/06/`, `/lessons/06/slides/`, `/experiments/01/` and `/playground/`. English pages add the `/en/` prefix. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
 
 ---
 
@@ -96,4 +96,4 @@ python3 -m http.server 8000
 - **课程首页**共用[同一份模板](src/home/template.html)。修改[中文文案](src/home/zh.json)或[英文文案](src/home/en.json)后，运行 `npm run pages` 生成两个首页。
 - **《烟江孤舟》**有[中文](experiments/ink-wash/README.md)和[英文](experiments/ink-wash/en/README.md)两版文章。编辑 Markdown 后，运行 `python3 experiments/ink-wash/build.py` 并提交更新后的文章。
 - **浏览器脚本和共享样式**放在 [src](src/)，包括 [Three.js 翻书动画](src/home/book.ts) 和[共享 CSS](src/styles/)。修改 TypeScript、CSS 或书页 SVG 后，运行 `npm run pages`。脚本和 Three.js 许可证会写入 `assets/scripts/`，压缩后的 CSS 会写入 `assets/styles/`。Git 会忽略这两个目录。完整构建也会执行这一步。
-- **网站部署**使用 Vercel，运行 `npm run build` 生成静态目录 `site-dist/`。课程、实验和编辑器的公开路径分别为 `/lessons/06/`、`/experiments/01/` 和 `/playground/`，英文页面统一加上 `/en/` 前缀。中文入口是 `index.html`，英文入口是 `en/index.html`。
+- **网站部署**使用 Vercel，运行 `npm run build` 生成静态目录 `site-dist/`。课程、课件、实验和编辑器的公开路径分别为 `/lessons/06/`、`/lessons/06/slides/`、`/experiments/01/` 和 `/playground/`，英文页面统一加上 `/en/` 前缀。中文入口是 `index.html`，英文入口是 `en/index.html`。

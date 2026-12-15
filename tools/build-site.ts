@@ -1,5 +1,5 @@
 // Keep translations beside their sources and publish them under /en/.
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,8 +12,7 @@ const output = 'site-dist';
 const experimentIds: Record<string, string> = { 'ink-wash': '01' };
 function publicPath(path: string) {
   return path
-    .replace(/^\/slides\/(\d\d-[^/]+)\/en\//, '/en/lessons/$1/slides/')
-    .replace(/^\/slides\/(\d\d-[^/]+)\//, '/lessons/$1/slides/')
+    .replace(/^\/slides\/(\d\d-[^/]+)\/(en\/)?(?:dist\/)?/, '/$2lessons/$1/slides/')
     .replace(/^\/((?:lessons|experiments)\/[^/]+)\/en\//, '/en/$1/')
     .replace(/^\/(en\/)?lessons\/playground\//, '/$1playground/')
     .replace(/^\/(en\/)?lessons\/(\d\d)-[^/]+\//, '/$1lessons/$2/')
@@ -51,6 +50,8 @@ function publishDirectory(directory: string) {
     const path = directory + '/' + entry.name;
     if (entry.name.startsWith('.') || entry.name === 'node_modules' || path === 'assets/brand/concepts') continue;
     if (path.startsWith('slides/') && path.endsWith('/src/index.html')) continue;
+    // Older decks keep a local dist/index.html redirect beside the actual deck.
+    if (directory.startsWith('slides/') && entry.name === 'dist' && existsSync(directory + '/index.html')) continue;
     if (entry.isDirectory()) publishDirectory(path);
     else if (entry.isFile() && /\.(html|css|js|svg|png|jpe?g|webp|gif|ico|woff2?|vtt|frag|txt)$/i.test(path)) publish(path);
   }
