@@ -81,3 +81,9 @@ html:lang(en) article > p {
 @media(max-width:520px){.related-lessons div{grid-template-columns:1fr}}
 
 .related-lessons .playground-link{display:inline-block;margin-top:.8rem;padding:.3rem 0;border:0;color:var(--color-accent);font-size:.9rem}
+
+article ::selection {
+  background: var(--color-selection);
+  color: var(--color-text);
+  text-shadow: none;
+}
