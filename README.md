@@ -38,10 +38,10 @@ Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](ht
 
 ## Edit the course
 
-- **Lesson articles and slides** live in `lessons/NN-slug/`, with the English edition in its `en/` directory. Edit the relevant `README.md`, then run the lesson’s builder from the repository root. For example, `python3 lessons/01-what-is-a-shader/build.py` regenerates both editions of Lesson 1. See the [authoring guide](AGENTS.md) for slide order, narration, and deck builds.
+- **Lesson articles and slides** live in `lessons/NN-slug/`, with the English edition in its `en/` directory. Edit the relevant `README.md`, then run `npm run lessons` from the repository root with Node.js 22.16 or later. Pass lesson numbers to rebuild only those lessons in both languages, e.g. `npm run lessons -- 01 03`. Rebuild all lessons after adding or renaming one to refresh navigation. Run `npm ci` before `npm run typecheck`. See the [authoring guide](AGENTS.md) for slide order, narration, and deck builds.
 - **Playground examples** live in [presets.js](lessons/playground/presets.js). Each preset keeps its GLSL and bilingual labels together.
 - **The animated homepage book** is built with Three.js. Its [source and build instructions](tools/home-book/README.md) are separate from the compiled script used by the site.
-- **Deployment** runs `node tools/build-site.mjs` on Vercel and serves `site-dist/`. English lessons and the playground use the `/en/lessons/` prefix. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
+- **Deployment** runs `npm run build` on Vercel and serves `site-dist/`. English lessons and the playground use the `/en/lessons/` prefix. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
 
 ---
 
@@ -81,7 +81,7 @@ python3 -m http.server 8000
 
 ### 修改课程与部署
 
-- **文章和课件**放在 `lessons/NN-slug/` 下，英文版位于对应课程的 `en/` 子目录。修改相应语言的 `README.md` 后，在仓库根目录运行该课的构建脚本。例如，`python3 lessons/01-what-is-a-shader/build.py` 会重新生成第 1 课的中英文页面。幻灯片顺序、讲解文字和课件构建约定见[编写指南](AGENTS.md)。
+- **文章和课件**放在 `lessons/NN-slug/` 下，英文版位于对应课程的 `en/` 子目录。修改相应语言的 `README.md` 后，使用 Node.js 22.16 或更高版本在仓库根目录运行 `npm run lessons`。运行 `npm run lessons -- 01 03` 可单独生成第 1、3 课的中英文页面。新增课程或修改标题后，请重新生成所有课程以更新导航。运行 `npm run typecheck` 前先执行 `npm ci`。幻灯片顺序、讲解文字和课件构建约定见[编写指南](AGENTS.md)。
 - **Playground 示例**集中在 [presets.js](lessons/playground/presets.js)，每个示例的 GLSL 代码和中英文标签放在一起。
 - **首页的翻书动画**使用 Three.js 制作。[源码和构建说明](tools/home-book/README.md)与网页实际加载的编译后脚本分开存放。
-- **网站部署**使用 Vercel，运行 `node tools/build-site.mjs` 生成静态目录 `site-dist/`。英文课程和在线编辑器的网址以 `/en/lessons/` 开头。中文入口是 `index.html`，英文入口是 `en/index.html`。
+- **网站部署**使用 Vercel，运行 `npm run build` 生成静态目录 `site-dist/`。英文课程和在线编辑器的网址以 `/en/lessons/` 开头。中文入口是 `index.html`，英文入口是 `en/index.html`。

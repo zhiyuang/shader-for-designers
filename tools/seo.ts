@@ -1,7 +1,10 @@
 export const origin = 'https://shaders.work';
 
 const course = { zh: '给设计师的 Shader 课程', en: 'Shader for Designers' };
-const pages = {
+type Metadata = { title: string; description: string };
+type Page = { zh: Metadata; en?: Metadata };
+
+const pages: Record<string, Page> = {
   '/experiments/ink-wash/': {
     zh: {
       title: '我用代码画了一幅水墨画，然后把它放进了五款设计软件',
@@ -80,11 +83,11 @@ const pages = {
   },
 };
 
-function escapeHtml(text) {
+function escapeHtml(text: string) {
   return text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 }
 
-export function addSeo(html, path) {
+export function addSeo(html: string, path: string) {
   if (/\/(slides|figures)\//.test(path)) {
     // Legacy redirect pages may omit the opening head tag.
     return html.replace(/<head>|<html[^>]*>(?!\s*<head>)/i, '$&\n    <meta name="robots" content="noindex">');
@@ -104,7 +107,23 @@ export function addSeo(html, path) {
   const title = lesson ? pageTitle + ' · ' + course[lang] : pageTitle;
 
   const author = { '@type': 'Person', name: lang === 'en' ? 'Gavin' : '盖文' };
-  const data = {
+  const data: {
+    '@context': string;
+    '@type': 'Article' | 'WebApplication' | 'Course';
+    '@id': string;
+    name: string;
+    url: string;
+    description: string;
+    inLanguage: 'en' | 'zh-CN';
+    author: typeof author;
+    headline?: string;
+    isPartOf?: { '@type': 'Course'; '@id': string; name: string; url: string };
+    image?: string;
+    applicationCategory?: string;
+    operatingSystem?: string;
+    provider?: typeof author;
+    hasPart?: { '@type': 'Article'; '@id': string; url: string }[];
+  } = {
     '@context': 'https://schema.org',
     '@type': lesson ? 'Article' : playground ? 'WebApplication' : 'Course',
     '@id': url + (lesson ? '#article' : playground ? '#app' : '#course'),
@@ -135,11 +154,11 @@ export function addSeo(html, path) {
   ];
   const titleTag = /^( *)<title>.*?<\/title>/m;
   if (!titleTag.test(html)) throw new Error('Missing title tag for ' + path);
-  return html.replace(titleTag, (_, indent) => indent + tags.join('\n' + indent));
+  return html.replace(titleTag, (_, indent: string) => indent + tags.join('\n' + indent));
 }
 
-export function sitemap(paths) {
-  const entries = [];
+export function sitemap(paths: ReadonlySet<string>) {
+  const entries: string[] = [];
   for (const key of Object.keys(pages)) {
     for (const path of (pages[key].en ? [key, '/en' + key] : [key])) {
       if (!paths.has(path)) throw new Error('Missing published page ' + path);

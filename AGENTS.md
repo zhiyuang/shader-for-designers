@@ -22,7 +22,7 @@ This project adapts the numbered lessons from `../shader-tutorial/courseNN/` int
 
 ## Build and check
 
-- Edit the article in `lessons/NN-slug/README.md`. Rebuild its HTML with the lesson’s `build.py` where present. When changing a compiled deck, edit its source and rebuild the bundled HTML too. For a new lesson, add the article, Markdown, and full-deck links to the root README.
+- Edit the article in `lessons/NN-slug/README.md`. Run `npm run lessons -- NN` to rebuild both languages with `tools/build-lessons.ts`. Run `npm run lessons` after adding a lesson or changing a title to refresh all navigation. When changing a compiled deck, edit its source and rebuild the bundled HTML too. For a new lesson, add the article, Markdown, and full-deck links to the root README.
 - Use 霞鹜文楷 (LXGW WenKai) for Chinese reading text and the shared Source Serif 4 subset for English narration. Regenerate the lesson’s WOFF subset after changing the wording, following the [font bundle instructions](assets/fonts/lxgw-wenkai/README.md). Keep the full font outside the project.
 - Open the rendered article locally. Check the section order, matching text, contents links, and full-deck link. Exercise the interactions the lesson actually teaches, including the last reveal in an embed and any Run Shader button. Give the author a direct preview link and identify whether the wording came from supplied captions or a transcription.
 - Keep raw recordings out of the published assets. Clean up temporary audio, frames, transcripts, and build tooling created for the task. Remove the author’s copied video when asked, and limit removal to the specified project copy.

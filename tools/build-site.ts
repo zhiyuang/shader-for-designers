@@ -3,18 +3,18 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { addSeo, origin, sitemap } from './seo.mjs';
+import { addSeo, origin, sitemap } from './seo.ts';
 
-const paths = new Set();
+const paths = new Set<string>();
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'site-dist';
-const publicPath = path => path.replace(/^\/lessons\/([^/]+)\/en\//, '/en/lessons/$1/');
+const publicPath = (path: string) => path.replace(/^\/lessons\/([^/]+)\/en\//, '/en/lessons/$1/');
 
-function publishHtml(file) {
+function publishHtml(file: string) {
   const base = new URL(file, origin);
   const html = readFileSync(file, 'utf8');
   // Resolve links against their original location before moving the document.
-  const rewritten = html.replace(/\b(href|src|srcset|poster)="([^"]+)"/g, (attribute, name, value) => {
+  const rewritten = html.replace(/\b(href|src|srcset|poster)="([^"]+)"/g, (attribute, name: string, value: string) => {
     if (/^(?:#|\?|\/\/|[a-z]+:)/i.test(value)) return attribute;
     const url = new URL(value, base);
     const path = publicPath(url.pathname).replace(/\/index\.html$/, '/');
@@ -25,14 +25,14 @@ function publishHtml(file) {
   return addSeo(rewritten, path);
 }
 
-function publish(file) {
+function publish(file: string) {
   const destination = output + publicPath('/' + file);
   mkdirSync(dirname(destination), { recursive: true });
   if (file.endsWith('.html')) writeFileSync(destination, publishHtml(file));
   else copyFileSync(file, destination);
 }
 
-function publishDirectory(directory) {
+function publishDirectory(directory: string) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = directory + '/' + entry.name;
     if (entry.name.startsWith('.') || entry.name === 'node_modules' || path === 'assets/brand/concepts') continue;

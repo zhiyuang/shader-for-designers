@@ -22,7 +22,7 @@
       "permanent": true
     }
   ],
-  "buildCommand": "node tools/build-site.mjs",
+  "buildCommand": "npm run build",
   "outputDirectory": "site-dist",
   "trailingSlash": true
 }

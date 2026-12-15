@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "lessons": "node --experimental-strip-types tools/build-lessons.ts",
+    "build": "npm run lessons && node --experimental-strip-types tools/build-site.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "5.9.3"
+  }
+}
