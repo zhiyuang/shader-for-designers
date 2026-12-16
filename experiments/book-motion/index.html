@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如何 Vibe Coding 网站里的动效</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg">
+  <link rel="stylesheet" href="../../assets/styles/book-article.css">
+  <script defer src="../../assets/scripts/course-language.js"></script>
+  <script defer src="../../assets/scripts/topbar.js"></script>
+  <script defer src="../../assets/scripts/home-hero.js"></script>
+</head>
+<body>
+<header class="coursebar">
+  <nav aria-label="课程导航">
+    <span class="brand"><a class="home-icon" href="../../index.html" aria-label="课程首页"><img width="26" height="26" src="../../assets/brand/course-mark.png" alt=""></a><span>给设计师的 Shader 课程</span></span>
+    <a class="playground-nav" target="_blank" rel="noopener" href="../../motion/index.html">Motion</a>
+    <span class="rule"></span>
+    <a class="language" href="en/index.html" hreflang="en">EN</a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="lesson-head">
+    <div class="identity">
+      <p class="eyebrow">创意技术实验 · 02</p>
+      <h1>如何 Vibe Coding 网站里的动效</h1>
+      <div class="deck-link"><span class="author"><img src="../../slides/01-what-is-a-shader/assets/presenter.png" alt="">盖文</span></div>
+    </div>
+  </header>
+  <p>大家好，我是盖文。今天介绍一下我在之前做课程首页动效时候，遇到的问题和总结的经验。</p>
+<p>在 Vibe Coding 动效的时候会有几个问题：</p>
+<ol><li>我们的想法很模糊，有个大体的轮廓，却难以细化。比如说我心里想要一个翻书的效果，但是我却很难表达出具体我想要怎么的翻书效果，书怎么放，按照什么角度翻，是二维还是三维更好。</li><li>具体的细节不会用专业术语表达，比如动效里会有专有名词，像我是程序员我会知道一些名词像 fade, spring，morph, scale 这类的，但是没有可视化的情况下，没办法精准判断当下应该如何使用能得到好的效果。</li></ol>
+<figure class="workflow"><img src="workflow.svg" alt="" width="162" height="26">
+          <figcaption><span>找素材</span><span>Vibe Coding</span><span>人工校准</span></figcaption></figure>
+<div class="slide-heading"><h2 id="paper">翻书的动效</h2></div>
+<p>我先在 Pinterest 上找到了<a href="https://www.pinterest.com/pin/868350371890928920/">这段翻书的参考视频</a>，然后把视频发给 Codex，让它照着这个效果，帮我写出课程首页的翻书动效。</p>
+<p>接下来就是人工校准。把第一版和参考视频都停在翻到一半的地方，我就发现了差别。Codex 做的书页像杂志一样会弯，视频里的书页却始终是平直的。</p>
+<p>拖动下面的进度条，留意两边书页的边缘。</p>
+  <figure id="book">
+    <div class="comparison">
+      <div class="soft">
+        <b>软页 · 复现版</b>
+        <canvas class="soft-page" aria-label="软纸翻页"></canvas>
+      </div>
+      <div>
+        <b>硬页 · 首页版</b>
+        <div class="folio-stage" role="img" aria-label="课程翻书动画">
+          <img class="folio-poster" src="../../assets/books/wireframe-cover.webp" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="book-timeline" hidden>
+      <button data-play="播放" data-pause="暂停"></button>
+      <input type="range" value="0" aria-label="翻书进度">
+    </div>
+    <div class="shelf" hidden>
+      <div class="entry"><span class="label">第 01 课</span><h2>什么是 Shader？</h2><img class="book" src="../../assets/books/01.webp" style="background-color:var(--color-book-01-bg)" alt=""><p>从顶点到像素，看看屏幕上的图像是怎么画出来的。</p></div>
+      <div class="entry"><span class="label">第 02 课</span><h2>坐标和颜色</h2><img class="book" src="../../assets/books/02.webp" style="background-color:var(--color-book-02-bg)" alt=""><p>把像素的位置变成颜色，画出第一张渐变。</p></div>
+      <div class="entry"><span class="label">第 03 课</span><h2>Shader 画圆</h2><img class="book" src="../../assets/books/03.webp" style="background-color:var(--color-book-03-bg)" alt=""><p>用到圆心的距离，决定每个像素的颜色。</p></div>
+      <div class="entry"><span class="label">第 04 课</span><h2>径向渐变与羽化</h2><img class="book" src="../../assets/books/04.webp" style="background-color:var(--color-book-04-bg)" alt=""><p>从圆心向外混合颜色，让边缘柔和地消失。</p></div>
+      <div class="entry"><span class="label">第 05 课</span><h2>动效和交互</h2><img class="book" src="../../assets/books/05.webp" style="background-color:var(--color-book-05-bg)" alt=""><p>让圆跟随指针移动，再用时间改变它的半径。</p></div>
+      <div class="entry"><span class="label">第 06 课</span><h2>波浪点阵</h2><img class="book" src="../../assets/books/06.webp" style="background-color:var(--color-book-06-bg)" alt=""><p>把一个圆重复成点阵，让圆点依次变大、变小，形成波浪。</p></div>
+    </div>
+  </figure>
+  <blockquote><small>修改 Prompt · 根据回忆整理</small>现在的书页像杂志一样会弯。参考视频里是硬页，翻的时候让整页绕着书脊转，始终保持平直。</blockquote>
+<p>首页用 Three.js 的 <code>BoxGeometry</code> 做出薄纸板，再把它往右挪半个页宽。这样转轴正好落在左边缘，翻起来就像一本硬页书。</p>
+<div class="slide-heading"><h2 id="experiments">另外三种动效</h2></div>
+<p>翻书时，一次能看清一节课。我又想，<strong>如果想让大家一眼看到这是一整套课程，还能怎么做？</strong></p>
+<div class="slide-heading"><h3 id="books">01　把书立起来</h3></div>
+<figure><iframe loading="lazy" title="互动书架" src="../../assets/downloads/bookshelf.html"></iframe>
+        <figcaption><a href="../../motion/index.html#books">打开演示</a>
+        <a href="../../assets/downloads/bookshelf.html" download>下载 HTML</a></figcaption></figure>
+<blockquote><small>我的修改 Prompt</small>原始的参考视频的动画更丝滑，而且注意展开的那本书左边的几本书是有透视效果的</blockquote>
+<p>先看中间这本书左边的几本。它们都露出了一小条封面，往后收窄。右边几本几乎只能看到书脊。最初我把两边都摆得很正，来回对照参考视频，才注意到这个区别。</p>
+<p>改完角度，书底又多了一条条竖着的暗线。原来我给书脊和封面各加了一层阴影，封面侧过来的时候，阴影也被压得很窄。后来我把阴影单独放在<strong>整本书的下方</strong>，只让它的宽度跟着角度变。可以把鼠标移到书脊上，看看书抬起来时它和影子的距离。</p>
+<div class="slide-heading"><h3 id="arc">02　让封面沿着圆弧走</h3></div>
+<figure><iframe loading="lazy" title="弧形轮播" src="../../assets/downloads/arc-carousel.html"></iframe>
+        <figcaption><a href="../../motion/index.html#arc">打开演示</a>
+        <a href="../../assets/downloads/arc-carousel.html" download>下载 HTML</a></figcaption></figure>
+<p>这次我给每本书分配一个角度，用 <code>sin</code> 和 <code>cos</code> 算出它在圆弧上的位置。越靠近中间，书就越大、越正。第一版裁成了方形，书名也被裁掉了。换回原来的 2:3，才又能看出这是一本本书。</p>
+<p>这里我来回看了好几遍的是下面那排小点。你可以盯着它们看一次切换。原来的黑条缩短、变浅，同时旁边的圆点拉长、变深。这 240 毫秒里，有一瞬间能看到两条短横。</p>
+<div class="slide-heading"><h3 id="stack">03　把书摞在桌上</h3></div>
+<figure><iframe loading="lazy" title="堆叠卡片" src="../../assets/downloads/stacked-cards.html"></iframe>
+        <figcaption><a href="../../motion/index.html#stack">打开演示</a>
+        <a href="../../assets/downloads/stacked-cards.html" download>下载 HTML</a></figcaption></figure>
+<p>最上面这本书往左飞出去，下一本抬起来。<strong>飞出去的那本，什么时候放回最底下？</strong></p>
+<p>如果一开始就改 <code>z-index</code>，这本书会在眼前突然消失。我把它移到整摞书的左边，等它和其他封面完全错开，再把它放到底层，滑回去。点一下左箭头，倒过来看这个动作，会更清楚。</p>
+<div class="slide-heading"><h2 id="conclusion">经验</h2></div>
+<p>使用图片、视频素材还是难以完全复现网页动效，需要配合比较高的个人审美嗅觉，尤其是动态效果的感知上。</p>
+<p>为了对比，我把我自己的三个动效都单独提供了 HTML 文件。用 HTML 去作为参考，Vibe Coding 的准确性则会大大提升，因为 Coding Agent 对代码的理解能力还是最强的。我也开放了<a href="../../motion/index.html">下载</a>，大家可以试试看。</p>
+</article>
+</main>
+</body>
+</html>

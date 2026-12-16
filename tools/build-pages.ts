@@ -1,3 +1,5 @@
+import { buildBookArticle } from './build-book-article.ts';
+import { buildMotionDownloads } from './build-motion.ts';
 import { buildHome } from './build-home.ts';
 import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
 import { build } from 'esbuild';
@@ -8,6 +10,7 @@ await build({
   entryPoints: {
     'course-analytics': 'src/analytics.ts',
     'course-language': 'src/language.ts',
+    motion: 'src/motion.ts',
     topbar: 'src/topbar.ts',
     'home-hero': 'src/home/hero.ts',
   },
@@ -60,3 +63,5 @@ await build({
 });
 
 buildHome();
+await buildMotionDownloads(localArt);
+buildBookArticle();

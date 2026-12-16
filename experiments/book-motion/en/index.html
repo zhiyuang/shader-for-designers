@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Vibe Code Website Animations</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/styles/book-article.css">
+  <script defer src="../../../assets/scripts/course-language.js"></script>
+  <script defer src="../../../assets/scripts/topbar.js"></script>
+  <script defer src="../../../assets/scripts/home-hero.js"></script>
+</head>
+<body>
+<header class="coursebar">
+  <nav aria-label="Course navigation">
+    <span class="brand"><a class="home-icon" href="../../../en/index.html" aria-label="Course homepage"><img width="26" height="26" src="../../../assets/brand/course-mark.png" alt=""></a><span>Shader for Designers</span></span>
+    <a class="playground-nav" target="_blank" rel="noopener" href="../../../motion/index.html">Motion</a>
+    <span class="rule"></span>
+    <a class="language" href="../index.html" hreflang="zh-CN">中文</a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="lesson-head">
+    <div class="identity">
+      <p class="eyebrow">Creative experiment · 02</p>
+      <h1>How to Vibe Code Website Animations</h1>
+      <div class="deck-link"><span class="author"><img src="../../../slides/01-what-is-a-shader/assets/presenter.png" alt="">Gavin</span></div>
+    </div>
+  </header>
+  <p>Hi, I’m Gavin. Today I’ll share the problems I ran into while animating the course homepage and what I learned along the way.</p>
+<p>I run into a couple of problems when I vibe code animations.</p>
+<ol><li>I have a rough idea, but I struggle to pin down the details. I know I want a book with turning pages, for example. But how should the book sit? At what angle should the pages turn? Would it look better in 2D or 3D?</li><li>It’s hard to describe the details in the language of motion design. As a programmer, I know terms like fade, spring, morph, and scale. Without seeing them in action, though, I can’t tell which one to use or how to get the effect I want.</li></ol>
+<figure class="workflow"><img src="../workflow.svg" alt="" width="162" height="26">
+          <figcaption><span>Find references</span><span>Vibe Coding</span><span>Fine-tune by hand</span></figcaption></figure>
+<div class="slide-heading"><h2 id="paper">Animating a page turn</h2></div>
+<p>I found <a href="https://www.pinterest.com/pin/868350371890928920/">this page-turn video on Pinterest</a> and sent it to Codex. I asked it to use the video as a reference and code the animation for my course homepage.</p>
+<p>Then I started fine-tuning the result. I paused both versions halfway through a turn and spotted the difference. The page in the first version from Codex curled like a magazine page. In the video, it stayed flat.</p>
+<p>Drag the slider below and watch the edges of the two pages.</p>
+  <figure id="book">
+    <div class="comparison">
+      <div class="soft">
+        <b>Soft page · Recreated</b>
+        <canvas class="soft-page" aria-label="Flexible page"></canvas>
+      </div>
+      <div>
+        <b>Rigid page · Homepage</b>
+        <div class="folio-stage" role="img" aria-label="Animated course book">
+          <img class="folio-poster" src="../../../assets/books/wireframe-cover.webp" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="book-timeline" hidden>
+      <button data-play="Play" data-pause="Pause"></button>
+      <input type="range" value="0" aria-label="Book animation timeline">
+    </div>
+    <div class="shelf" hidden>
+      <div class="entry"><span class="label">Lesson 01</span><h2>What Is a Shader?</h2><img class="book" src="../../../assets/books/01.webp" style="background-color:var(--color-book-01-bg)" alt=""><p>Follow a shape through the GPU, from vertices to pixels.</p></div>
+      <div class="entry"><span class="label">Lesson 02</span><h2>Coordinates and Color</h2><img class="book" src="../../../assets/books/02.webp" style="background-color:var(--color-book-02-bg)" alt=""><p>Turn pixel coordinates into color to draw your first gradient.</p></div>
+      <div class="entry"><span class="label">Lesson 03</span><h2>Drawing a Circle</h2><img class="book" src="../../../assets/books/03.webp" style="background-color:var(--color-book-03-bg)" alt=""><p>Draw a circle by measuring the distance to its center.</p></div>
+      <div class="entry"><span class="label">Lesson 04</span><h2>Radial Gradients and Feathering</h2><img class="book" src="../../../assets/books/04.webp" style="background-color:var(--color-book-04-bg)" alt=""><p>Blend colors from the center outward and soften the edge.</p></div>
+      <div class="entry"><span class="label">Lesson 05</span><h2>Animation and Interaction</h2><img class="book" src="../../../assets/books/05.webp" style="background-color:var(--color-book-05-bg)" alt=""><p>Make a circle follow the pointer and pulse with time.</p></div>
+      <div class="entry"><span class="label">Lesson 06</span><h2>Dot Patterns</h2><img class="book" src="../../../assets/books/06.webp" style="background-color:var(--color-book-06-bg)" alt=""><p>Repeat a circle in a grid and vary the radii to create a traveling wave.</p></div>
+    </div>
+  </figure>
+  <blockquote><small>Revision prompt · Reconstructed</small>The pages curl like a magazine. In the reference, each page stays flat like a thin board. Have it pivot along the spine without bending.</blockquote>
+<p>On the homepage, I used <code>BoxGeometry</code> in Three.js to make a thin board and shifted it half a page width to the right. That put the pivot on its left edge.</p>
+<div class="slide-heading"><h2 id="experiments">Three more animations</h2></div>
+<p>The book gives you one lesson at a time. <strong>What if I want you to see the whole collection at a glance?</strong></p>
+<div class="slide-heading"><h3 id="books">01　Stand the books upright</h3></div>
+<figure><iframe loading="lazy" title="Interactive bookshelf" src="../../../assets/downloads/bookshelf.html"></iframe>
+        <figcaption><a href="../../../motion/index.html#books">Full demo</a>
+        <a href="../../../assets/downloads/bookshelf.html" download>Download HTML</a></figcaption></figure>
+<blockquote><small>My revision prompt</small>The animation in the original video is smoother. Notice the perspective on the books to the left of the open one.</blockquote>
+<p>Look to the left of the open cover. Each spine reveals a thin sliver of the cover receding behind it. On the right, you see almost nothing but spines. I originally had both sides facing straight ahead. It took another look at the reference to spot the difference.</p>
+<p>Once I changed the angle, thin vertical streaks appeared under the books. I’d given the spine and the cover separate shadows. As the cover turned sideways, its shadow narrowed to a line. I moved the shadow <strong>under the whole book</strong> and varied its width with the angle. Hover over a spine to see the gap open up as the book lifts.</p>
+<div class="slide-heading"><h3 id="arc">02　Arrange the covers along an arc</h3></div>
+<figure><iframe loading="lazy" title="Arc carousel" src="../../../assets/downloads/arc-carousel.html"></iframe>
+        <figcaption><a href="../../../motion/index.html#arc">Full demo</a>
+        <a href="../../../assets/downloads/arc-carousel.html" download>Download HTML</a></figcaption></figure>
+<p>I gave each cover an angle and used <code>sin</code> and <code>cos</code> to position it along the arc. The closer a cover gets to the center, the larger and straighter it stands. My first version cropped everything into squares and cut off the titles. Restoring the original 2:3 proportions made them feel like books again.</p>
+<p>The detail I kept replaying was the row of dots. Watch one transition. The dark bar shrinks and fades as the next dot stretches and darkens. The two changes take 240 milliseconds together. For a moment you can see two short bars.</p>
+<div class="slide-heading"><h3 id="stack">03　Stack the covers on a table</h3></div>
+<figure><iframe loading="lazy" title="Stacked cards" src="../../../assets/downloads/stacked-cards.html"></iframe>
+        <figcaption><a href="../../../motion/index.html#stack">Full demo</a>
+        <a href="../../../assets/downloads/stacked-cards.html" download>Download HTML</a></figcaption></figure>
+<p>The top cover flies out to the left and the next one rises. <strong>When should the departing cover go to the bottom?</strong></p>
+<p>Change its <code>z-index</code> immediately and it vanishes in front of you. I wait until the cover clears the rest of the pile, move it to the bottom, then slide it back in. Click the left arrow to watch the sequence in reverse.</p>
+<div class="slide-heading"><h2 id="conclusion">What I learned</h2></div>
+<p>Even with images and videos as references, I found it hard to reproduce a web animation exactly. It takes a good eye for design, especially a feel for how things move.</p>
+<p>For comparison, I put each of my three animations in its own HTML file. In my experience, using HTML as a reference makes vibe coding much more accurate because code is what coding agents understand best. You can <a href="../../../motion/index.html">download the files</a> and try it yourself.</p>
+</article>
+</main>
+</body>
+</html>

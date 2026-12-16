@@ -1,0 +1,17 @@
+@import url("./fonts.css");
+@import url("./theme.css");
+@import url("./motion-shared.css");
+@import url("./motion-books.css");
+@import url("./motion-arc.css");
+@import url("./motion-stack.css");
+
+.download{
+  position:absolute;top:5%;left:4vw;z-index:15;display:flex;align-items:center;gap:8px;
+  padding:0 15px;height:40px;border:1px solid #23221e55;border-radius:22px;
+  background:#fff6;font-size:13px;font-weight:520
+}
+.download::before{content:"↓";font:18px Arial;border-bottom:1.5px solid;line-height:15px;padding-bottom:1px}
+.download:hover,.download:focus-visible{background:#23221e;color:white}
+.books .download{top:auto;bottom:12px;left:50%;transform:translateX(-50%);height:36px}
+.books{position:relative;padding-bottom:60px}
+header{z-index:1}

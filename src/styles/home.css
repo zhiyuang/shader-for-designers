@@ -67,6 +67,11 @@ a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
   margin-bottom:80px;padding-top:44px;border-top:1px solid var(--color-pencil)
 }
 .experiment img{display:block;width:100%;height:auto;transform:rotate(-2deg);box-shadow:0 3px 10px var(--color-book-shadow)}
+.cover-fan{display:grid;place-items:center;aspect-ratio:1;width:100%}
+.cover-fan img{grid-area:1/1;width:54%;border-radius:2px;transform-origin:50% 85%}
+.cover-fan img:first-child{transform:translateX(-12%) rotate(-15deg)}
+.cover-fan img:nth-child(2){transform:translateX(12%) rotate(15deg)}
+.cover-fan img:last-child{transform:translateY(-5%) rotate(-3deg)}
 .experiment h2{margin:12px 0;min-height:0;font:var(--weight-heading) clamp(1.4rem,3vw,2.8rem)/1.12 var(--font-text);letter-spacing:-.04em;text-wrap:balance}
 .experiment h2:lang(zh-CN){line-height:1.35;letter-spacing:-.02em}
 .experiment p{margin:0;max-width:60ch;color:var(--color-home-muted);line-height:1.65}
@@ -90,7 +95,7 @@ a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
   .folio-stage{max-width:410px;justify-self:center;margin-top:12px}
   .shelf-heading{margin-bottom:16px}
   .experiment{grid-template-columns:1fr;padding-top:30px}
-  .experiment img{width:75%;max-width:270px;justify-self:center}
+  .experiment>img,.cover-fan{width:75%;max-width:270px;justify-self:center}
 }
 @media(max-width:560px){main,.coursebar nav{width:calc(100% - 36px)}}
 

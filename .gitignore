@@ -18,6 +18,7 @@ __pycache__/
 
 # Generated browser scripts, Three.js license, and shared styles
 /assets/scripts/
+/assets/downloads/
 /assets/styles/
 
 # Generated homepages

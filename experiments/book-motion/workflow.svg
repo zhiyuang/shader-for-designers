@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 26" shape-rendering="crispEdges" fill="#152520">
+  <defs>
+    <g id="pal">
+      <path d="M1 0h10v1h1v8h-1v1H1V9H0V1h1z"/>
+      <path fill="#b5f95c" d="M1 1h10v8H1z"/>
+      <path d="M5 3h1v2H5zm4 0h1v2H9zM4 6h1v1H4zm1 1h4v1H5zm4-1h1v1H9z"/>
+    </g>
+    <path id="arrow" d="M0 3h10V2H9V1H8V0h2v1h1v1h1v1h1v1h-1v1h-1v1h-1v1H8V6h1V5h1V4H0z"/>
+    <path id="spark" fill="#ff9057" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
+  </defs>
+  <use href="#arrow" x="48" y="10"/>
+  <use href="#arrow" x="102" y="10"/>
+  <!-- Search a collection of reference clips. -->
+  <g transform="translate(11 1)">
+    <path fill="#152520" d="M2 6h6v2h7v13H2z"/>
+    <path fill="#ffb55d" d="M3 7h4v2h7v11H3z"/>
+    <path d="M5 10h11v9H5z"/><path fill="#fff9e6" d="M6 11h9v7H6z"/>
+    <path fill="#ff9057" d="M9 12v5l4-2.5z"/>
+    <use href="#pal" transform="translate(29 2) scale(-1 1)"/>
+    <path d="M20 12h2v7h-2zm5 0h2v7h-2zm-7 7h4v2h-4zm7 0h5v2h-5zM15 13h4v1h-4z"/>
+    <path d="M13 6h4V5h4v1h2v2h1v4h-1v2h-2v1h-4v-1h-2v-2h-1V8h1V7h-2z"/>
+    <path fill="#cde7ff" d="M16 8h1V7h4v1h1v4h-1v1h-4v-1h-1z"/>
+    <path fill="white" d="M17 8h2v1h-1v1h-1z"/>
+    <path d="M15 13h2v2h-2v2h-2v2h-2v-3h2v-2h2z"/>
+    <use href="#spark" x="7" y="1"/>
+  </g>
+  <!-- Code a prototype. -->
+  <g transform="translate(65 1)">
+    <use href="#pal" x="2" y="4"/>
+    <path d="M4 14h2v5H4zm5 0h2v5H9zm-7 5h4v2H2zm7 0h4v2H9z"/>
+    <path d="M12 8h17v11H12zM10 19h21v2H10z"/>
+    <path fill="#52569a" d="M13 9h15v9H13z"/>
+    <path fill="#fff9e6" d="M17 11h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h1v-1h1zm6 0h1v1h1v1h1v1h-1v1h-1v1h-1v-1h1v-1h1v-1h-1v-1h-1z"/>
+    <path fill="#ffb55d" d="M21 11h1v2h-1v2h-1v1h-1v-2h1v-2h1z"/>
+    <path fill="#c6c6eb" d="M11 19h19v1H11z"/>
+    <use href="#spark" x="17" y="1"/><use href="#spark" transform="translate(24 4) scale(.6)"/>
+  </g>
+  <!-- Adjust the timing by hand. -->
+  <g transform="translate(119 1)">
+    <use href="#pal" x="1" y="6"/>
+    <path d="M3 16h2v3h1v2H1v-2h2zm6 0h2v3h2v2H9z"/>
+    <path d="M15 4h15v17H15z"/><path fill="#fff9e6" d="M16 5h13v15H16z"/>
+    <path d="M17 8h11v1H17zm0 5h11v1H17zm0 4h11v1H17z"/>
+    <path fill="#ff9057" stroke="#152520" d="M23.5 6.5h3v4h-3zm-5 5h3v3h-3zm4 5h3v2h-3z"/>
+    <path d="M12 14h4v-1h3v2h-2v1h-5z"/><path fill="#b5f95c" d="M13 14h4v1h-4z"/>
+    <use href="#spark" x="8" y="0"/>
+  </g>
+</svg>

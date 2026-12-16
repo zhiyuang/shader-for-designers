@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion · Shader for Designers</title>
+  <link rel="icon" href="../assets/brand/favicon.svg">
+  <link rel="stylesheet" href="../assets/styles/motion.css">
+  <script defer src="../assets/scripts/motion.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../index.html" aria-label="返回课程首页">←</a>
+    <strong>Shader for Designers</strong>
+    <span>盖文 / Gavin</span>
+  </header>
+  <main>
+    <section id="books" class="books" aria-label="互动书架">
+      <div class="controls">
+        <div class="index" aria-label="选择课程"></div>
+        <button class="playback" aria-label="暂停自动播放"></button>
+      </div>
+      <div class="rack"></div>
+      <footer>
+        <button id="prev" aria-label="上一本">←</button>
+        <button id="open" aria-live="polite"><b></b><small></small></button>
+        <button id="next" aria-label="下一本">→</button>
+      </footer>
+      <a class="download" href="../assets/downloads/bookshelf.html" download>下载代码</a>
+    </section>
+    <section id="arc" aria-label="弧形课程轮播">
+      <div class="orbit"></div>
+      <div class="focus">
+        <div class="arc-heading">
+          <button class="back" aria-label="上一课">‹</button>
+          <h2></h2>
+          <button class="forward" aria-label="下一课">›</button>
+        </div>
+        <p></p>
+        <button class="details">课程详情</button>
+        <div class="dots" aria-label="选择课程"></div>
+      </div>
+      <button class="playback" aria-label="暂停自动播放"></button>
+      <a class="download" href="../assets/downloads/arc-carousel.html" download>下载代码</a>
+    </section>
+    <section id="stack" aria-label="堆叠课程卡片">
+      <button class="pile" aria-label="查看当前课程详情"></button>
+      <div class="stack-nav">
+        <button class="back" aria-label="上一课">←</button>
+        <button class="stack-title"><small></small><b></b></button>
+        <button class="forward" aria-label="下一课">→</button>
+      </div>
+      <button class="playback" aria-label="暂停自动播放"></button>
+      <a class="download" href="../assets/downloads/stacked-cards.html" download>下载代码</a>
+    </section>
+  </main>
+  <dialog aria-labelledby="title">
+    <button id="close" aria-label="返回动效" autofocus>←</button>
+    <article>
+      <div>
+        <small></small>
+        <h1 id="title"></h1>
+        <h2></h2>
+        <p></p>
+        <a>阅读课程 →</a>
+      </div>
+      <img alt="">
+    </article>
+  </dialog>
+</body>
+</html>

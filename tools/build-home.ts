@@ -3,14 +3,7 @@ import Mustache from 'mustache';
 import english from '../src/home/en.json' with { type: 'json' };
 import chinese from '../src/home/zh.json' with { type: 'json' };
 
-const shelf = [
-  ['01', 'what-is-a-shader', 'Pixels'],
-  ['02', 'coordinates-and-color', 'Coordinates'],
-  ['03', 'draw-a-circle', 'Distance'],
-  ['04', 'radial-gradients-and-feathering', 'Feathering'],
-  ['05', 'animation-and-interaction', 'Motion'],
-  ['06', 'dot-patterns', 'Dot Patterns'],
-] as const;
+import { shelf } from '../src/home/shelf.ts';
 
 export function buildHome() {
   const template = readFileSync('src/home/template.html', 'utf8');
@@ -29,6 +22,7 @@ export function buildHome() {
       switchPath: en ? '../index.html' : 'en/index.html',
       playgroundPath: root + 'lessons/playground/' + index,
       startPath: lessons[0].href,
+      motionArticlePath: root + 'experiments/book-motion/' + index,
       experimentPath: root + 'experiments/ink-wash/' + index,
     });
     writeFileSync(index, html);

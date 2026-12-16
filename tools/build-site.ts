@@ -9,7 +9,7 @@ const paths = new Set<string>();
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'site-dist';
 // Keep descriptive source folders and stable, numbered public URLs.
-const experimentIds: Record<string, string> = { 'ink-wash': '01' };
+const experimentIds: Record<string, string> = { 'ink-wash': '01', 'book-motion': '02' };
 function publicPath(path: string) {
   return path
     .replace(/^\/slides\/(\d\d-[^/]+)\/(en\/)?(?:dist\/)?/, '/$2lessons/$1/slides/')
@@ -41,7 +41,7 @@ function publishHtml(file: string) {
 function publish(file: string) {
   const destination = output + publicPath('/' + file);
   mkdirSync(dirname(destination), { recursive: true });
-  if (file.endsWith('.html')) writeFileSync(destination, publishHtml(file));
+  if (file.endsWith('.html') && !file.startsWith('assets/downloads/')) writeFileSync(destination, publishHtml(file));
   else copyFileSync(file, destination);
 }
 
@@ -60,7 +60,7 @@ function publishDirectory(directory: string) {
 rmSync(output, { recursive: true, force: true });
 publish('index.html');
 publish('assets/styles/fonts/MiSans-LICENSE.pdf');
-for (const directory of ['assets', 'en', 'lessons', 'slides', 'experiments']) publishDirectory(directory);
+for (const directory of ['assets', 'en', 'motion', 'lessons', 'slides', 'experiments']) publishDirectory(directory);
 
 writeFileSync(output + '/sitemap.xml', sitemap(paths));
 writeFileSync(output + '/robots.txt', `User-agent: *

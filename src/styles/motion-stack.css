@@ -1,0 +1,19 @@
+#stack{
+  position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;
+  min-height:100svh;gap:clamp(48px,9svh,110px);padding:100px 0 42px;
+  background:#e5e9ed url("../books/paper.svg");touch-action:pan-y;user-select:none
+}
+.pile{position:relative;width:min(22vw,34svh,360px);aspect-ratio:2/3;isolation:isolate;cursor:zoom-in}
+.pile img{
+  position:absolute;inset:0;width:100%;height:100%;border-radius:1.5% / 1%;pointer-events:none;
+  box-shadow:0 2px 4px #1c181622,0 8px 18px #1c18162b,0 18px 38px -16px #1c181639
+}
+.stack-nav{display:flex;align-items:center;gap:clamp(6px,3vw,52px);z-index:1}
+.stack-nav .back,.stack-nav .forward{font:24px Arial;width:44px;height:44px;border-radius:50%;border:1px solid #23221e55}
+.stack-nav .back:hover,.stack-nav .forward:hover{background:#23221e;color:white}
+.stack-title{display:grid;gap:8px;width:min(60vw,340px)}
+.stack-title small{font:500 13px var(--font-code);letter-spacing:.08em}
+.stack-title b{font-size:clamp(18px,4.8vw,32px);font-weight:520}
+@media(max-width:760px){
+  .pile{width:min(53vw,33svh)}
+}

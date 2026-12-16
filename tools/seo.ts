@@ -5,6 +5,16 @@ type Metadata = { title: string; description: string };
 type Page = { zh: Metadata; en?: Metadata };
 
 const pages: Record<string, Page> = {
+  '/experiments/02/': {
+    zh: {
+      title: '如何 Vibe Coding 网站里的动效',
+      description: '从一页会弯的软纸到整本硬页书，盖文用 Three.js 拆解翻页动效，再用同一套课程封面试做互动书架、弧形轮播和堆叠卡片。',
+    },
+    en: {
+      title: 'How to Vibe Code Website Animations',
+      description: 'Gavin builds a board book in Three.js and tries three more ways to animate the same six covers. Scrub the page turn and download the interactive examples.',
+    },
+  },
   '/experiments/01/': {
     en: {
       title: 'I painted an ink landscape with code and brought it into five design apps',
@@ -102,7 +112,7 @@ function escapeHtml(text: string) {
 }
 
 export function addSeo(html: string, path: string) {
-  if (path.includes('/slides/')) {
+  if (path === '/motion/' || path.includes('/slides/')) {
     // Legacy redirect pages may omit the opening head tag.
     return html.replace(/<head>|<html[^>]*>(?!\s*<head>)/i, '$&\n    <meta name="robots" content="noindex">');
   }

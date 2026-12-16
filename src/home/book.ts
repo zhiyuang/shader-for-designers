@@ -71,6 +71,32 @@ async function printSpread(entry: Element, index: number) {
   });
 }
 
+// Bend a single leaf along a circular arc. Preserve its length and keep the
+// bound edge fixed. A small twist lets the lower corner lead the upper one.
+function flexibleLeaf(thickness: number) {
+  const geometry = new T.BoxGeometry(W, H, thickness, 48, 12);
+  const points = geometry.getAttribute('position');
+  const flat = points.clone();
+  function bend(turn: number) {
+    const amount = Math.sin(Math.PI * turn);
+    const curvature = 1.65 * amount / W;
+    for (let j = 0; j < points.count; j++) {
+      const x = flat.getX(j) + W / 2, y = flat.getY(j), z = flat.getZ(j);
+      const start = amount * (.64 - .42 * y / H);
+      const angle = start - curvature * x;
+      points.setXYZ(j,
+        (Math.sin(start) - Math.sin(angle)) / curvature - W / 2 - z * Math.sin(angle),
+        y,
+        (Math.cos(angle) - Math.cos(start)) / curvature + z * Math.cos(angle),
+      );
+    }
+    points.needsUpdate = true;
+    geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
+  }
+  return { geometry, bend };
+}
+
 export async function create(stage: HTMLElement, entries: Element[], lost: () => void) {
   const spreads = await Promise.all(entries.map(printSpread));
   const coverArt = await artwork(stage.querySelector<HTMLImageElement>('.folio-poster')!);
@@ -100,7 +126,7 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
   const thickness = 0.012,
     paper = 0xfff3db;
   const last = entries.length - 1;
-  const boards: { i: number; hinge: T.Group; offset: number }[] = [];
+  const boards: { i: number; hinge: T.Group; board: T.Mesh<T.BoxGeometry>; offset: number }[] = [];
   const stock = new T.MeshStandardMaterial({ color: paper, roughness: 1 });
   let depth = 0;
   // Adjacent spreads share a double-sided leaf. The first
@@ -124,7 +150,7 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
     const hinge = new T.Group();
     hinge.add(board);
     binding.add(hinge);
-    boards.push({ i, hinge, offset: depth + gauge / 2 });
+    boards.push({ i, hinge, board, offset: depth + gauge / 2 });
     depth += gauge;
   }
   const floor = new T.Mesh(new T.PlaneGeometry(12, 12), new T.ShadowMaterial({ opacity: 0.15 }));
@@ -157,6 +183,9 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
   }
   const canvas = renderer.domElement;
   canvas.className = 'folio-canvas';
+  const comparison = stage.closest('#book')?.querySelector<HTMLCanvasElement>('.soft-page');
+  const preview = comparison?.getContext('2d');
+  const leaf = preview ? flexibleLeaf(thickness) : null;
   stage.append(canvas);
   stage.classList.add('has-3d');
   const ro = new ResizeObserver(resize);
@@ -169,7 +198,11 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
     camera.aspect = w / h;
     camera.zoom = Math.min(1.32, 1.06 * camera.aspect);
     camera.updateProjectionMatrix();
-    render();
+    if (preview) {
+      preview.canvas.width = canvas.width;
+      preview.canvas.height = canvas.height;
+      pose(elapsed);
+    } else render();
   }
   let frame = 0,
     active = true,
@@ -240,11 +273,25 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
     camera.position.x = 0.05 * (1 - coverHold);
     camera.position.y = -1.05 * (1 - coverHold);
     camera.lookAt(0, 0.04 * (1 - coverHold), 0.32);
+    // The article compares both versions at exactly the same camera and time.
+    if (preview && leaf) {
+      const board = boards[index + 1].board;
+      const rigid = board.geometry;
+      if (turn > 0 && turn < 1) {
+        leaf.bend(turn);
+        board.geometry = leaf.geometry;
+      }
+      render();
+      preview.clearRect(0, 0, canvas.width, canvas.height);
+      preview.drawImage(canvas, 0, 0);
+      board.geometry = rigid;
+      if (turn === 0 || turn === 1) return;
+    }
     render();
   }
   function tick(now: number) {
     if (!active || !running) return;
-    if (previous !== null) elapsed += Math.min(100, now - previous);
+    if (previous !== null) elapsed += Math.min(100, now - previous) * (preview ? .55 : 1);
     previous = now;
     pose(elapsed);
     frame = requestAnimationFrame(tick);
@@ -271,6 +318,7 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
     });
     spreads.flat().forEach((t) => t.dispose());
     coverTexture.dispose();
+    leaf?.geometry.dispose();
     shadowTex.dispose();
     light.shadow.dispose();
     renderer.dispose();
@@ -284,7 +332,13 @@ export async function create(stage: HTMLElement, entries: Element[], lost: () =>
     },
     { once: true },
   );
+  if (preview) elapsed = hold + opening + dwell + 120 + 750 * .4;
   resize();
-  pose(0);
-  return { setPlaying, dispose };
+  if (!preview) pose(0);
+  function seek(ms: number) {
+    elapsed = ms;
+    previous = null;
+    pose(ms);
+  }
+  return { setPlaying, dispose, seek, duration: total, get time() { return elapsed % total; } };
 }

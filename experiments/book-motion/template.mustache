@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{#en}}en{{/en}}{{^en}}zh-CN{{/en}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <link rel="icon" href="{{{base}}}assets/brand/favicon.svg">
+  <link rel="stylesheet" href="{{{base}}}assets/styles/book-article.css">
+  <script defer src="{{{base}}}assets/scripts/course-language.js"></script>
+  <script defer src="{{{base}}}assets/scripts/topbar.js"></script>
+  <script defer src="{{{base}}}assets/scripts/home-hero.js"></script>
+</head>
+<body>
+<header class="coursebar">
+  <nav aria-label="{{navigation}}">
+    <span class="brand"><a class="home-icon" href="{{{base}}}{{{edition}}}index.html" aria-label="{{homepage}}"><img width="26" height="26" src="{{{base}}}assets/brand/course-mark.png" alt=""></a><span>{{course}}</span></span>
+    <a class="playground-nav" target="_blank" rel="noopener" href="{{{base}}}motion/index.html">Motion</a>
+    <span class="rule"></span>
+    <a class="language" href="{{{other}}}" hreflang="{{#en}}zh-CN{{/en}}{{^en}}en{{/en}}">{{switchText}}</a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="lesson-head">
+    <div class="identity">
+      <p class="eyebrow">{{experimentLabel}} · 02</p>
+      <h1>{{title}}</h1>
+      <div class="deck-link"><span class="author"><img src="{{{base}}}slides/01-what-is-a-shader/assets/presenter.png" alt="">{{#en}}Gavin{{/en}}{{^en}}盖文{{/en}}</span></div>
+    </div>
+  </header>
+  {{{before}}}
+  <figure id="book">
+    <div class="comparison">
+      <div class="soft">
+        <b>{{#en}}Soft page · Recreated{{/en}}{{^en}}软页 · 复现版{{/en}}</b>
+        <canvas class="soft-page" aria-label="{{#en}}Flexible page{{/en}}{{^en}}软纸翻页{{/en}}"></canvas>
+      </div>
+      <div>
+        <b>{{#en}}Rigid page · Homepage{{/en}}{{^en}}硬页 · 首页版{{/en}}</b>
+        <div class="folio-stage" role="img" aria-label="{{book}}">
+          <img class="folio-poster" src="{{{base}}}assets/books/wireframe-cover.webp" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="book-timeline" hidden>
+      <button data-play="{{#en}}Play{{/en}}{{^en}}播放{{/en}}" data-pause="{{#en}}Pause{{/en}}{{^en}}暂停{{/en}}"></button>
+      <input type="range" value="0" aria-label="{{#en}}Book animation timeline{{/en}}{{^en}}翻书进度{{/en}}">
+    </div>
+    <div class="shelf" hidden>
+      {{#entries}}
+      <div class="entry"><span class="label">{{label}}</span><h2>{{title}}</h2><img class="book" src="{{{base}}}assets/books/{{id}}.webp" style="background-color:var(--color-book-{{id}}-bg)" alt=""><p>{{summary}}</p></div>
+      {{/entries}}
+    </div>
+  </figure>
+  {{{after}}}
+</article>
+</main>
+</body>
+</html>
