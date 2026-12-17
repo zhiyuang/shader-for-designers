@@ -6,12 +6,18 @@
 @import url("./motion-stack.css");
 
 .download{
-  position:absolute;top:5%;left:4vw;z-index:15;display:flex;align-items:center;gap:8px;
-  padding:0 15px;height:40px;border:1px solid #23221e55;border-radius:22px;
-  background:#fff6;font-size:13px;font-weight:520
+  position:absolute;top:24px;left:4vw;z-index:15;display:flex;align-items:center;gap:8px;
+  padding:0 16px;height:40px;border-radius:22px;
+  background:#263693;color:white;font-size:14px;font-weight:600
 }
 .download::before{content:"↓";font:18px Arial;border-bottom:1.5px solid;line-height:15px;padding-bottom:1px}
-.download:hover,.download:focus-visible{background:#23221e;color:white}
-.books .download{top:auto;bottom:12px;left:50%;transform:translateX(-50%);height:36px}
-.books{position:relative;padding-bottom:60px}
+.download:hover,.download:focus-visible{background:#171f5c}
+.books{position:relative}
+.books .download{left:calc(4vw + 52px)}
+#arc .playback,#stack .playback{top:24px}
 header{z-index:1}
+@media(max-width:680px){
+  header strong{position:static;transform:none;font-size:min(4vw,17px)}
+  .books .download{left:calc(4vw + 44px)}
+  .download{padding:0 12px;font-size:13px}
+}

@@ -1,4 +1,5 @@
 // Keep translations beside their sources and publish them under /en/.
+import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +9,15 @@ import { addSeo, origin, sitemap } from './seo.ts';
 const paths = new Set<string>();
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'site-dist';
+
+// Give browsers a fresh icon URL whenever the artwork changes.
+function iconLink(file: string) {
+  const version = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
+  return `<link rel="icon" type="image/svg+xml" href="/${file}?v=${version}">`;
+}
+const siteIcon = iconLink('assets/brand/favicon.svg');
+const readerIcon = iconLink('assets/brand/reader.svg');
+
 // Keep descriptive source folders and stable, numbered public URLs.
 const experimentIds: Record<string, string> = { 'ink-wash': '01', 'book-motion': '02' };
 function publicPath(path: string) {
@@ -35,7 +45,10 @@ function publishHtml(file: string) {
   });
   const path = publicPath(base.pathname).replace(/\/index\.html$/, '/');
   paths.add(path);
-  return addSeo(rewritten, path);
+  const withIcon = rewritten.includes('<link rel="icon"')
+    ? rewritten.replace(/<link rel="icon"[^>]*>/, tag => tag.includes('/reader.svg') ? readerIcon : siteIcon)
+    : rewritten.replace('<head>', '<head>\n  ' + siteIcon);
+  return addSeo(withIcon, path);
 }
 
 function publish(file: string) {
@@ -59,6 +72,7 @@ function publishDirectory(directory: string) {
 
 rmSync(output, { recursive: true, force: true });
 publish('index.html');
+copyFileSync('assets/brand/favicon.ico', output + '/favicon.ico');
 publish('assets/styles/fonts/MiSans-LICENSE.pdf');
 for (const directory of ['assets', 'en', 'motion', 'lessons', 'slides', 'experiments']) publishDirectory(directory);
 
