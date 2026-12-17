@@ -161,7 +161,6 @@ ${indent(sections.join('\n'), 6)}
     <link rel="icon" href="${assets}brand/reader.svg">
     <link rel="stylesheet" href="${lesson}article.css">
     <script defer src="${assets}scripts/course-language.js"></script>
-    <script defer src="${assets}scripts/course-analytics.js"></script>
     <script defer src="${assets}scripts/topbar.js"></script>
   </head>
   <body>

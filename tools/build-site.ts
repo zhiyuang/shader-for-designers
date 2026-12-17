@@ -48,7 +48,9 @@ function publishHtml(file: string) {
   const withIcon = rewritten.includes('<link rel="icon"')
     ? rewritten.replace(/<link rel="icon"[^>]*>/, tag => tag.includes('/reader.svg') ? readerIcon : siteIcon)
     : rewritten.replace('<head>', '<head>\n  ' + siteIcon);
-  return addSeo(withIcon, path);
+  // Run after the language redirect check. Standalone downloads bypass publishHtml.
+  const analytics = '<script defer src="/assets/scripts/course-analytics.js"></script>';
+  return addSeo(withIcon, path).replace(/<\/head>/i, analytics + '\n</head>');
 }
 
 function publish(file: string) {

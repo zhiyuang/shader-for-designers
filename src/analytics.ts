@@ -15,6 +15,20 @@ declare global {
 
   if (document.documentElement.dataset.redirecting) return;
   const language = document.documentElement.lang;
+  const path = location.pathname.replace(/\/index\.html$/, '/').replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '');
+  const playground = path === '/playground' || path === '/lessons/playground' || path === '/lessons/playground/en';
+  if (playground && language !== 'en' && new URLSearchParams(location.search).get('lang') === 'en') return;
+
+  const lesson = path.match(/^\/lessons\/(\d+)(?:-[^/]+)?(?:\/en)?$/);
+  const experiment = path.match(/^\/experiments\/(\d+)$/);
+  const page = {
+    language,
+    page_path: location.pathname,
+    $pathname: location.pathname,
+    $current_url: location.origin + location.pathname,
+    ...(lesson && { lesson_number: lesson[1] }),
+    ...(experiment && { experiment_number: experiment[1] }),
+  };
   const visitorKey = 'course.analytics.visitor';
   let visitorId: string;
   try {
@@ -24,12 +38,12 @@ declare global {
     visitorId = crypto.randomUUID();
   }
 
-  function capture(event: string, properties: Record<string, unknown>) {
+  function capture(event: string, properties: Record<string, unknown> = {}) {
     const payload = {
       api_key: projectToken,
       event,
       distinct_id: visitorId,
-      properties: { language, $process_person_profile: false, ...properties },
+      properties: { ...page, $process_person_profile: false, ...properties },
     };
     // A small keepalive request also works when a link navigates the current tab.
     fetch(new URL('/i/v0/e/', ingestHost), {
@@ -42,39 +56,28 @@ declare global {
     }).catch(() => {});
   }
 
-  if (['/', '/index.html', '/en', '/en/', '/en/index.html'].includes(location.pathname)) {
-    capture('homepage_viewed', {});
+  capture('$pageview');
+  if (!path) capture('homepage_viewed');
+  if (lesson) capture('lesson_viewed');
+  if (experiment) capture('experiment_viewed');
+  if (path === '/motion') capture('motion_viewed');
+  if (playground) {
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    const entrySource = !referrer ? 'direct_or_unknown' : referrer.origin === location.origin ? 'internal' : 'external';
+    capture('playground_viewed', { entry_source: entrySource });
   }
-
-  const coursePath = location.pathname.replace(/^\/en\//, '/');
-  if (/^\/lessons\/playground(?:\/en)?(?:\/index\.html|\/)?$/.test(coursePath)) {
-    // Legacy English links redirect before displaying the playground.
-    const redirectsToEnglish = language !== 'en' && new URLSearchParams(location.search).get('lang') === 'en';
-    if (!redirectsToEnglish) {
-      const referrer = document.referrer ? new URL(document.referrer) : null;
-      const entrySource = !referrer
-        ? 'direct_or_unknown'
-        : referrer.origin === location.origin
-          ? 'internal'
-          : 'external';
-      capture('playground_viewed', { entry_source: entrySource });
-    }
-  }
-
-  const lesson = coursePath.match(/^\/lessons\/(\d+)-[^/]+\/(?:en\/)?(?:index\.html)?$/);
-  const lessonProperties = lesson ? { lesson_number: lesson[1] } : {};
-  if (lesson) capture('lesson_viewed', lessonProperties);
 
   function trackCourseLink(event: MouseEvent) {
     if (!(event.target instanceof Element)) return;
     if (event.type === 'auxclick' && event.button !== 1) return;
-    if (event.target.closest('.github-link')) {
-      capture('github_clicked', {
-        page_path: location.pathname,
-        ...lessonProperties,
-      });
+    const link = event.target.closest<HTMLAnchorElement>('a[download]');
+    const motion = link?.pathname.match(/^\/assets\/downloads\/(bookshelf|arc-carousel|stacked-cards)\.html$/);
+    if (motion) {
+      capture('motion_downloaded', { motion_id: motion[1] });
+    } else if (event.target.closest('.github-link')) {
+      capture('github_clicked');
     } else if (lesson && event.target.closest('.playground-nav, .playground-link')) {
-      capture('playground_opened', lessonProperties);
+      capture('playground_opened');
     }
   }
   document.addEventListener('click', trackCourseLink);
