@@ -72,22 +72,19 @@
         <figure>
           <iframe loading="lazy" title="Final Result" src="../../../slides/07-grainy-gradient/en/index.html?embed=1#slide-1"></iframe>
         </figure>
-        <p>Hi everyone. Last time we drew 225 circles. Today we’ll make the dots much smaller, all the way down to a single pixel. Let’s see what that looks like.</p>
-        <p>Look at the patch of coral in the middle. Press and hold the mouse button. See how smoothly one color blends into the next. Release it, and a fine layer of grain appears. That’s the gradient we’re going to make today.</p>
-        <p>I’ll move the pointer slowly to the right. Pick a dark speck and watch it for a moment. <strong>Does it move to the right along with the light?</strong></p>
-        <p>The light’s over on the right now, but the speck is still where it started. Let’s take the grain away for a moment and see how to draw the gradient underneath.</p>
+        <p>Hello, everyone. Today we’ll look at how to make a grainy gradient in a shader.</p>
+        <p>You can see that we’ve taken the radial gradient we made earlier and added a little noise across the whole image. That grain gives it more texture.</p>
+        <p><strong>How did we get this effect?</strong></p>
         <div class="slide-heading">
           <h2 id="section-2"><span aria-hidden="true">02</span>Draw a Three-Color Radial Gradient</h2>
         </div>
         <figure>
           <iframe loading="lazy" title="Draw a Three-Color Radial Gradient" src="../../../slides/07-grainy-gradient/en/index.html?embed=1#slide-2"></iframe>
         </figure>
-        <p>We drew a radial gradient in Lesson 4. <strong>How do we add a third color?</strong></p>
-        <p>Let’s place the center near the bottom left, at <code>(0.13, 0.14)</code>. As before, we use <code>length(uv - center)</code> to find the distance from the current pixel to the center. Divide by the radius to get <code>d</code>. Here the radius is <code>1.0</code>.</p>
-        <p>Look from the bottom left toward the top right. The gold gradually turns coral, and farther out the coral turns deep purple.</p>
-        <p>We’ll draw that in two passes through <code>mix()</code>. First, use <code>smoothstep(0.0, 0.56, d)</code> to tell <code>mix()</code> how much to blend the gold toward coral.</p>
-        <p>Then take <strong>the color we just mixed</strong> and blend it toward deep purple. This transition starts at a distance of <code>0.5</code>. By <code>0.96</code>, the color is entirely purple.</p>
-        <p>That’s our gradient. Now let’s look at the grain on its own.</p>
+        <p>Let’s start with a quick review. <strong>How did we make the radial gradient?</strong></p>
+        <p>We subtracted the coordinates of the center from the coordinates of the current fragment, then used <code>length(uv - center)</code> to find the distance between them. We used that distance with <code>smoothstep()</code> to create two transitions, one on the inside and one on the outside.</p>
+        <p>The inner gradient goes from golden yellow to orange. The outer one goes from orange to deep purple. Mix those colors together and we get the result you see here.</p>
+        <p><strong>How can we add some grain to this image?</strong></p>
         <div class="slide-heading">
           <h2 id="section-3"><span aria-hidden="true">03</span>Give Each Pixel a Random Value</h2>
         </div>
@@ -101,17 +98,11 @@
             <span>Click blank space<br> to continue</span>
           </figcaption>
         </figure>
-        <p>Take away the colors underneath and we’re left with a field of tiny black and white dots.</p>
-        <p>Look at the line <code>float gray = hash(gl_FragCoord.xy);</code>. We pass the pixel’s coordinates to the <code>hash()</code> function above. It gives us a number from 0 up to, but never including, 1.</p>
-        <p>We use that same number for red, green and blue. The closer it is to 0, the darker the pixel. The closer it is to 1, the lighter the pixel. One pixel might be bright and its neighbor quite dark.</p>
-        <p><strong>If the values are random, will the dots change places when we run the shader again?</strong></p>
-        <p>Click Run Shader. Click it again. The picture hasn’t changed at all.</p>
-        <p>Click the background to look at the three lines inside the function.</p>
-        <p>There are many ways to write a <code>hash()</code> function. We’ve picked one of them here. You can leave the numbers and the formula on the slide. For now, remember that we give it a coordinate and get a number that looks random. <strong>The same coordinates give us the same number every time.</strong></p>
-        <p>On the first line, <code>pixel.xyx</code> gives us three numbers, the horizontal coordinate, the vertical coordinate and the horizontal coordinate again. Multiply each by <code>0.1031</code>, then use <code>fract()</code> from last time to keep the fractional parts. That gives us <code>p</code>.</p>
-        <p>The second line is a little longer. Let’s start with what it does. We use <code>dot()</code> to get a single number and add it to each of the three components of <code>p</code>.</p>
-        <p>Finally, add the first two components, multiply the sum by the third and take the fractional part again. That’s the gray value we used to draw the noise.</p>
-        <p><strong>How does <code>dot()</code> turn those inputs into a single number?</strong></p>
+        <p>What we’re doing is adding lots of random black and white dots to the screen. <strong>How do we generate random values that make the image look irregular, with no obvious pattern?</strong></p>
+        <p>We’re going to use a hash function. There are many ways to write one, and quite a few are common in shader programming. We’ve picked one of those here.</p>
+        <p>We can put the details aside for a moment. This function uses <code>fract()</code> twice and <code>dot()</code> once. Let’s look at the result first. The noise on the screen looks random and scattered. There’s no obvious pattern, which is just what we want.</p>
+        <p>We pass <strong>the coordinates of the current fragment</strong>, <code>gl_FragCoord.xy</code>, to <code>hash()</code>. It returns a number between 0 and 1. We use that number to build an RGB color, and that gives us the random dots you see here.</p>
+        <p>We can leave the specific numbers in this hash function for now. There are plenty of implementations to refer to. Let’s take a closer look at one function in there. <strong>What does <code>dot()</code> mean?</strong></p>
         <div class="slide-heading">
           <h2 id="section-4"><span aria-hidden="true">04</span>Calculate the Dot Product with dot()</h2>
         </div>
@@ -125,14 +116,11 @@
             <span>Click blank space<br> to continue</span>
           </figcaption>
         </figure>
-        <p>Let’s call the two vectors <code>a</code> and <code>b</code>. Look at the first column on the left. Multiply <code>a.x</code> by <code>b.x</code>. In the next column, multiply <code>a.y</code> by <code>b.y</code>. Do the same for the third column. Add the three numbers along the bottom and you have the dot product.</p>
-        <p>Click the background and let’s try it with some numbers.</p>
-        <p>In the first column, <code>0.5</code> times <code>0.5</code> gives us <code>0.25</code>. In the second, <code>0.4</code> times <code>0.25</code> gives us <code>0.1</code>. In the third, <code>0.6</code> times <code>0.25</code> gives us <code>0.15</code>. They add up to exactly <code>0.5</code>.</p>
-        <p>That little square on the right is a single pixel, magnified. Here we’re using the dot product directly as its gray value, so it’s a medium gray.</p>
-        <p><strong>If I drag <code>a.x</code> down to 0, will the pixel turn black?</strong></p>
-        <p>The first column drops to 0, but the other two still add up to <code>0.25</code>. The pixel is still a little bright. Drag the slider to 1 and the first column goes up to <code>0.5</code>. Add the other <code>0.25</code> and the pixel gets much lighter.</p>
-        <p>Now look back at <code>dot(p, p.yzx + 33.33)</code>. Here <code>a</code> is simply <code>p</code>. To get <code>b</code>, rearrange the components of <code>p</code> in the order <code>y</code>, <code>z</code>, <code>x</code>, then add <code>33.33</code> to each.</p>
-        <p>Inside <code>hash()</code>, we still have a little work to do. We add the dot product to each component of <code>p</code>, then use the last line to calculate the gray value.</p>
+        <p><code>dot()</code> takes two vectors and returns a single number. It <strong>multiplies the matching components and adds the results together</strong>. In vector math, we call this the dot product.</p>
+        <p>Look at the diagram on the left. Multiply the two <code>x</code> components together, then the two <code>y</code> components and the two <code>z</code> components. Add those three products together and you get the value returned by <code>dot(a, b)</code>.</p>
+        <p>Here’s a small example. <strong>If I change the <code>x</code> component of the first vector, what happens to the color of the output pixel?</strong></p>
+        <p>Watch what happens as I adjust <code>a.x</code>. As the dot product gets smaller, the pixel gets closer to black. When I turn it back up, the pixel gets closer to white.</p>
+        <p>OK, that’s a quick introduction to <code>dot()</code>.</p>
         <div class="slide-heading">
           <h2 id="section-5"><span aria-hidden="true">05</span>Add Grain to the Gradient</h2>
         </div>
@@ -146,40 +134,37 @@
             <span>Click blank space<br> to continue</span>
           </figcaption>
         </figure>
-        <p>Let’s put those two pieces of code together. First we calculate the gradient color, <code>color</code>, then the gray value of the noise, <code>gray</code>. Let’s try adding them.</p>
-        <p>There’s the grain. But look at the deep purple area in the top right. Parts of it are almost white now. <strong>Why did the whole image get brighter?</strong></p>
-        <p>The smallest value of <code>gray</code> is 0. Even a black speck only adds 0, leaving the color underneath unchanged. Every other value adds light.</p>
-        <p><strong>How can we make some pixels lighter and others darker?</strong></p>
-        <p>Click the background. We’ve changed just one thing. We subtract <code>0.5</code> from <code>gray</code>.</p>
-        <p>If the gray value was <code>0.8</code>, we’re left with <code>0.3</code>, so the pixel gets lighter. If it was <code>0.2</code>, we get <code>-0.3</code>, so the pixel gets darker. At exactly <code>0.5</code>, the color underneath stays the same.</p>
-        <p>Look at the top right again. We can see the deep purple now, though the grain still looks a little heavy.</p>
+        <p><strong>How do we add the grain to our original image?</strong></p>
+        <p>All we have to do is call <code>hash()</code> with the current fragment’s coordinates and add the result to the color we already have for that fragment. That’s what <code>color += gray;</code> does.</p>
+        <p>But look at the image on the left. The grain is so bright and strong that it’s starting to drown out the original colors. Let’s bring the gray value down a little.</p>
+        <p>Once we subtract <code>0.5</code>, the image looks more balanced. We can see the original gradient underneath again.</p>
+        <p>We can also introduce a few variables here to give ourselves more control as we adjust the image.</p>
         <div class="slide-heading">
           <h2 id="section-6"><span aria-hidden="true">06</span>Control Grain Strength</h2>
         </div>
         <figure>
           <iframe loading="lazy" title="Control Grain Strength" src="../../../slides/07-grainy-gradient/en/index.html?embed=1#slide-6"></iframe>
         </figure>
-        <p>Let’s multiply everything inside the parentheses by a number called <code>strength</code>. We can adjust it with the slider below the image.</p>
-        <p>Drag it all the way to the left. Multiply by 0 and the grain disappears. Slowly move it to the right. At <code>0.1</code> you can just see the grain in that patch of coral. At <code>0.21</code> it looks much like the opening demo.</p>
-        <p>Take the pixel where we added <code>0.3</code>. With the strength at <code>0.1</code>, we’re adding just <code>0.03</code>. Drag the slider all the way to 1 and we’re back to what we saw on the previous slide.</p>
-        <p>As we move the slider back and forth, the grain stands out and fades away. <strong>What should we change to make each speck bigger?</strong></p>
+        <p>Let’s add a <code>uniform</code> variable called <code>strength</code> and control it with a slider. We multiply the noise value from the previous slide by the value we pass in, giving us <code>(gray - 0.5) * strength</code>.</p>
+        <p>Here we’re multiplying by <code>0.21</code>. See how the grain recedes into the background.</p>
+        <p>Let’s turn up the strength. Now it feels like grain is covering the whole screen. Let’s bring it back down. <strong>When the strength reaches 0, the grain disappears.</strong></p>
+        <p>At just over <code>0.2</code>, where we started, the grain looks about right. The image feels more balanced.</p>
+        <p>We can adjust the size of the grain as well as its strength.</p>
         <div class="slide-heading">
           <h2 id="section-7"><span aria-hidden="true">07</span>Control Grain Size</h2>
         </div>
         <figure>
           <iframe loading="lazy" title="Control Grain Size" src="../../../slides/07-grainy-gradient/en/index.html?embed=1#slide-7"></iframe>
         </figure>
-        <p>Keep the strength on the right at <code>0.21</code>. Let’s move just the slider on the left.</p>
-        <p>Start at 1. Each pixel is a grain. Move it to 4 and the texture gets coarser. Let’s take it all the way to 32. Now you can see the little squares that make up the image.</p>
-        <p><strong>Remember how we figured out which cell a pixel belonged to last time?</strong></p>
-        <p>Here’s <code>floor()</code> again. Set the grain size back to 4 and look at <code>floor(gl_FragCoord.xy / grainSize)</code>.</p>
-        <p>Take the bottom row. The centers of the first four pixels have horizontal coordinates of <code>0.5</code>, <code>1.5</code>, <code>2.5</code> and <code>3.5</code>. Divide each by 4 and round down. All four give us 0. It’s only at the fifth pixel, when we divide <code>4.5</code> by 4 and round down, that we get 1.</p>
-        <p>The same goes for the vertical coordinate. All 16 pixels in the four rows and four columns at the bottom left have the same cell coordinates, <code>(0, 0)</code>.</p>
-        <p>On the next line we pass the cell coordinates, <code>cell</code>, to <code>hash()</code>. Those 16 pixels all share the same input, so <strong>we adjust their brightness by exactly the same amount</strong>. Together they look like one larger grain.</p>
-        <p>Keep the size at 4 and move the strength slider again. The squares stay the same size. What changes is how much lighter or darker each square looks than the gradient underneath.</p>
-        <p>Let’s go back to our opening question. <strong>Why did the grain stay put when the light moved to the right?</strong></p>
-        <p>Moving the pointer changes the center of the gradient. We calculate the grain from the pixel’s position on the screen. The pixel is still in the same cell, so the coordinates we pass to <code>hash()</code> haven’t changed.</p>
-        <p>Last time we drew a circle in each cell. Today we changed the brightness of each cell just a little. Try making the grains bigger, then slowly lower the strength and see when the squares disappear from view.</p>
+        <p><strong>Do you remember the <code>floor()</code> function from last time?</strong></p>
+        <p>We can use <code>floor()</code> to divide the whole image into lots of little blocks. We’ll use <code>grainSize</code> for the size of each block and give it a slider too.</p>
+        <p>Now that we have blocks, we can hash each one. <strong>What does that mean?</strong></p>
+        <p>Before, we generated a random noise value for each fragment, or each pixel. Now we pass the block coordinates, <code>cell</code>, to <code>hash()</code>. <strong>Every fragment in the same block gets the same noise value.</strong></p>
+        <p>Let’s see what that looks like. I’ll turn up the grain size a little. Now it’s easy to see. The noise value is the same across each of those big squares, so the whole image starts to look like a mosaic.</p>
+        <p>Let’s bring it back down. At 1, each fragment gets its own noise value again. When we set it to 4 earlier, each block was four pixels across and four pixels tall. All 16 pixels share one noise value.</p>
+        <p>Now that we can adjust both the size and the strength of the grain, we can fine-tune the image a little at a time.</p>
+        <p>Look at how close we are to the effect we started with. We’ve added grain to the original gradient, and there’s our grainy gradient.</p>
+        <p>OK, that’s it for today. Thanks, everyone.</p>
         <nav class="related-lessons" aria-labelledby="related-lessons">
           <h2 id="related-lessons">Keep learning</h2>
           <div><a href="../../06-dot-patterns/en/index.html"><small>Lesson 06</small>Dot Patterns</a><a href="../../05-animation-and-interaction/en/index.html"><small>Lesson 05</small>Animation and Interaction</a></div>
