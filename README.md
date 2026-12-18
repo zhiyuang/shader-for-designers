@@ -20,6 +20,7 @@ The article links open the published course. The source and deck links point to 
 | 04 · Radial Gradients and Feathering | [中文](https://shaders.work/lessons/04/) · [EN](https://shaders.work/en/lessons/04/) | [中文](lessons/04-radial-gradients-and-feathering/README.md) · [EN](lessons/04-radial-gradients-and-feathering/en/README.md) | [中文](slides/04-radial-gradients-and-feathering/dist/index.html) · [EN](slides/04-radial-gradients-and-feathering/en/index.html) |
 | 05 · Animation and Interaction | [中文](https://shaders.work/lessons/05/) · [EN](https://shaders.work/en/lessons/05/) | [中文](lessons/05-animation-and-interaction/README.md) · [EN](lessons/05-animation-and-interaction/en/README.md) | [中文](slides/05-animation-and-interaction/index.html) · [EN](slides/05-animation-and-interaction/en/index.html) |
 | 06 · Dot Patterns | [中文](https://shaders.work/lessons/06/) · [EN](https://shaders.work/en/lessons/06/) | [中文](lessons/06-dot-patterns/README.md) · [EN](lessons/06-dot-patterns/en/README.md) | [中文](slides/06-dot-patterns/index.html) · [EN](slides/06-dot-patterns/en/index.html) |
+| 07 · Grainy Gradient | [中文](https://shaders.work/lessons/07/) · [EN](https://shaders.work/en/lessons/07/) | [中文](lessons/07-grainy-gradient/README.md) · [EN](lessons/07-grainy-gradient/en/README.md) | [中文](slides/07-grainy-gradient/index.html) · [EN](slides/07-grainy-gradient/en/index.html) |
 
 ## Try a shader
 
@@ -71,6 +72,7 @@ The site uses Plus Jakarta Sans, Xiaomi [MiSans VF](https://hyperos.mi.com/font/
 | 04 · 径向渐变与羽化 | [中文](https://shaders.work/lessons/04/) · [EN](https://shaders.work/en/lessons/04/) | [中文](lessons/04-radial-gradients-and-feathering/README.md) · [EN](lessons/04-radial-gradients-and-feathering/en/README.md) | [中文](slides/04-radial-gradients-and-feathering/dist/index.html) · [EN](slides/04-radial-gradients-and-feathering/en/index.html) |
 | 05 · 动效和交互 | [中文](https://shaders.work/lessons/05/) · [EN](https://shaders.work/en/lessons/05/) | [中文](lessons/05-animation-and-interaction/README.md) · [EN](lessons/05-animation-and-interaction/en/README.md) | [中文](slides/05-animation-and-interaction/index.html) · [EN](slides/05-animation-and-interaction/en/index.html) |
 | 06 · 波浪点阵 | [中文](https://shaders.work/lessons/06/) · [EN](https://shaders.work/en/lessons/06/) | [中文](lessons/06-dot-patterns/README.md) · [EN](lessons/06-dot-patterns/en/README.md) | [中文](slides/06-dot-patterns/index.html) · [EN](slides/06-dot-patterns/en/index.html) |
+| 07 · 噪点渐变 | [中文](https://shaders.work/lessons/07/) · [EN](https://shaders.work/en/lessons/07/) | [中文](lessons/07-grainy-gradient/README.md) · [EN](lessons/07-grainy-gradient/en/README.md) | [中文](slides/07-grainy-gradient/index.html) · [EN](slides/07-grainy-gradient/en/index.html) |
 
 ### 动手试一试
 

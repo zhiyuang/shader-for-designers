@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grainy Gradient · Shader for Designers 07</title>
+  <link rel="stylesheet" href="../src/cover.css">
+  <script defer src="../../shared/shader-program.js"></script>
+  <script defer src="../runtime/presentation.js"></script>
+</head>
+<body>
+  <main>
+    <section id="cover" aria-label="Lesson 7 cover">
+      <header>
+        <p><span class="episode">07</span><span>Shader for<br>Designers</span></p>
+        <h1>Grainy Gradient</h1>
+      </header>
+      <img src="../src/gradient.png" alt="Fine grain over a gradient from gold through coral to deep purple">
+    </section>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Final Result</h2>
+      <figure>
+        <canvas width="800" height="800" aria-label="A grainy gradient with a light source that follows the pointer"></canvas>
+        <figcaption>Move the pointer to shift the light. Press and hold to see the gradient without grain.</figcaption>
+      </figure>
+    </section>
+    <section id="gradient" class="code-slide" hidden aria-labelledby="gradient-title">
+      <h2 id="gradient-title">Draw a Three-Color Radial Gradient</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="A gold, coral and deep purple gradient centered near the lower left"></canvas>
+        <figcaption>The farther from the center, the deeper the purple.</figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="gradient-source">Fragment Shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="gradient-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+    <section id="random" class="code-slide" hidden aria-labelledby="random-title">
+      <h2 id="random-title">Give Each Pixel a Random Value</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="Noise made of pixels in different shades of gray"></canvas>
+        <figcaption>Values near 0 look black. Values near 1 look white.</figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="random-source">Fragment Shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="random-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+        <ol class="hash-steps" hidden>
+          <li>Arrange the coordinates as (x, y, x), multiply by 0.1031 and keep the fractional parts.</li>
+          <li>Mix the components with a dot product and add the result to each component.</li>
+          <li>Add the first two components, multiply by the third and keep the fractional part.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="dot" class="code-slide" hidden aria-labelledby="dot-title">
+      <h2 id="dot-title">Calculate the Dot Product with dot()</h2>
+      <figure>
+        <div class="dot-diagram" role="img" aria-label="Multiply matching components of two vectors and add the three products">
+          <div class="dot-columns"><span>x</span><span>y</span><span>z</span></div>
+          <div class="dot-columns vector-a"><span>a.x</span><span>a.y</span><span>a.z</span></div>
+          <div class="dot-columns"><span>×</span><span>×</span><span>×</span></div>
+          <div class="dot-columns vector-b"><span>b.x</span><span>b.y</span><span>b.z</span></div>
+          <div class="dot-columns products"><span>a.x × b.x</span><span>a.y × b.y</span><span>a.z × b.z</span></div>
+          <div class="dot-total">= <strong>dot(a, b)</strong></div>
+        </div>
+        <figcaption>Multiply matching components, then add the products.</figcaption>
+      </figure>
+      <div class="dot-intro">
+        <h3>dot(a, b)</h3>
+        <p>Takes two vectors of the same dimension and returns a single number.</p>
+        <p class="equation">a.x × b.x + a.y × b.y + a.z × b.z</p>
+        <p>In hash() on the previous slide, a is p. To get b, reorder the components of p as y, z, x and add 33.33 to each.</p>
+        <p>Add the dot product to each component of p. The final fract() gives the pixel’s gray value.</p>
+      </div>
+      <div class="dot-demo code-panel" hidden>
+        <p>Use the dot product as the gray value of one pixel.</p>
+        <label for="dot-x">a.x <input id="dot-x" type="range" min="0" max="1" step="0.1" value="0.5"><span>0.50</span></label>
+        <h3><label for="dot-source">Fragment Shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="dot-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+        <div class="pixel-output"><canvas width="1" height="1" aria-label="One magnified pixel"></canvas><span></span></div>
+      </div>
+    </section>
+    <section id="overlay" class="code-slide" hidden aria-labelledby="overlay-title">
+      <h2 id="overlay-title">Add Grain to the Gradient</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="A three-color gradient with grayscale noise"></canvas>
+        <figcaption>Adding the gray value brightens the whole image.</figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="overlay-source">Fragment Shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="overlay-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+    <section id="strength" class="code-slide" hidden aria-labelledby="strength-title">
+      <h2 id="strength-title">Control Grain Strength</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="A three-color gradient with adjustable grain strength"></canvas>
+        <figcaption>
+          <label for="grain-strength">Strength</label>
+          <input id="grain-strength" data-uniform="strength" type="range" min="0" max="1" step="0.01" value="0.21">
+          <output for="grain-strength">0.21</output>
+        </figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="strength-source">Fragment Shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="strength-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+    <section id="size" class="code-slide" hidden aria-labelledby="size-title">
+      <h2 id="size-title">Control Grain Size</h2>
+      <figure>
+        <canvas width="1200" height="1200" aria-label="A three-color gradient with adjustable grain size and strength"></canvas>
+        <figcaption>
+          <label for="grain-size">Size</label>
+          <input id="grain-size" data-uniform="grainSize" type="range" min="1" max="32" step="1" value="4">
+          <output for="grain-size">4 px</output>
+          <label for="size-strength">Strength</label>
+          <input id="size-strength" data-uniform="strength" type="range" min="0" max="1" step="0.01" value="0.21">
+          <output for="size-strength">0.21</output>
+        </figcaption>
+      </figure>
+      <div class="code-panel">
+        <h3><label for="size-source">Fragment Shader</label></h3>
+        <pre><code aria-hidden="true"></code><textarea id="size-source" wrap="off" spellcheck="false" autocapitalize="off"></textarea></pre>
+        <button type="button">Run Shader</button>
+        <output role="status"></output>
+      </div>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="Slide navigation">
+    <button id="previous" hidden>← Previous</button>
+    <button id="next">Next →</button>
+  </nav>
+  <span id="counter" hidden></span>
+  <button id="fullscreen" hidden>Fullscreen</button>
+</body>
+</html>

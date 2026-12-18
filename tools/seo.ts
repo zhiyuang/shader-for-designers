@@ -95,6 +95,16 @@ const pages: Record<string, Page> = {
       description: 'Tile a circle with fract(), identify each cell with floor(), and animate the radii with sin() to send a wave across a grid of dots.',
     },
   },
+  '/lessons/07/': {
+    zh: {
+      title: '用 GLSL 绘制噪点渐变',
+      description: '用 hash() 给三色径向渐变添加噪点，用 floor() 控制颗粒大小，再调整噪点强度。移动光源，观察为什么颗粒留在原地。',
+    },
+    en: {
+      title: 'Grainy Gradients in GLSL',
+      description: 'Add grain to a three-color radial gradient with hash(). Adjust grain size and strength independently and see why the texture stays still as the light moves.',
+    },
+  },
   '/playground/': {
     zh: {
       title: '在线 GLSL 着色器编辑器 · Shader Playground',

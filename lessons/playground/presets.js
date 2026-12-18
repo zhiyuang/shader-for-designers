@@ -36,6 +36,46 @@ const presets = [
     "source": "#version 300 es\nprecision highp float;\n\nuniform vec2 uResolution;\nout vec4 outColor;\nuniform float uTime;\n\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / uResolution;\n  float count = 15.0;\n  vec2 grid = uv * count;\n  vec2 id = floor(grid);\n  vec2 cell = fract(grid);\n\n  float phase = id.x * 0.70 + id.y * 0.42;\n  float wave = sin(phase - 6.2831853 * uTime / 4.0);\n  float radius = 0.22 + 0.13 * wave;\n  float d = length(cell - 0.5);\n  float px = 0.5 * count / uResolution.y;\n  float mask = smoothstep(radius - px, radius + px, d);\n  vec3 paper = vec3(0.97, 0.88, 0.65);\n  vec3 dark = vec3(0.16, 0.15, 0.48);\n  vec3 light = vec3(0.31, 0.28, 0.69);\n  vec3 ink = mix(dark, light, radius / 0.35);\n  outColor = vec4(mix(ink, paper, mask), 1.0);\n}"
   },
   {
+    folder: "07-grainy-gradient",
+    en: "Grainy Gradient",
+    zh: "噪点渐变",
+    hint: { en: "Try changing grainSize from 4.0 to 16.0.", zh: "试试把 grainSize 从 4.0 改成 16.0。" },
+    source: `#version 300 es
+precision highp float;
+
+uniform vec2 uResolution;
+out vec4 outColor;
+
+const float grainSize = 4.0;
+const float strength = 0.21;
+
+float hash(vec2 pixel) {
+  vec3 p = fract(pixel.xyx * 0.1031);
+  p += dot(p, p.yzx + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
+
+void main() {
+  vec2 center = vec2(0.13, 0.14);
+  float radius = 1.0;
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  float d = length(uv - center) / radius;
+
+  vec3 gold = vec3(1.0, 0.93, 0.68);
+  vec3 coral = vec3(1.0, 0.46, 0.34);
+  vec3 plum = vec3(0.17, 0.08, 0.22);
+
+  float inner = smoothstep(0.0, 0.56, d);
+  float outer = smoothstep(0.5, 0.96, d);
+  vec3 color = mix(gold, coral, inner);
+  color = mix(color, plum, outer);
+  vec2 cell = floor(gl_FragCoord.xy / grainSize);
+  float gray = hash(cell);
+  color += (gray - 0.5) * strength;
+  outColor = vec4(color, 1.0);
+}`
+  },
+  {
     experiment: "mesh-gradient",
     en: "Mesh Gradient",
     zh: "网格渐变",

@@ -47,6 +47,11 @@
       "label": "Lesson 06",
       "title": "Dot Patterns",
       "summary": "Repeat a circle in a grid and vary the radii to create a traveling wave."
+    },
+    "07": {
+      "label": "Lesson 07",
+      "title": "Grainy Gradient",
+      "summary": "Add grain to a three-color gradient and adjust its size and strength independently."
     }
   }
 }

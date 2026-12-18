@@ -5,4 +5,5 @@ export const shelf = [
   ['04', 'radial-gradients-and-feathering', 'Feathering'],
   ['05', 'animation-and-interaction', 'Motion'],
   ['06', 'dot-patterns', 'Dot Patterns'],
+  ['07', 'grainy-gradient', 'Grainy Gradient'],
 ] as const;
