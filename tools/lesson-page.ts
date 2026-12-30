@@ -14,6 +14,7 @@ const reveals: Record<string, number[]> = {
   '06': [3, 4, 5, 6, 7],
   '07': [3, 4, 5],
   '08': [3, 4, 5, 6, 7, 8],
+  '09': [2, 3, 4, 5, 6],
 };
 
 function escape(value: string) {
@@ -91,7 +92,7 @@ export function renderPage(current: Lesson, course: Lesson[], en: boolean) {
   const contents = en ? 'Contents' : '本课目录';
   const cover = first && !en
     ? `<img src="${deckDir}assets/course-cover.webp" width="1920" height="1080" alt=""><div>给设计师的<br><b>shader</b> 课程</div>`
-    : `<img src="cover.png" width="${first ? 960 : 1920}" height="${first ? 540 : 1080}" alt="">`;
+    : `<img src="${id === '09' ? lesson : ''}cover.png" width="${first ? 960 : 1920}" height="${first ? 540 : 1080}" alt="">`;
   const presenter = slides + '01-what-is-a-shader/assets/presenter.png';
   const links = course.map(item => {
     const active = item === current ? ' aria-current="page"' : '';

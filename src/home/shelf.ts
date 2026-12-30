@@ -7,4 +7,5 @@ export const shelf = [
   ['06', 'dot-patterns', 'Dot Patterns'],
   ['07', 'grainy-gradient', 'Grainy Gradient'],
   ['08', 'flowing-gradient', 'Flowing Gradient'],
+  ['09', 'image-grayscale', 'Grayscale'],
 ] as const;

@@ -56,6 +56,7 @@ h2{font-weight:var(--weight-heading);margin:4px 0 12px;font-size:clamp(.88rem,1.
 .book-06{background:var(--color-book-06-bg);color:var(--color-book-06-text)}
 .book-07{background:var(--color-book-07-bg);color:var(--color-book-07-text)}
 .book-08{background:var(--color-book-08-bg);color:var(--color-book-08-text)}
+.book-09{background:var(--color-book-09-bg);color:var(--color-book-09-text)}
 .entry p{color:var(--color-home-muted);font-size:.88rem;line-height:1.5;margin:14px 0 0}.entry:hover .book,.entry:focus-visible .book{transform:translateY(-4px);box-shadow:4px 10px 15px var(--color-book-hover-shadow)}
 a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
 @media(max-width:820px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}main{width:calc(100% - 40px)}}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Converting an Image to Grayscale · Shader for Designers</title>
+    <link rel="icon" href="../../../assets/brand/reader.svg">
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../../../assets/scripts/course-language.js"></script>
+    <script defer src="../../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="Course navigation">
+        <span class="brand">
+          <a class="home-icon" href="../../../en/index.html" aria-label="Course homepage"><img width="26" height="26" src="../../../assets/brand/reader.svg" alt=""></a>
+          <span>Shader for Designers</span>
+        </span>
+        <a class="playground-nav" target="_blank" rel="noopener" href="../../playground/en/index.html?lesson=09" lang="en">Playground</a>
+        <details class="picker">
+          <summary>Lesson 09<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../../01-what-is-a-shader/en/"><small>01</small>What Is a Shader?</a>
+            <a href="../../02-coordinates-and-color/en/"><small>02</small>Coordinates and Color</a>
+            <a href="../../03-draw-a-circle/en/"><small>03</small>Drawing a Circle</a>
+            <a href="../../04-radial-gradients-and-feathering/en/"><small>04</small>Radial Gradients and Feathering</a>
+            <a href="../../05-animation-and-interaction/en/"><small>05</small>Animation and Interaction</a>
+            <a href="../../06-dot-patterns/en/"><small>06</small>Dot Patterns</a>
+            <a href="../../07-grainy-gradient/en/"><small>07</small>Grainy Gradient</a>
+            <a href="../../08-flowing-gradient/en/"><small>08</small>Flowing Gradient</a>
+            <a href="../../09-image-grayscale/en/" aria-current="page"><small>09</small>Converting an Image to Grayscale</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="../" hreflang="zh-CN" aria-label="切换到中文">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="zh-CN">中文</span>
+        </a>
+        <a class="github-link" target="_blank" rel="noopener" href="https://github.com/zhiyuang/shader-for-designers" aria-label="View course source on GitHub" title="View course source on GitHub"><img src="../../../assets/brand/github.svg" width="18" height="18" alt=""></a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="../cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">Shader for Designers · Lesson 09</p>
+            <h1>Converting an Image to Grayscale</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../../../slides/01-what-is-a-shader/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
+              <a href="../../../slides/09-image-grayscale/en/dist/index.html">Open full slide deck</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>Contents <span>6 sections</span></summary>
+          <nav aria-label="Contents">
+            <ol>
+              <li><a href="#section-1"><span>01</span>Converting an Image to Grayscale</a></li>
+              <li><a href="#section-2"><span>02</span>Images Are Made of Pixels</a></li>
+              <li><a href="#section-3"><span>03</span>Finding Colors with UV Coordinates</a></li>
+              <li><a href="#section-4"><span>04</span>Passing an Image to a Shader</a></li>
+              <li><a href="#section-5"><span>05</span>How Do We Turn Color into Gray?</a></li>
+              <li><a href="#section-6"><span>06</span>Each Channel’s Contribution</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>Converting an Image to Grayscale</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Converting an Image to Grayscale" src="../../../slides/09-image-grayscale/en/dist/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>Hello, everyone. In the last few lessons, we focused on drawing simple shapes like circles in a shader. Then we made some gradients and added grain.</p>
+        <p>Today we’re switching to a new topic. We’ll read an image in a shader and change its pixels. Here’s the effect we want. We’ll pass the original image on the left into the shader and get the grayscale image on the right.</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>Images Are Made of Pixels</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Images Are Made of Pixels" src="../../../slides/09-image-grayscale/en/dist/index.html?embed=1#slide-2"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>We all know an image is made of pixels. They’re individual little squares, and if we zoom in, we can see them.</p>
+        <p>The little box on the left covers 81 × 81 pixels. Zoom in and you can start to see the individual squares. Zoom in a little further and look at just 9 × 9 pixels, and it’s even clearer.</p>
+        <p>Every pixel in the image has its own color. The three RGB components here are 206, 126, and 75.</p>
+        <p>There’s one term I want to clarify. In everyday conversation we just call an image an image. When we’re working with shaders, <strong>we call the image we pass into the shader a texture</strong>. You’ll hear me use that word a lot from here on.</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>Finding Colors with UV Coordinates</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Finding Colors with UV Coordinates" src="../../../slides/09-image-grayscale/en/dist/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p><strong>Once we’ve passed an image to the shader, how do we get the color at a particular spot?</strong></p>
+        <p>You might remember the coordinates we used in earlier lessons. The horizontal and vertical coordinates correspond to pixels on the screen or in the viewport. For a 1960 × 1080 viewport, the X axis goes from 0 to 1960 and the Y axis goes from 0 to 1080.</p>
+        <p><strong>What did we do with those coordinates before?</strong> Each time we used them in a shader, we normalized them so that both coordinates ran from 0 to 1.</p>
+        <p>When we work with images in WebGL or WebGPU, we usually use coordinates that already run from 0 to 1. We call these texture coordinates UV, with U for the horizontal axis and V for the vertical axis. That helps us distinguish them from the X and Y coordinates of the viewport.</p>
+        <p><strong>Texture coordinates describe a position in the image we passed in.</strong> X and Y refer to the viewport where we render the result. That’s why we use UV for the texture.</p>
+        <p>The range from 0 to 1 is just like the viewport coordinates we normalized earlier. Here the origin is at the bottom left of the image. Move right and U increases. Move up and V increases.</p>
+        <p>We can use UV coordinates to find the color at any point in the image. For example, at <code>(0.5, 0.5)</code> we get the color right at the center.</p>
+        <p>Watch what happens as I move the cursor around. The UV coordinates change, and so does the pixel value we read from the texture. In other words, the color we get changes too.</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>Passing an Image to a Shader</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Passing an Image to a Shader" src="../../../slides/09-image-grayscale/en/dist/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p><strong>How do we do this in the shader?</strong> We’ll use a new <code>uniform</code> variable. If you remember, a <code>uniform</code> is a value we pass into the shader from outside. So far we’ve mostly passed in vectors or numbers, like the mouse coordinates or the time <code>t</code>.</p>
+        <p>This time we have a special type called <code>sampler2D</code>. It lets us work with an image. I’ve named it <code>uTexture</code>, but you can choose the name yourself. With <code>uniform sampler2D uTexture</code>, we can access the image in the shader.</p>
+        <p>Let’s start with fixed UV coordinates, <code>vec2(0.5, 0.5)</code>. That means I want the color right at the center of the image.</p>
+        <p>Now we’ll call a new built-in function, <code>texture()</code>. We pass it two things, the <code>uTexture</code> we supplied as a <code>uniform</code> and the UV coordinates.</p>
+        <p><strong>What does this function do?</strong> It finds the position in the texture that corresponds to those UV coordinates and reads the color there.</p>
+        <p>Notice the <code>.rgb</code> at the end of <code>texture(uTexture, uv).rgb</code>. It picks out the red, green, and blue channels of that pixel. We assign those values to <code>color</code> and draw that color on the screen. That’s what you see on the left. The color at the center of the tiger image fills the entire viewport.</p>
+        <p>The function to remember here is <code>texture()</code>. It gives us the color at a particular position in a texture.</p>
+        <p>Let’s take this a step further. Instead of a fixed value for <code>uv</code>, we’ll use the normalized screen coordinates, <code>gl_FragCoord.xy / uResolution</code>. Just as we did before, we normalize both axes so the screen coordinates run from 0 to 1.</p>
+        <p>When we use those values to read colors from the texture, <strong>each position in the viewport maps to the corresponding position in the texture</strong>. Now we see the whole image on the screen.</p>
+        <p>This example is a little special. The texture happens to be square, and so is our viewport. That’s why the image comes out with its original proportions. If the texture and viewport have different aspect ratios, the image can look distorted.</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>How Do We Turn Color into Gray?</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="How Do We Turn Color into Gray?" src="../../../slides/09-image-grayscale/en/dist/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Now that we can reproduce the colors of the original image, let’s see how to turn it into grayscale.</p>
+        <p>Here’s the original color. A simple way to get a shade of gray is to add the three RGB channel values and divide by 3. We can then use that gray for the current fragment.</p>
+        <p>In the code, <code>(rgb.r + rgb.g + rgb.b) / 3.0</code> gives us a floating-point value called <code>gray</code>. Then we use <code>vec3(gray)</code> to <strong>give all three RGB channels the same gray value</strong>. When we output the result for each fragment, we get the grayscale image on the left.</p>
+        <p>Let’s compare them. The grayscale version is on the right and the original is on the left.</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>Each Channel’s Contribution</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Each Channel’s Contribution" src="../../../slides/09-image-grayscale/en/dist/index.html?embed=1#slide-6"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>We can also take a weighted average by giving each channel a different weight.</p>
+        <p>Here I’ve multiplied red by about 0.21, green by about 0.71, and blue by about 0.07. The exact weights in the code are <code>vec3(0.2126, 0.7152, 0.0722)</code>, which add up to 1. This gives us another shade of gray that looks slightly different from the one we got before.</p>
+        <p>We can simplify that calculation with a function we’ve seen before, <code>dot()</code>. It computes a dot product. We take the three weights as a vector called <code>weights</code> and take its dot product with the RGB vector. The expression <code>dot(rgb, weights)</code> gives us the same gray value.</p>
+        <p>Let’s compare the two methods. The simple average is on the left and the weighted average is on the right. The right side looks a little darker. Look at <strong>the fur on the tiger’s head. It’s noticeably darker on the right</strong>.</p>
+        <p>Today we learned how to read an image in a shader and make a few simple changes. We’ll work with images a lot because image effects are a big part of what shaders do. For example, we can create many of the effects you see in Photoshop with shaders.</p>
+        <p>That’s the overall process. We’ll build on it to try more image effects in the next lessons. Thanks for following along.</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">Keep learning</h2>
+          <div><a href="../../08-flowing-gradient/en/index.html"><small>Lesson 08</small>Flowing Gradient</a><a href="../../07-grainy-gradient/en/index.html"><small>Lesson 07</small>Grainy Gradient</a></div>
+          <a class="playground-link" href="../../playground/en/index.html?lesson=09">Try this shader in the playground &rarr;</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

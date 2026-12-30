@@ -119,6 +119,16 @@ const pages: Record<string, Page> = {
       description: 'Build smooth value noise with bilinear interpolation and smoothstep(). Map the noise to an aurora palette and animate it by warping the sample coordinates.',
     },
   },
+  '/lessons/09/': {
+    zh: {
+      title: '用 GLSL 将彩色图片转为灰度图',
+      description: '用 sampler2D 传入小老虎的图片，通过 UV 坐标和 texture() 读取颜色，再用 dot() 计算加权灰度，拖动分隔线对比两种灰度算法。',
+    },
+    en: {
+      title: 'Converting an Image to Grayscale in GLSL',
+      description: 'Sample a tiger image with texture() and UV coordinates. Compare a simple RGB average with a weighted dot product using an interactive slider.',
+    },
+  },
   '/playground/': {
     zh: {
       title: '在线 GLSL 着色器编辑器 · Shader Playground',

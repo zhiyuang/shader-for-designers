@@ -47,7 +47,7 @@ function labels() {
   const language = en ? "en" : "zh";
   const inkWash = preset.experiment === "ink-wash";
   el("inkControls").hidden = !inkWash;
-  canvas.parentElement.classList.toggle("square", inkWash);
+  canvas.parentElement.classList.toggle("square", inkWash || Boolean(preset.texture));
   el("previewHint").textContent = preset.hint?.[language] ?? ([0,4].includes(index)
     ? (en ? "Move the pointer on the canvas" : "移动指针与画布互动")
     : (en ? "Shader output" : "着色器输出"));
@@ -137,6 +137,27 @@ function animate() {
   draw();
   if (uniforms.uTime !== null) frame = requestAnimationFrame(animate);
 }
+let texture;
+function loadTexture() {
+  if (texture) return;
+  texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  const image = new Image();
+  image.onload = () => {
+    // Match the square crop and UV origin in the Course 09 deck.
+    const square = document.createElement("canvas");
+    const size = image.naturalWidth;
+    square.width = square.height = size;
+    square.getContext("2d").drawImage(image, 0, 68, size, size, 0, 0, size, size);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, square);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    draw();
+  };
+  image.src = tigerImage;
+}
 function run() {
   if (!gl) {status("unavailable"); return;}
   try {
@@ -145,6 +166,7 @@ function run() {
     gl.useProgram(next);
     if (program) gl.deleteProgram(program);
     program = next;
+    if (presets[index].texture) loadTexture();
     uniforms = Object.fromEntries(["uResolution","uMouse","uCenter","uTime","uControl"].map(n=>[n,gl.getUniformLocation(program,n)]));
     setPaused(null);
     started = performance.now(); animate(); status("ok");

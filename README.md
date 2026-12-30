@@ -22,6 +22,7 @@ The article links open the published course. The source and deck links point to 
 | 06 · Dot Patterns | [中文](https://shaders.work/lessons/06/) · [EN](https://shaders.work/en/lessons/06/) | [中文](lessons/06-dot-patterns/README.md) · [EN](lessons/06-dot-patterns/en/README.md) | [中文](slides/06-dot-patterns/index.html) · [EN](slides/06-dot-patterns/en/index.html) |
 | 07 · Grainy Gradient | [中文](https://shaders.work/lessons/07/) · [EN](https://shaders.work/en/lessons/07/) | [中文](lessons/07-grainy-gradient/README.md) · [EN](lessons/07-grainy-gradient/en/README.md) | [中文](slides/07-grainy-gradient/index.html) · [EN](slides/07-grainy-gradient/en/index.html) |
 | 08 · Flowing Gradient | [中文](https://shaders.work/lessons/08/) · [EN](https://shaders.work/en/lessons/08/) | [中文](lessons/08-flowing-gradient/README.md) · [EN](lessons/08-flowing-gradient/en/README.md) | [中文](slides/08-flowing-gradient/dist/index.html) · [EN](slides/08-flowing-gradient/en/dist/index.html) |
+| 09 · Converting an Image to Grayscale | [中文](https://shaders.work/lessons/09/) · [EN](https://shaders.work/en/lessons/09/) | [中文](lessons/09-image-grayscale/README.md) · [EN](lessons/09-image-grayscale/en/README.md) | [中文](slides/09-image-grayscale/dist/index.html) · [EN](slides/09-image-grayscale/en/dist/index.html) |
 
 ## Try a shader
 
@@ -75,6 +76,7 @@ The site uses Plus Jakarta Sans, Xiaomi [MiSans VF](https://hyperos.mi.com/font/
 | 06 · 波浪点阵 | [中文](https://shaders.work/lessons/06/) · [EN](https://shaders.work/en/lessons/06/) | [中文](lessons/06-dot-patterns/README.md) · [EN](lessons/06-dot-patterns/en/README.md) | [中文](slides/06-dot-patterns/index.html) · [EN](slides/06-dot-patterns/en/index.html) |
 | 07 · 噪点渐变 | [中文](https://shaders.work/lessons/07/) · [EN](https://shaders.work/en/lessons/07/) | [中文](lessons/07-grainy-gradient/README.md) · [EN](lessons/07-grainy-gradient/en/README.md) | [中文](slides/07-grainy-gradient/index.html) · [EN](slides/07-grainy-gradient/en/index.html) |
 | 08 · 流动渐变 | [中文](https://shaders.work/lessons/08/) · [EN](https://shaders.work/en/lessons/08/) | [中文](lessons/08-flowing-gradient/README.md) · [EN](lessons/08-flowing-gradient/en/README.md) | [中文](slides/08-flowing-gradient/dist/index.html) · [EN](slides/08-flowing-gradient/en/dist/index.html) |
+| 09 · 图片灰度化 | [中文](https://shaders.work/lessons/09/) · [EN](https://shaders.work/en/lessons/09/) | [中文](lessons/09-image-grayscale/README.md) · [EN](lessons/09-image-grayscale/en/README.md) | [中文](slides/09-image-grayscale/dist/index.html) · [EN](slides/09-image-grayscale/en/dist/index.html) |
 
 ### 动手试一试
 

@@ -59,6 +59,11 @@
       "label": "Lesson 08",
       "title": "Flowing Gradient",
       "summary": "Interpolate random shades into smooth noise, add color, and warp the shapes as they move."
+    },
+    "09": {
+      "label": "Lesson 09",
+      "title": "Converting an Image to Grayscale",
+      "summary": "Sample a texture with UV coordinates and compare two ways to turn RGB colors into shades of gray."
     }
   }
 }

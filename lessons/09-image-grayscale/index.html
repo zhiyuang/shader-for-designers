@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>图片灰度化 · Shader for Designers</title>
+    <link rel="icon" href="../../assets/brand/reader.svg">
+    <link rel="stylesheet" href="article.css">
+    <script defer src="../../assets/scripts/course-language.js"></script>
+    <script defer src="../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="课程导航">
+        <span class="brand">
+          <a class="home-icon" href="../../index.html" aria-label="课程首页"><img width="26" height="26" src="../../assets/brand/reader.svg" alt=""></a>
+          <span>给设计师的 Shader 课程</span>
+        </span>
+        <a class="playground-nav" target="_blank" rel="noopener" href="../playground/index.html?lesson=09">动手试一试</a>
+        <details class="picker">
+          <summary>第 09 课<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../01-what-is-a-shader/index.html"><small>01</small>什么是 Shader？</a>
+            <a href="../02-coordinates-and-color/index.html"><small>02</small>坐标和颜色</a>
+            <a href="../03-draw-a-circle/index.html"><small>03</small>Shader 画圆</a>
+            <a href="../04-radial-gradients-and-feathering/index.html"><small>04</small>径向渐变与羽化</a>
+            <a href="../05-animation-and-interaction/index.html"><small>05</small>动效和交互</a>
+            <a href="../06-dot-patterns/index.html"><small>06</small>波浪点阵</a>
+            <a href="../07-grainy-gradient/index.html"><small>07</small>噪点渐变</a>
+            <a href="../08-flowing-gradient/index.html"><small>08</small>流动渐变</a>
+            <a href="../09-image-grayscale/index.html" aria-current="page"><small>09</small>图片灰度化</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="en/" hreflang="en" aria-label="Switch to English">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="en">EN</span>
+        </a>
+        <a class="github-link" target="_blank" rel="noopener" href="https://github.com/zhiyuang/shader-for-designers" aria-label="在 GitHub 上查看课程源码" title="在 GitHub 上查看课程源码"><img src="../../assets/brand/github.svg" width="18" height="18" alt=""></a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">给设计师的 Shader 课程 · 第 09 课</p>
+            <h1>图片灰度化</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../../slides/01-what-is-a-shader/assets/presenter.png" width="18" height="18" alt="">盖文</span>
+              <a href="../../slides/09-image-grayscale/dist/index.html">打开完整课件</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>本课目录 <span>6 个小节</span></summary>
+          <nav aria-label="本课目录">
+            <ol>
+              <li><a href="#section-1"><span>01</span>图片灰度化</a></li>
+              <li><a href="#section-2"><span>02</span>图片是由像素组成的</a></li>
+              <li><a href="#section-3"><span>03</span>用 UV 坐标定位颜色</a></li>
+              <li><a href="#section-4"><span>04</span>把图片传给 Shader</a></li>
+              <li><a href="#section-5"><span>05</span>怎样把彩色变成灰色？</a></li>
+              <li><a href="#section-6"><span>06</span>分别计算三个通道的贡献</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>图片灰度化</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="图片灰度化" src="../../slides/09-image-grayscale/dist/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>Hello，大家好。在之前的几节课里，我们主要关注如何在 Shader 里面绘制一些简单的图形，比如圆，然后再实现一些渐变效果，还有一些噪点效果。</p>
+        <p>今天我们会切换到一个全新的主题。我们会尝试在 Shader 里面读取一张图片的信息，然后对图片的像素做一些修改。这节课想要实现的效果就是，给 Shader 传入左边的原图，然后输出右边相应的灰度图。</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>图片是由像素组成的</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="图片是由像素组成的" src="../../slides/09-image-grayscale/dist/index.html?embed=1#slide-2"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>首先，我们都知道图片是由像素组成的。它是由一个个离散的小方格组成的。如果我们把图片放大，就可以看到里面这些离散的小点。</p>
+        <p>比如左边这个小方块的区域，对应的是 81 × 81 个像素。放大以后就能看到，里面有这些离散的方块。如果再放大一点，只看 9 × 9 个像素，这个效果就更明显了。</p>
+        <p>图片里的每一个像素都有自己的颜色值。这里的 RGB 三个分量分别是 206、126 和 75。</p>
+        <p>这里需要明确一个概念。在日常情况下，我们就把一张图片叫作图片。但是在 Shader 这个场景下，我们会把<strong>传入 Shader 的图片叫作纹理</strong>，英文叫 texture。所以在接下来的很多场景中，我们会用纹理或者 texture 表示传入 Shader 的图片。</p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>用 UV 坐标定位颜色</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="用 UV 坐标定位颜色" src="../../slides/09-image-grayscale/dist/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>接下来我们看一下，<strong>给 Shader 传入一张图片之后，怎样让 Shader 获取到图片中某个固定位置的颜色？</strong></p>
+        <p>如果大家还有印象的话，之前我们讲过 Shader 里的坐标。它的横坐标和纵坐标对应的是屏幕或者视窗的像素值。如果是 1960 × 1080，那么横向的 X 轴坐标范围就是 0 到 1960，Y 轴的坐标范围就是 0 到 1080。</p>
+        <p><strong>我们之前是怎么操作的呢？</strong> 每次在 Shader 里处理的时候，我们会做一次归一化，把横纵坐标都归到 0 到 1 的区间内。</p>
+        <p>对于图像的坐标，在 WebGL 或者 WebGPU 的渲染管线里，我们通常用的就是 0 到 1 的坐标。对于纹理坐标，我们一般用 UV 来表示，横坐标用 U，纵坐标用 V。这样表示也是为了和视窗的坐标 XY 做一个区分。</p>
+        <p>因为<strong>纹理坐标描述的是你传入的这张图片上的位置</strong>，但 XY 针对的是最后渲染到界面上的这个视窗。所以习惯上我们把纹理上的坐标称为 UV。</p>
+        <p>UV 的坐标范围默认是 0 到 1，跟我们之前归一化之后的视窗坐标有点类似。这里的坐标原点也在图像的左下角。向右移动，横坐标变大，向上移动，纵坐标变大。</p>
+        <p>如果想获取图片里某一个点的像素颜色值，就可以用 UV 坐标来定位。如果现在 UV 坐标是 <code>(0.5, 0.5)</code>，那它对应取得的像素值就是这张图片正中心这一点的像素值。</p>
+        <p>我们可以看一下，如果我在这里任意移动光标，可以看到 UV 的值在变化，它对应读取的纹理中的像素值也随之发生了变化。也就是说，取出来的颜色也在变化。</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>把图片传给 Shader</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="把图片传给 Shader" src="../../slides/09-image-grayscale/dist/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p><strong>那在 Shader 里需要怎么处理呢？</strong> 这里会接触到一个新的 <code>uniform</code> 变量。如果大家对 <code>uniform</code> 还有印象，<code>uniform</code> 代表的是从外部传到 Shader 里的值。之前我们传入的更多是向量或者一些具体的数值，比如鼠标的坐标，或者时间 <code>t</code>。</p>
+        <p>这里有一个比较特殊的类型，叫作 <code>sampler2D</code>，它表示我们传入的是一张图片。我们把它命名为 <code>uTexture</code>，这个名字可以根据自己的喜好来取。通过 <code>uniform sampler2D uTexture</code>，我们就可以在 Shader 里访问这张图片。</p>
+        <p>传入图片之后，这里尝试设定一个固定的 UV 坐标，也就是 <code>vec2(0.5, 0.5)</code>。这就表示我想取得图片里面正中心那个点的颜色值。</p>
+        <p>有了这个值以后，我们会调用一个新的函数，它也是 Shader 里的内置函数，叫 <code>texture()</code>。我们给它传入两个值，一个是通过 <code>uniform</code> 传入的 <code>uTexture</code>，另一个就是 UV 坐标。</p>
+        <p><strong>这个函数是什么意思呢？</strong> 它的含义就是，我需要从传入的纹理里，找到这个 UV 坐标对应的位置，看看它的颜色值是多少。</p>
+        <p>这里的 <code>texture(uTexture, uv).rgb</code> 里有一个 <code>.rgb</code>，意思是从这个像素值里面取出 RGB 三个通道的颜色值，最后赋给 <code>color</code>。再把 <code>color</code> 渲染到屏幕上，就会出现左边这个效果。也就是说，我们把传入的这张小老虎图片正中心的颜色渲染到了左边的视窗里。</p>
+        <p>这里大家需要注意一点，我们接触到了一个新的函数，就是 <code>texture()</code>。它可以帮我们取得当前纹理里某个坐标对应的颜色值。</p>
+        <p>我们再进一步改造一下，把 <code>uv</code> 的值从固定值换成当前屏幕归一化之后的坐标 <code>gl_FragCoord.xy / uResolution</code>。之前我们对屏幕的横轴和纵轴做了一次归一化，这样当前屏幕的坐标范围也都变成了 0 到 1。</p>
+        <p>再用这个数值获取纹理里的颜色值，这就意味着<strong>当前视窗的坐标可以一一映射到纹理的坐标上</strong>。最后显示出来的效果就是，把输入的纹理一比一地还原到屏幕上。</p>
+        <p>其实这里的例子比较特殊。刚好这张纹理图片是正方形的，我们的视窗也是正方形的，所以显示的图形刚好能完整还原。如果纹理图片和视窗的宽高比不一样，就可能会产生一些扭曲。</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>怎样把彩色变成灰色？</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="怎样把彩色变成灰色？" src="../../slides/09-image-grayscale/dist/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>现在我们已经可以一比一地还原传入图片的颜色值了。接下来看看怎样实现灰度化。</p>
+        <p>这是原始的颜色。如果想把它灰度化，有一个比较简单的方法。把 RGB 三个通道的颜色值相加，再除以 3，就得到对应的灰度值。然后把这个灰度值赋给当前片元，这时屏幕上就可以显示出灰度化之后的效果。</p>
+        <p>就像这里写的一样，我们把这三个数值相加，再除以 3，也就是 <code>(rgb.r + rgb.g + rgb.b) / 3.0</code>，得到一个浮点值 <code>gray</code>。然后用 <code>vec3(gray)</code> <strong>把同一个灰度值重新赋给 RGB 三个通道</strong>，再把得到的结果赋给当前片元，就可以得到左边的灰度化效果。</p>
+        <p>我们可以简单做一个对比。右边是灰度化之后的效果，左边是原始图片。</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>分别计算三个通道的贡献</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="分别计算三个通道的贡献" src="../../slides/09-image-grayscale/dist/index.html?embed=1#slide-6"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>点课件空白处<br>看下一步</span>
+          </figcaption>
+        </figure>
+        <p>除了刚才取平均值的算法以外，我们还可以采用加权平均，给每个通道不同的权重。</p>
+        <p>这里做了一个简单的设定，给红色通道乘以约 0.21，绿色通道乘以约 0.71，蓝色通道乘以约 0.07。代码里用的是 <code>vec3(0.2126, 0.7152, 0.0722)</code>，这三个权重相加仍然等于 1。这样也能得到对应的灰度值。它和之前的灰度值相比，在表现上会有一些细微的差异。</p>
+        <p>刚才的操作还可以再简化一下。我们可以用之前接触过的 <code>dot()</code> 函数，它做的是点积运算。把刚才的权重当作一个三维向量 <code>weights</code>，再跟之前的 RGB 三维向量做点积，也就是 <code>dot(rgb, weights)</code>，最后也能得到这个灰度值。</p>
+        <p>最后来对比一下这两种方式的区别。左侧用的是平均灰度，右边是加权灰度。可以看到右边的灰度更暗一些。大家可以关注<strong>老虎头部的毛发，这一部分右边明显要暗一些</strong>。</p>
+        <p>以上就是今天介绍的内容。我们学习了如何在 Shader 里面获取一张图片的信息，并且尝试做一些简单的修改。今后还会经常遇到需要处理图片的情况，因为 Shader 很大一部分功能就是用来处理图片特效的。比如我们经常在 Photoshop 里面看到的那些图片特效，很多都可以在 Shader 里完成。</p>
+        <p>今天大体介绍了整个流程，后面我们会在这个基础上尝试做更多的图片特效。以上就是今天的内容，谢谢大家。</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">继续学习</h2>
+          <div><a href="../08-flowing-gradient/index.html"><small>第 08 课</small>流动渐变</a><a href="../07-grainy-gradient/index.html"><small>第 07 课</small>噪点渐变</a></div>
+          <a class="playground-link" href="../playground/index.html?lesson=09">在 Playground 中试试本课的 Shader &rarr;</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

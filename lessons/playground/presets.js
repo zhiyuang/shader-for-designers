@@ -135,6 +135,28 @@ void main() {
 }`
   },
   {
+    folder: "09-image-grayscale",
+    en: "Converting an Image to Grayscale",
+    zh: "图片灰度化",
+    texture: true,
+    hint: { en: "Replace vec3(gray) with rgb to see the original colors.", zh: "把 vec3(gray) 换成 rgb，看看原图的颜色。" },
+    source: `#version 300 es
+precision highp float;
+
+uniform vec2 uResolution;
+uniform sampler2D uTexture;
+out vec4 outColor;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec3 rgb = texture(uTexture, uv).rgb;
+  vec3 weights = vec3(0.2126, 0.7152, 0.0722);
+  float gray = dot(rgb, weights);
+  vec3 result = vec3(gray);
+  outColor = vec4(result, 1.0);
+}`
+  },
+  {
     experiment: "mesh-gradient",
     en: "Mesh Gradient",
     zh: "网格渐变",

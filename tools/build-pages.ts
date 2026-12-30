@@ -1,7 +1,7 @@
 import { buildBookArticle } from './build-book-article.ts';
 import { buildMotionDownloads } from './build-motion.ts';
 import { buildHome } from './build-home.ts';
-import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 // Classic scripts keep local file previews working. The hero lazy-loads Three.js.
@@ -19,6 +19,10 @@ await build({
   format: 'iife',
   banner: { js: '// Generated from src by npm run pages.' },
 });
+
+// A data URL keeps WebGL texture uploads working on file:// previews too.
+const tiger = readFileSync('slides/09-image-grayscale/src/tiger.jpeg', 'base64');
+writeFileSync(outdir + '/tiger.js', `const tigerImage = "data:image/jpeg;base64,${tiger}";`);
 
 // Only the local preview needs inline textures. Hidden files stay out of site-dist.
 const localArt = Object.fromEntries(

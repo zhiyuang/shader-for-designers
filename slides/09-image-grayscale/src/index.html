@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图片灰度化 · 给设计师的 Shader 课程 09</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./presentation.ts"></script>
+</head>
+<body>
+  <main tabindex="-1">
+    <section class="demo" id="result" aria-labelledby="result-title">
+      <h2 id="result-title">图片灰度化</h2>
+      <figure>
+        <div class="pair">
+          <div><img data-texture alt="彩色小老虎" draggable="false"><div class="dimensions">原图</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div><canvas width="800" height="800" aria-label="加权灰度小老虎"></canvas><div class="dimensions">灰度图</div></div>
+        </div>
+        <figcaption>怎样用 Shader 把一张彩色图片变成灰度图？</figcaption>
+      </figure>
+    </section>
+    <section class="demo" id="pixels" hidden aria-labelledby="pixels-title">
+      <h2 id="pixels-title">图片是由像素组成的</h2>
+      <figure>
+        <div class="pair">
+          <div>
+            <div class="source">
+              <img data-texture draggable="false" alt="彩色小老虎原图">
+              <span class="selection"></span>
+            </div>
+            <div class="dimensions"></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="detail">
+            <div class="zoom">
+              <canvas aria-label="放大查看虎纹上的像素"></canvas>
+              <span class="sample"></span>
+            </div>
+            <div class="legend">
+              <span class="size"></span>
+              <div class="rgb"><i></i><span>R <b></b></span><span>G <b></b></span><span>B <b></b></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption></figcaption>
+      </figure>
+    </section>
+    <section class="demo" id="uv" hidden aria-labelledby="uv-title">
+      <h2 id="uv-title">用 UV 坐标定位颜色</h2>
+      <figure>
+        <div class="pair">
+          <div>
+            <div class="uv-map">
+              <img data-texture draggable="false" alt="小老虎纹理">
+              <div class="axes" aria-hidden="true">
+                <span class="axis-u">U →</span><span class="axis-v">V ↑</span>
+                <span class="corner tl">(0, 1)</span><span class="corner tr">(1, 1)</span>
+                <span class="corner bl">(0, 0)</span><span class="corner br">(1, 0)</span>
+                <span class="guide"></span><span class="point"></span>
+              </div>
+            </div>
+            <div class="dimensions"></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="detail">
+            <canvas width="1" height="1" aria-label="采样得到的颜色"></canvas>
+            <div class="legend rgb"><span>R <b></b></span><span>G <b></b></span><span>B <b></b></span></div>
+          </div>
+        </div>
+        <figcaption></figcaption>
+      </figure>
+    </section>
+    <section id="walkthrough" hidden aria-labelledby="sampling-title">
+      <h2 id="sampling-title"></h2>
+      <figure>
+        <canvas width="800" height="800" aria-label="当前代码的实时预览"></canvas>
+        <div class="wipe" hidden>
+          <img alt="彩色原图" draggable="false">
+          <span class="split-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="原图显示比例">
+        </div>
+        <figcaption></figcaption>
+      </figure>
+      <div class="shader-editor">
+        <label for="shader-input">片元着色器 · GLSL</label>
+        <div class="shader-block">
+          <pre aria-hidden="true"></pre>
+          <textarea id="shader-input" spellcheck="false" autocapitalize="off" wrap="off"></textarea>
+        </div>
+        <div class="shader-actions">
+          <button class="run">运行</button><button class="reset">还原</button>
+          <output role="status"></output>
+        </div>
+        <div class="texture-note">
+          <div class="thumbnail"><img data-texture alt="输入纹理" draggable="false"><span class="point"></span></div>
+          <div><strong></strong><p></p></div>
+        </div>
+      </div>
+    </section>
+    <section id="gray" class="demo" hidden aria-labelledby="gray-title">
+      <h2 id="gray-title">怎样把彩色变成灰色？</h2>
+      <figure>
+        <div class="gray-source">
+          <img data-texture alt="在虎纹上选择一个像素" draggable="false">
+          <span class="point"></span>
+        </div>
+        <figcaption></figcaption>
+      </figure>
+      <div class="channels">
+        <div class="swatches">
+          <div><i></i>原始颜色</div>
+          <span>→</span>
+          <div><i></i>灰度</div>
+        </div>
+        <div class="channel">R<span><i></i></span><b></b></div>
+        <div class="channel">G<span><i></i></span><b></b></div>
+        <div class="channel">B<span><i></i></span><b></b></div>
+        <div class="average"></div>
+      </div>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="课件翻页">
+    <button id="prev" hidden>← 上一页</button>
+    <button id="next">下一页 →</button>
+  </nav>
+  <button id="fullscreen" hidden>全屏</button>
+  <span id="counter">01/06</span>
+</body>
+</html>
