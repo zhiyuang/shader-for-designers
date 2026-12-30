@@ -2,7 +2,13 @@
 *{box-sizing:border-box}
 body{
   margin:0;color:var(--color-home-text);font:var(--weight-text) 16px/1.5 var(--font-text);
-  background:var(--color-paper) url("../books/paper.svg");
+  background:
+    url("../books/paper.svg"),
+    radial-gradient(circle, #51473720 .75px, transparent 1px) center top / 22px 22px,
+    radial-gradient(ellipse 58% 560px at 88% 220px, #879bea2b, transparent),
+    radial-gradient(ellipse 54% 640px at 0 0, #ff905722, transparent),
+    var(--color-paper);
+  overflow-x:clip;
 }
 main,.coursebar nav{width:min(88%,1216px);margin-inline:auto}
 .coursebar{position:static;background:none;color:inherit;border:0}
@@ -44,6 +50,29 @@ a{color:inherit;text-decoration:none}
 }
 .has-3d .folio-poster{visibility:hidden}
 
+.shelf,.experiment{position:relative}
+.shelf::before,.experiment::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:50%;width:100vw;transform:translateX(-50%);
+}
+.shelf::before{
+  inset-block:0 -76px;
+  background:
+    radial-gradient(ellipse 62% 37% at 0 37%, #92cbbb40, transparent),
+    radial-gradient(ellipse 58% 32% at 96% 43%, #ffb47736, transparent),
+    radial-gradient(ellipse 63% 18% at 78% 83%, #9ca7ed40, transparent);
+}
+.experiment::before{
+  inset-block:-35%;
+  background:radial-gradient(ellipse 63% 50% at 12% 50%, #ffb47738, transparent);
+}
+.experiment:nth-of-type(2)::before{
+  background:radial-gradient(ellipse 60% 50% at 95% 50%, #abb4f234, transparent);
+}
+.experiment:last-child::before{
+  bottom:-80px;
+  background:radial-gradient(ellipse 75% 85% at 16% 85%, #8fc9bc40, transparent);
+}
 .shelf-heading{display:flex;align-items:center;gap:18px;margin:0 0 24px;font:var(--weight-label) .82rem/1.3 var(--font-text);text-transform:uppercase;letter-spacing:.1em}
 .shelf-heading:after{content:"";flex:1;border-top:1px solid var(--color-pencil)}
 .shelf-heading span{display:flex;align-items:center;gap:9px}
