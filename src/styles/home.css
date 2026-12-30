@@ -51,6 +51,7 @@ a{color:inherit;text-decoration:none}
 .has-3d .folio-poster{visibility:hidden}
 
 .shelf,.experiment{position:relative}
+.entry .book,.experiment{cursor:url("../brand/ring-cursor.svg") 16 16,pointer}
 .shelf::before,.experiment::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;
   left:50%;width:100vw;transform:translateX(-50%);
